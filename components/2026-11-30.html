@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Design Inspiration Daily — 2026-11-30 (월)</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--surface-2:#f0f2f5;--text:#14181f;--muted:#5b6472;--border:#d9dee6;--brand:#4f46e5;--brand-ink:#fff;--brand-soft:#eef0fe;--ok:#15803d;--ok-soft:#e3f5e9;--warn:#92400e;--warn-soft:#fdf3e3;--bad:#b91c1c;--bad-soft:#fdecec;--ring:#2563eb;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06)}
+[data-theme="dark"]{--bg:#0b0e13;--surface:#141922;--surface-2:#1b212c;--text:#e7ebf2;--muted:#9aa4b2;--border:#2f3846;--brand:#8b8cf9;--brand-ink:#0b0e13;--brand-soft:#20233a;--ok:#34d399;--ok-soft:#123024;--warn:#fbbf24;--warn-soft:#2b2210;--bad:#f87171;--bad-soft:#2d1515;--ring:#60a5fa;--shadow:none}
+html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:26px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+header.top h1{font-size:1.4rem;margin:0 0 4px}.date{color:var(--muted);font-size:.92rem}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.toggle{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+nav.toc a{text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.86rem}
+nav.toc a:hover{border-color:var(--brand);color:var(--brand)}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin:0 0 26px}
+h2{font-size:1.16rem;margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:3px 9px}
+p.lead{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.demo{margin-top:14px;padding:18px;border:1px dashed var(--border);border-radius:12px;background:var(--surface-2)}
+.demo-title{font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 10px}
+.cap{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.note{margin-top:16px;font-size:.85rem;color:var(--muted);background:var(--surface-2);border-left:3px solid var(--brand);border-radius:6px;padding:10px 12px}
+.note a{color:var(--brand)}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow:auto;font-size:.82rem;line-height:1.5;margin:12px 0 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.btn{cursor:pointer;font-weight:600;border-radius:10px;padding:9px 16px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);display:inline-flex;gap:8px;align-items:center;min-height:40px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.sm{padding:5px 10px;font-size:.82rem;min-height:32px}
+.btn[aria-busy=true]{cursor:progress}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{cursor:pointer;border:0;background:transparent;padding:6px 12px;font-size:.84rem}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:34px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctl{display:flex;gap:6px;align-items:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap}
+.log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:10px;min-height:60px;max-height:150px;overflow:auto;color:var(--muted);white-space:pre-wrap}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.pill.ok{color:var(--ok);background:var(--ok-soft)}.pill.warn{color:var(--warn);background:var(--warn-soft)}.pill.bad{color:var(--bad);background:var(--bad-soft)}
+.num{font-variant-numeric:tabular-nums}
+
+/* share */
+.paycard{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}
+.paycard .amt{font-size:1.3rem;font-weight:800}
+.paycard .meta{font-size:.82rem;color:var(--muted)}
+.paycard .url{font:12px ui-monospace,Menlo,Consolas,monospace;background:var(--surface-2);border-radius:8px;padding:6px 8px;margin:8px 0;word-break:break-all}
+.fallback{margin-top:10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:10px}
+.fallback h4{margin:0 0 6px;font-size:.85rem}
+.fallback ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fallback a,.fallback button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;cursor:pointer;border:1px solid var(--border);background:var(--surface-2);border-radius:8px;padding:8px 10px;color:var(--text);text-decoration:none;font-size:.88rem;min-height:40px}
+.fallback a:hover,.fallback button:hover{border-color:var(--brand)}
+.status{min-height:1.6em;font-size:.85rem;margin-top:8px}
+.fakesheet{margin-top:10px;border-radius:14px;background:var(--surface);border:1px solid var(--border);padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.fakesheet .apps{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.fakesheet .apps button{cursor:pointer;border:1px solid var(--border);background:var(--surface-2);border-radius:10px;padding:8px 10px;font-size:.8rem}
+
+/* birth */
+.field{display:grid;gap:4px;max-width:320px}
+.field label{font-weight:600;font-size:.9rem}
+.field .hint{font-size:.78rem;color:var(--muted)}
+.field input,.field select{padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:1.05rem;letter-spacing:.06em;width:100%}
+.field input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.readback{font-size:.85rem;min-height:1.5em}
+.readback.ok{color:var(--ok)}.readback.bad{color:var(--bad)}.readback.muted{color:var(--muted)}
+.three{display:flex;gap:6px}.three select{font-size:.9rem;letter-spacing:0;padding:8px}
+.radio-seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface);margin-bottom:10px}
+.radio-seg label{cursor:pointer;padding:6px 12px;font-size:.84rem}
+.radio-seg label+label{border-left:1px solid var(--border)}
+.radio-seg input{position:absolute;opacity:0;width:1px;height:1px}
+.radio-seg label:has(input:checked){background:var(--brand);color:var(--brand-ink);font-weight:700}
+.radio-seg label:has(input:focus-visible){outline:3px solid var(--ring);outline-offset:-3px}
+
+/* yield */
+.bar{height:10px;border-radius:999px;background:var(--surface);border:1px solid var(--border);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--brand)}
+.spinner{width:28px;height:28px;border-radius:50%;border:4px solid var(--border);border-top-color:var(--brand);animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font-size:1.1rem}
+.stat span{font-size:.75rem;color:var(--muted)}
+.typebox{padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);width:100%;max-width:320px}
+
+/* embed */
+html.embed-mode body{background:transparent}
+html.embed-mode .wrap{max-width:none;padding:8px}
+html.embed-mode header.top,html.embed-mode nav.toc,html.embed-mode .footer{display:none}
+html.embed-mode section.card{display:none}
+html.embed-mode section.card.embed-show{display:block;box-shadow:none;border:0;padding:4px}
+html.embed-mode .embed-show p.lead,html.embed-mode .embed-show pre,html.embed-mode .embed-show .note,html.embed-mode .embed-show .cap.long{display:none}
+html.embed-mode .embed-show h2{font-size:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>🎨 Design Inspiration Daily</h1>
+    <div class="date">2026-11-30 (월) · 버튼·액션 / 입력·폼 + 트렌드</div>
+  </div>
+  <button class="toggle" id="themeBtn" type="button" aria-pressed="false">다크 모드</button>
+</header>
+<nav class="toc" aria-label="오늘 항목">
+  <a href="#sharelink">🔘 결제 링크 공유 버튼</a>
+  <a href="#birth">⌨️ 생년월일 6자리 입력</a>
+  <a href="#yield">🌀 scheduler.yield()</a>
+</nav>
+
+<!-- ============ 1. 공유 버튼 ============ -->
+<section class="card" id="sharelink" aria-labelledby="h-share">
+  <h2 id="h-share">🔘 결제 링크 공유 버튼 — 시스템 공유가 있으면 쓰고, 없으면 복사·문자·메일로, 취소는 실패가 아니다 <span class="tag">버튼·액션</span></h2>
+  <p class="lead"><b>Web Share API</b>(<code>navigator.share()</code> — 휴대폰의 "공유하기" 시트를 웹에서 여는 API)는 지원 여부가 브라우저·OS마다 다르다. 그래서 버튼 하나에 ①기능 감지 ②사용자 취소(<code>AbortError</code>) 무시 ③미지원·실패 시 폴백 메뉴를 함께 설계한다. 아래에서 환경을 바꿔 눌러 보자.</p>
+
+  <div class="demo">
+    <p class="demo-title">환경 시뮬레이션</p>
+    <div class="seg" role="group" aria-label="환경" id="shEnv">
+      <button type="button" data-env="ok" aria-pressed="true">공유 지원(모바일)</button>
+      <button type="button" data-env="abort" aria-pressed="false">사용자가 시트를 닫음</button>
+      <button type="button" data-env="none" aria-pressed="false">미지원(일부 데스크톱)</button>
+      <button type="button" data-env="real" aria-pressed="false">이 브라우저 실제 API</button>
+    </div>
+    <p class="cap" id="shRealSup"></p>
+
+    <div class="grid2" style="margin-top:12px">
+      <div>
+        <p class="demo-title">❌ 순진한 방식</p>
+        <div class="paycard">
+          <div class="meta">결제 요청 · 카페 온결</div>
+          <div class="amt num">12,500원</div>
+          <button class="btn" type="button" id="shBad">공유</button>
+          <div class="status" id="shBadStatus" role="status"></div>
+        </div>
+        <p class="cap">미지원이면 버튼이 아무 일도 안 하거나 에러를 띄운다. 사용자가 시트를 닫아도 "공유 실패" 토스트가 뜬다.</p>
+      </div>
+      <div>
+        <p class="demo-title">✅ 권장 방식</p>
+        <div class="paycard">
+          <div class="meta">결제 요청 · 카페 온결 · <span class="num">12/02 23:59</span>까지</div>
+          <div class="amt num">12,500원</div>
+          <div class="url" id="shUrl">https://pay.example.kr/l/7KX2-Q9MD</div>
+          <div class="row">
+            <button class="btn" type="button" id="shGood">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+              <span id="shGoodLabel">결제 링크 보내기</span>
+            </button>
+          </div>
+          <div class="fakesheet" id="shSheet" hidden role="dialog" aria-modal="false" aria-labelledby="shSheetT">
+            <b id="shSheetT" style="font-size:.85rem">(시뮬레이션) 시스템 공유 시트</b>
+            <div class="apps"><button type="button" data-pick="카카오톡">카카오톡</button><button type="button" data-pick="메시지">메시지</button><button type="button" data-pick="메일">메일</button><button type="button" data-pick="__close">닫기 ✕</button></div>
+          </div>
+          <div class="fallback" id="shFallback" hidden>
+            <h4 id="shFbT">링크 보내는 방법</h4>
+            <ul aria-labelledby="shFbT">
+              <li><button type="button" id="shCopy">🔗 링크 복사</button></li>
+              <li><a id="shSms" href="#">💬 문자로 보내기</a></li>
+              <li><a id="shMail" href="#">✉️ 메일로 보내기</a></li>
+            </ul>
+          </div>
+          <div class="status" id="shStatus" role="status" aria-live="polite"></div>
+        </div>
+        <p class="cap">지원하면 시스템 시트, 아니면 같은 자리에서 폴백 목록을 펼친다. 시트를 닫은 건 사용자의 선택이라 아무 말도 하지 않는다.</p>
+      </div>
+    </div>
+    <div class="log" id="shLog" aria-label="이벤트 로그"></div>
+    <p class="cap long">⚠️ <code>share()</code>는 클릭 직후의 <b>사용자 활성화</b>(transient activation — 브라우저가 "방금 사람이 눌렀다"고 인정하는 짧은 시간) 안에서만 열린다. 클릭 뒤 링크 생성 API를 오래 기다리면 <code>NotAllowedError</code>가 날 수 있으니 링크는 미리 만들어 둔다.</p>
+  </div>
+
+  <pre><code>// 공유 버튼 핸들러 — 링크(url)는 화면을 그릴 때 미리 만들어 둔다
+async function onShareClick(link) {
+  const data = {
+    title: `${link.merchant} 결제 요청`,
+    text: `${link.amountText} · ${link.expiresText}까지`,
+    url: link.url,             // 앱에 따라 text를 버리기도 하니 핵심 정보는 url 랜딩에
+  };
+  if (navigator.canShare?.(data)) {
+    try {
+      await navigator.share(data);  // 성공해도 "어디로 보냈는지"는 알 수 없다
+      return;
+    } catch (e) {
+      if (e.name === 'AbortError') return;      // 사용자가 시트를 닫음 → 조용히
+      // NotAllowedError(활성화 만료) 등은 폴백으로
+    }
+  }
+  openFallbackMenu(link);  // 링크 복사 · sms: · mailto:
+}
+
+// 폴백 링크 — 본문은 반드시 encodeURIComponent
+const body = encodeURIComponent(`${data.text}\n${data.url}`);
+smsA.href  = `sms:?&amp;body=${body}`;   // iOS/Android 구분자 차이가 있어 실기기 확인 필요
+mailA.href = `mailto:?subject=${encodeURIComponent(data.title)}&amp;body=${body}`;</code></pre>
+  <div class="note">참고: <a href="https://developer.mozilla.org/docs/Web/API/Navigator/share" target="_blank" rel="noopener">MDN Navigator.share()</a>, <a href="https://web.dev/articles/web-share" target="_blank" rel="noopener">web.dev — Web Share API</a>, <a href="https://caniuse.com/web-share" target="_blank" rel="noopener">caniuse — Web Share</a> (지원 범위는 수시로 바뀌니 배포 전 확인)</div>
+</section>
+
+<!-- ============ 2. 생년월일 6자리 ============ -->
+<section class="card" id="birth" aria-labelledby="h-birth">
+  <h2 id="h-birth">⌨️ 카드 본인확인 생년월일 6자리 — 한 칸에 숫자로 받고, 읽어서 되돌려 주고, 없는 날짜만 막기 <span class="tag">입력·폼</span></h2>
+  <p class="lead">국내 수기(키인) 결제에서 개인카드는 보통 <b>생년월일 6자리(YYMMDD)</b>, 법인카드는 <b>사업자등록번호 10자리</b>로 본인확인을 한다(카드사·PG마다 다를 수 있음). 달력 위젯이나 3칸 드롭다운보다 <b>한 칸 숫자 입력</b>이 빠르고, 실수는 "1990년 3월 14일"처럼 읽어 주는 문장으로 잡는다.</p>
+
+  <div class="demo">
+    <div class="grid2">
+      <div>
+        <p class="demo-title">❌ 년·월·일 3칸 드롭다운</p>
+        <div class="field">
+          <span style="font-weight:600;font-size:.9rem" id="b3l">생년월일</span>
+          <div class="three" role="group" aria-labelledby="b3l">
+            <select aria-label="년" id="b3y"></select>
+            <select aria-label="월" id="b3m"></select>
+            <select aria-label="일" id="b3d"></select>
+          </div>
+        </div>
+        <p class="cap">연도를 100개 가까이 스크롤해야 하고, 2월 31일 같은 없는 날도 고를 수 있다. 자동 채움·붙여넣기도 안 먹는다.</p>
+      </div>
+      <div>
+        <p class="demo-title">✅ 한 칸 6자리 + 읽어 주기</p>
+        <div class="radio-seg" role="radiogroup" aria-label="카드 종류">
+          <label><input type="radio" name="ctype" value="p" checked> 개인카드</label>
+          <label><input type="radio" name="ctype" value="c"> 법인카드</label>
+        </div>
+        <div class="field">
+          <label for="bIn" id="bLabel">카드 소유자 생년월일</label>
+          <span class="hint" id="bHint">6자리 숫자 · 예) 900314</span>
+          <input id="bIn" type="text" inputmode="numeric" autocomplete="off" maxlength="12" aria-describedby="bHint bRead" spellcheck="false" />
+          <div class="readback muted" id="bRead" aria-live="polite"></div>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <span class="cap" style="margin:0">붙여넣기 테스트:</span>
+          <button class="btn ghost sm" type="button" data-paste="1990-03-14">1990-03-14</button>
+          <button class="btn ghost sm" type="button" data-paste="000229">000229</button>
+          <button class="btn ghost sm" type="button" data-paste="010229">010229</button>
+          <button class="btn ghost sm" type="button" data-paste="901331">901331</button>
+        </div>
+        <p class="cap">하이픈·점·8자리는 조용히 6자리로 정리한다. 에러는 6자리가 다 찼거나 칸을 떠날 때만. "없는 날짜"만 막고, 실제 일치 여부는 카드사 승인 응답으로 판단한다.</p>
+      </div>
+    </div>
+  </div>
+
+  <pre><code>// YYMMDD → 실제 날짜 (세기 추정 + 윤년 + 미래 날짜 차단)
+function parseBirth6(raw, today = kstToday()) {
+  let d = raw.replace(/\D/g, '');
+  if (d.length === 8) d = d.slice(2);          // 19900314 → 900314
+  if (d.length !== 6) return { ok: false, reason: 'len' };
+  const yy = +d.slice(0, 2), mm = +d.slice(2, 4), dd = +d.slice(4, 6);
+  const curYY = today.year % 100;
+  // 올해 두 자리보다 크면 1900년대로 본다 (예: 2026년 기준 27~99 → 19xx)
+  const year = yy > curYY ? 1900 + yy : 2000 + yy;
+  if (mm < 1 || mm > 12) return { ok: false, reason: 'month' };
+  const last = new Date(Date.UTC(year, mm, 0)).getUTCDate(); // 그 달의 마지막 날
+  if (dd < 1 || dd > last) return { ok: false, reason: 'day', year, mm, last };
+  const key = year * 10000 + mm * 100 + dd;
+  if (key > today.year * 10000 + today.month * 100 + today.day)
+    return { ok: false, reason: 'future' };
+  return { ok: true, value: d, year, mm, dd };  // 서버로는 6자리 문자열만
+}
+
+&lt;input inputmode="numeric" autocomplete="off" maxlength="12"
+       aria-describedby="hint readback" /&gt;
+&lt;!-- type="number" 금지: 앞자리 0(000229)이 사라진다 --&gt;</code></pre>
+  <div class="note">참고: <a href="https://developer.mozilla.org/docs/Web/HTML/Global_attributes/inputmode" target="_blank" rel="noopener">MDN inputmode</a>, <a href="https://design-system.service.gov.uk/patterns/dates/" target="_blank" rel="noopener">GOV.UK Design System — Dates 패턴</a> (기억하는 날짜는 달력 대신 직접 입력), <a href="https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html" target="_blank" rel="noopener">WCAG 3.3.1 Error Identification</a></div>
+</section>
+
+<!-- ============ 3. scheduler.yield ============ -->
+<section class="card" id="yield" aria-labelledby="h-yield">
+  <h2 id="h-yield">🌀 scheduler.yield() — 긴 계산을 잘게 끊어 클릭·타이핑이 먼저 처리되게, 끊긴 뒤엔 줄 맨 앞에서 이어가기 <span class="tag">트렌드·개념</span></h2>
+  <p class="lead">메인 스레드에서 50ms 넘게 도는 일을 <b>긴 작업(long task)</b>이라 한다. 그동안은 클릭·키 입력이 줄을 서서 기다리고, 이게 <b>INP</b>(Interaction to Next Paint — 사용자가 누른 뒤 화면이 반응하기까지의 시간 지표)를 망친다. <code>await scheduler.yield()</code>는 잠깐 양보했다가 <b>다른 작업들보다 먼저</b> 이어서 실행되도록 해 준다. 정산 2만 건 집계를 돌리며 오른쪽 입력창에 타이핑해 보자.</p>
+
+  <div class="demo">
+    <div class="ctl">방식:
+      <div class="seg" role="group" aria-label="실행 방식" id="yMode">
+        <button type="button" data-m="block" aria-pressed="true">한 번에(양보 없음)</button>
+        <button type="button" data-m="timeout" aria-pressed="false">setTimeout(0)로 끊기</button>
+        <button type="button" data-m="yield" aria-pressed="false">scheduler.yield()</button>
+      </div>
+      <span id="ySup" class="pill"></span>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div>
+        <div class="row">
+          <button class="btn" type="button" id="yRun">정산 20,000건 집계</button>
+          <div class="spinner" aria-hidden="true" title="CSS 애니메이션: 메인 스레드가 막히면 크롬 등에선 계속 돌 수도 있음"></div>
+        </div>
+        <div class="bar" style="margin-top:10px" role="progressbar" aria-label="집계 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="yBarWrap"><i id="yBar"></i></div>
+        <div class="stats">
+          <div class="stat"><b class="num" id="yMax">–</b><span>최장 연속 실행(ms) · 이 동안 입력 대기</span></div>
+          <div class="stat"><b class="num" id="yTotal">–</b><span>총 소요(ms)</span></div>
+          <div class="stat"><b class="num" id="yChunks">–</b><span>끊은 횟수</span></div>
+          <div class="stat"><b class="num" id="yTicks">–</b><span>도중에 끼어든 다른 타이머</span></div>
+        </div>
+      </div>
+      <div>
+        <label for="yType" style="font-weight:600;font-size:.9rem">작업 중 여기에 타이핑</label>
+        <input id="yType" class="typebox" type="text" placeholder="가나다라…" autocomplete="off" />
+        <p class="cap" style="margin-top:6px">입력 반응 지연(키 입력 → 처리): <b class="num" id="yLag">–</b> ms (최대 <b class="num" id="yLagMax">–</b>)</p>
+        <div class="status" id="yStatus" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="log" id="yLog" aria-label="실행 로그"></div>
+    <p class="cap long">"최장 연속 실행"은 양보 없이 한 번에 돈 가장 긴 구간이다. 한 번에 돌리면 수백 ms, 끊으면 40ms 안팎이 된다. "끼어든 타이머"는 페이지에 따로 도는 25ms 타이머(서드파티 스크립트 흉내)가 작업 도중 몇 번 실행됐는지다 — setTimeout(0)은 그 타이머들 뒤에 줄을 서지만, scheduler.yield()는 이어서 할 일이 앞줄로 가서 거의 끼어들지 못한다(입력 이벤트는 그보다도 먼저 처리된다).</p>
+  </div>
+
+  <pre><code>// 지원 안 하면 setTimeout으로 폴백 (Safari 등)
+const yieldToMain = () =>
+  globalThis.scheduler?.yield
+    ? scheduler.yield()
+    : new Promise((r) => setTimeout(r, 0));
+
+async function aggregate(rows, { signal } = {}) {
+  const sum = new Map();
+  let last = performance.now();
+  for (let i = 0; i &lt; rows.length; i++) {
+    const r = rows[i];
+    sum.set(r.merchant, (sum.get(r.merchant) ?? 0) + r.amount);
+    // 매 줄마다 양보하면 오히려 느리다 → 시간 예산(예: 40ms)마다 한 번
+    if (performance.now() - last &gt; 40) {
+      await yieldToMain();
+      signal?.throwIfAborted();        // 다시 눌렀으면 옛 작업은 중단
+      onProgress(i / rows.length);
+      last = performance.now();
+    }
+  }
+  return sum;
+}
+// 진짜 무거운 건 Web Worker로 보내는 게 정답일 수 있다.
+// yield는 "DOM을 만져야 해서 메인 스레드를 못 떠나는 일"에 특히 맞다.</code></pre>
+  <div class="note">참고: <a href="https://developer.mozilla.org/docs/Web/API/Scheduler/yield" target="_blank" rel="noopener">MDN Scheduler.yield()</a>, <a href="https://developer.chrome.com/blog/use-scheduler-yield" target="_blank" rel="noopener">Chrome for Developers — Use scheduler.yield() to break up long tasks</a>, <a href="https://caniuse.com/mdn-api_scheduler_yield" target="_blank" rel="noopener">caniuse — scheduler.yield</a></div>
+</section>
+
+<div class="footer">Design Inspiration Daily · 2026-11-30 (월) · self-contained · ?embed=sharelink|birth|yield · ?theme=dark</div>
+</div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,qs=new URLSearchParams(location.search);
+const setTheme=t=>{root.setAttribute('data-theme',t);const b=$('#themeBtn');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'라이트 모드':'다크 모드'};
+setTheme(qs.get('theme')==='dark'||(!qs.get('theme')&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+$('#themeBtn').addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+const emb=qs.get('embed');
+if(emb&&document.getElementById(emb)){root.classList.add('embed-mode');document.getElementById(emb).classList.add('embed-show')}
+const press=(group,btn)=>group.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+const ts=()=>new Date().toLocaleTimeString('ko-KR',{hour12:false});
+
+/* ===== 1. 공유 버튼 ===== */
+(()=>{
+const LINK={merchant:'카페 온결',amountText:'12,500원',expiresText:'12/02 23:59',url:'https://pay.example.kr/l/7KX2-Q9MD'};
+const data={title:`${LINK.merchant} 결제 요청`,text:`${LINK.amountText} · ${LINK.expiresText}까지`,url:LINK.url};
+let env='ok';
+const logEl=$('#shLog');const log=m=>{logEl.textContent=`[${ts()}] ${m}\n`+logEl.textContent};
+const realSup=typeof navigator.share==='function';
+$('#shRealSup').textContent=`이 브라우저: navigator.share ${realSup?'있음 ✅':'없음 — "실제 API" 모드에선 폴백이 열림'}`;
+const envBtns=$$('#shEnv button');
+envBtns.forEach(b=>b.addEventListener('click',()=>{press(envBtns,b);env=b.dataset.env;$('#shFallback').hidden=true;$('#shSheet').hidden=true;$('#shStatus').textContent='';$('#shBadStatus').textContent='';log(`환경: ${b.textContent}`)}));
+
+// 가짜 share: 시트를 보여주고 선택/닫힘으로 resolve/reject
+let pendingSheet=null;
+function fakeShare(){
+  return new Promise((res,rej)=>{
+    const sheet=$('#shSheet');sheet.hidden=false;pendingSheet={res,rej};
+    sheet.querySelector('button').focus();
+    if(env==='abort'){setTimeout(()=>{if(pendingSheet){closeSheet('__close')}},900)}
+  });
+}
+function closeSheet(pick){
+  const p=pendingSheet;if(!p)return;pendingSheet=null;$('#shSheet').hidden=true;$('#shGood').focus();
+  if(pick==='__close'){const e=new DOMException('Share canceled','AbortError');p.rej(e)}else{log(`(시트) ${pick} 선택`);p.res()}
+}
+$$('#shSheet [data-pick]').forEach(b=>b.addEventListener('click',()=>closeSheet(b.dataset.pick)));
+$('#shSheet').addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet('__close')});
+
+const api=()=>{
+  if(env==='real')return{can:d=>typeof navigator.canShare==='function'?navigator.canShare(d):realSup,share:d=>navigator.share(d)};
+  if(env==='none')return{can:()=>false,share:null};
+  return{can:()=>true,share:()=>fakeShare()};
+};
+
+// ❌ naive
+$('#shBad').addEventListener('click',async()=>{
+  const st=$('#shBadStatus');st.textContent='';
+  const a=api();
+  try{
+    if(!a.share)throw new TypeError('navigator.share is not a function');
+    await a.share(data);st.innerHTML='<span class="pill ok">공유 완료!</span> (정말 보냈는지는 모름)';log('naive: resolve → "공유 완료"라고 단정');
+  }catch(e){st.innerHTML=`<span class="pill bad">공유에 실패했습니다</span> <code>${e.name}</code>`;log(`naive: ${e.name} → 무조건 실패 토스트`)}
+});
+
+// ✅ good
+const fb=$('#shFallback'),st=$('#shStatus');
+const body=encodeURIComponent(`${data.title}\n${data.text}\n${data.url}`);
+$('#shSms').href=`sms:?&body=${body}`;
+$('#shMail').href=`mailto:?subject=${encodeURIComponent(data.title)}&body=${body}`;
+$$('#shSms,#shMail').forEach(a=>a.addEventListener('click',e=>{if(env!=='real'){e.preventDefault();log(`폴백: ${a.textContent.trim()} → ${a.getAttribute('href').slice(0,40)}…`);st.textContent=`${a.textContent.trim().slice(2)} 앱을 여는 중… (데모에선 열지 않음)`}}));
+function openFallback(reason){fb.hidden=false;$('#shGood').setAttribute('aria-expanded','true');$('#shCopy').focus();log(`폴백 메뉴 열림 (${reason})`)}
+$('#shGood').addEventListener('click',async()=>{
+  st.textContent='';
+  if(!fb.hidden){fb.hidden=true;$('#shGood').setAttribute('aria-expanded','false');return}
+  const a=api();
+  if(a.share&&a.can(data)){
+    try{await a.share(data);st.textContent='공유 시트로 보냈어요.';log('good: resolve → 담백하게 알림')}
+    catch(e){
+      if(e.name==='AbortError'){log('good: AbortError → 사용자가 닫음, 아무 말 안 함');return}
+      log(`good: ${e.name} → 폴백`);openFallback(e.name)}
+  }else{
+    $('#shGood').setAttribute('aria-haspopup','true');openFallback('미지원');
+  }
+});
+$('#shCopy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(data.url);st.textContent='링크를 복사했어요. 붙여넣어 보내 주세요.';log('폴백: 클립보드 복사 성공')}
+  catch(e){
+    // 클립보드도 막히면 URL을 선택해 둠
+    const r=document.createRange();r.selectNodeContents($('#shUrl'));const s=getSelection();s.removeAllRanges();s.addRange(r);
+    st.textContent='자동 복사가 막혀 링크를 선택해 뒀어요. Ctrl+C로 복사하세요.';log(`폴백: 복사 실패(${e.name}) → 텍스트 선택`)}
+});
+fb.addEventListener('keydown',e=>{if(e.key==='Escape'){fb.hidden=true;$('#shGood').setAttribute('aria-expanded','false');$('#shGood').focus()}});
+})();
+
+/* ===== 2. 생년월일 ===== */
+(()=>{
+// KST 오늘
+const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
+const today={year:p[0],month:p[1],day:p[2]};
+// 3칸 드롭다운
+const y=$('#b3y'),m=$('#b3m'),d=$('#b3d');
+y.innerHTML='<option value="">년</option>'+Array.from({length:100},(_,i)=>`<option>${today.year-i}</option>`).join('');
+m.innerHTML='<option value="">월</option>'+Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join('');
+d.innerHTML='<option value="">일</option>'+Array.from({length:31},(_,i)=>`<option>${i+1}</option>`).join('');
+
+function parseBirth6(raw){
+  let s=raw.replace(/\D/g,'');
+  if(s.length===8)s=s.slice(2);
+  if(s.length!==6)return{ok:false,reason:'len',len:s.length};
+  const yy=+s.slice(0,2),mm=+s.slice(2,4),dd=+s.slice(4,6);
+  const year=yy>today.year%100?1900+yy:2000+yy;
+  if(mm<1||mm>12)return{ok:false,reason:'month',mm};
+  const last=new Date(Date.UTC(year,mm,0)).getUTCDate();
+  if(dd<1||dd>last)return{ok:false,reason:'day',year,mm,dd,last};
+  if(year*1e4+mm*100+dd>today.year*1e4+today.month*100+today.day)return{ok:false,reason:'future',year,mm,dd};
+  return{ok:true,value:s,year,mm,dd};
+}
+function parseBiz(raw){const s=raw.replace(/\D/g,'');if(s.length!==10)return{ok:false,reason:'len',len:s.length};
+  const w=[1,3,7,1,3,7,1,3,5];let sum=0;for(let i=0;i<9;i++)sum+=+s[i]*w[i];sum+=Math.floor(+s[8]*5/10);
+  const ok=(10-sum%10)%10===+s[9];return ok?{ok:true,value:s,fmt:`${s.slice(0,3)}-${s.slice(3,5)}-${s.slice(5)}`}:{ok:false,reason:'chk'}}
+
+const inp=$('#bIn'),rb=$('#bRead');let mode='p',touched=false;
+function setRead(cls,txt){rb.className='readback '+cls;rb.textContent=txt}
+function render(final){
+  const v=inp.value;const digits=v.replace(/\D/g,'');
+  if(!digits){inp.removeAttribute('aria-invalid');setRead('muted','');return}
+  if(mode==='p'){
+    const r=parseBirth6(v);
+    if(r.ok){inp.setAttribute('aria-invalid','false');setRead('ok',`✓ ${r.year}년 ${r.mm}월 ${r.dd}일`);return}
+    if(r.reason==='len'&&!final&&r.len<6){inp.removeAttribute('aria-invalid');setRead('muted',`${r.len}/6자리`);return}
+    inp.setAttribute('aria-invalid','true');
+    const msg={len:'생년월일 6자리를 입력해 주세요. 예) 900314',month:`월은 01~12만 가능해요 (입력: ${String(r.mm).padStart(2,'0')})`,
+      day:`${r.year}년 ${r.mm}월은 ${r.last}일까지예요${r.mm===2&&r.dd===29?' (윤년 아님)':''}`,future:'오늘 이후 날짜예요. 앞 두 자리(연도)를 확인해 주세요.'}[r.reason];
+    setRead('bad','⚠ '+msg);
+  }else{
+    const r=parseBiz(v);
+    if(r.ok){inp.setAttribute('aria-invalid','false');setRead('ok',`✓ 사업자등록번호 ${r.fmt} (형식 확인 — 진위는 조회로)`);return}
+    if(r.reason==='len'&&!final&&r.len<10){inp.removeAttribute('aria-invalid');setRead('muted',`${r.len}/10자리`);return}
+    inp.setAttribute('aria-invalid','true');setRead('bad',r.reason==='len'?'⚠ 사업자등록번호 10자리를 입력해 주세요.':'⚠ 번호를 다시 확인해 주세요 (검증 자리 불일치).');
+  }
+}
+function normalize(){
+  // 하이픈·점·공백 제거, 8자리 생년월일이면 6자리로
+  let s=inp.value.replace(/\D/g,'');
+  if(mode==='p'&&s.length===8)s=s.slice(2);
+  const max=mode==='p'?6:10;s=s.slice(0,max);
+  if(inp.value!==s)inp.value=s;
+}
+inp.addEventListener('input',()=>{normalize();const full=inp.value.length===(mode==='p'?6:10);render(full||touched)});
+inp.addEventListener('blur',()=>{touched=true;render(true)});
+inp.addEventListener('focus',()=>{});
+$$('input[name=ctype]').forEach(r=>r.addEventListener('change',()=>{
+  mode=r.value;touched=false;inp.value='';render(false);
+  if(mode==='p'){$('#bLabel').textContent='카드 소유자 생년월일';$('#bHint').textContent='6자리 숫자 · 예) 900314'}
+  else{$('#bLabel').textContent='사업자등록번호';$('#bHint').textContent='10자리 숫자 · 하이픈 없이 입력해도 돼요'}
+}));
+$$('[data-paste]').forEach(b=>b.addEventListener('click',()=>{
+  if(mode!=='p'){$$('input[name=ctype]')[0].click()}
+  inp.value=b.dataset.paste;inp.dispatchEvent(new Event('input'));touched=true;render(true);inp.focus()}));
+})();
+
+/* ===== 3. scheduler.yield ===== */
+(()=>{
+const has=!!(globalThis.scheduler&&typeof scheduler.yield==='function');
+const sup=$('#ySup');sup.className='pill '+(has?'ok':'warn');sup.textContent=has?'이 브라우저: scheduler.yield 지원':'미지원 → setTimeout 폴백으로 동작';
+let mode='block';const mb=$$('#yMode button');
+mb.forEach(b=>b.addEventListener('click',()=>{press(mb,b);mode=b.dataset.m}));
+const logEl=$('#yLog');const log=t=>{logEl.textContent=`[${ts()}] ${t}\n`+logEl.textContent};
+const MER=['카페 온결','편의점 하루','서점 바람','꽃집 소담','분식 모락','약국 늘봄','세탁 맑음','빵집 오븐'];
+const rows=Array.from({length:20000},(_,i)=>({merchant:MER[i%MER.length],amount:((i*7919)%50000)+1000}));
+const yieldToMain=()=>mode==='yield'&&has?scheduler.yield():new Promise(r=>setTimeout(r,0));
+// 한 줄 처리에 일부러 비용을 줌 (실제 앱의 포맷·검증·DOM 계산 흉내)
+function heavy(r){let x=r.amount;for(let k=0;k<1800;k++){x=(x*1103515245+12345)%2147483648}return x}
+
+// 멈춤 측정: 25ms 타이머가 얼마나 늦게 불리는지
+let maxGap=0,monitoring=false,ticks=0;
+setInterval(()=>{if(monitoring)ticks++},25);
+// 입력 지연 측정
+let lagMax=0;
+$('#yType').addEventListener('keydown',e=>{const lag=performance.now()-e.timeStamp;lagMax=Math.max(lagMax,lag);$('#yLag').textContent=Math.round(lag);$('#yLagMax').textContent=Math.round(lagMax)});
+
+let ctrl=null;const bar=$('#yBar'),bw=$('#yBarWrap'),btn=$('#yRun');
+const setProg=f=>{const p=Math.round(f*100);bar.style.width=p+'%';bw.setAttribute('aria-valuenow',p)};
+btn.addEventListener('click',async()=>{
+  ctrl?.abort();const my=new AbortController();ctrl=my;
+  maxGap=0;ticks=0;lagMax=0;$('#yMax').textContent='–';$('#yTicks').textContent='–';$('#yLagMax').textContent='–';$('#yLag').textContent='–';
+  setProg(0);$('#yStatus').textContent='집계 중…';btn.setAttribute('aria-busy','true');
+  const label={block:'한 번에',timeout:'setTimeout(0)',yield:has?'scheduler.yield()':'yield(폴백)'}[mode];
+  log(`시작: ${label}`);
+  // 한 프레임 쉬어 상태 문구가 그려지게
+  await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
+  monitoring=true;
+  const t0=performance.now();let chunks=0,last=t0;const sum=new Map();
+  try{
+    if(mode==='block'){
+      for(const r of rows){heavy(r);sum.set(r.merchant,(sum.get(r.merchant)??0)+r.amount)}
+      maxGap=performance.now()-t0;setProg(1);
+    }else{
+      last=performance.now();
+      for(let i=0;i<rows.length;i++){
+        const r=rows[i];heavy(r);sum.set(r.merchant,(sum.get(r.merchant)??0)+r.amount);
+        if(performance.now()-last>40){
+          maxGap=Math.max(maxGap,performance.now()-last);chunks++;await yieldToMain();
+          if(my.signal.aborted)throw new DOMException('aborted','AbortError');
+          setProg(i/rows.length);last=performance.now();
+        }
+      }
+      maxGap=Math.max(maxGap,performance.now()-last);setProg(1);
+    }
+    const total=performance.now()-t0;monitoring=false;
+    $('#yTotal').textContent=Math.round(total);$('#yMax').textContent=Math.round(maxGap);$('#yTicks').textContent=ticks;$('#yChunks').textContent=chunks;
+    const top=[...sum].sort((a,b)=>b[1]-a[1])[0];
+    $('#yStatus').textContent=`완료 · 가맹점 ${sum.size}곳 · 최다 ${top[0]}`;
+    log(`완료: ${label} · 총 ${Math.round(total)}ms · 끊음 ${chunks}회 · 최장 연속 ${Math.round(maxGap)}ms · 끼어든 타이머 ${ticks}회`);
+  }catch(e){if(e.name==='AbortError'){log(`중단: 새 요청이 들어와 옛 작업 폐기 (${label})`)}else throw e}
+  finally{if(ctrl===my){btn.removeAttribute('aria-busy');ctrl=null}}
+});
+})();
+})();
+</script>
+</body>
+</html>
