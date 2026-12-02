@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Design Inspiration Daily — 2026-12-02 (수)</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--surface-2:#f0f2f5;--text:#14181f;--muted:#5b6472;--border:#d9dee6;--brand:#4f46e5;--brand-ink:#fff;--brand-soft:#eef0fe;--ok:#15803d;--ok-soft:#e3f5e9;--warn:#92400e;--warn-soft:#fdf3e3;--bad:#b91c1c;--bad-soft:#fdecec;--ring:#2563eb;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06)}
+[data-theme="dark"]{--bg:#0b0e13;--surface:#141922;--surface-2:#1b212c;--text:#e7ebf2;--muted:#9aa4b2;--border:#2f3846;--brand:#8b8cf9;--brand-ink:#0b0e13;--brand-soft:#20233a;--ok:#34d399;--ok-soft:#123024;--warn:#fbbf24;--warn-soft:#2b2210;--bad:#f87171;--bad-soft:#2d1515;--ring:#60a5fa;--shadow:none}
+html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:26px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+header.top h1{font-size:1.4rem;margin:0 0 4px}.date{color:var(--muted);font-size:.92rem}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.toggle{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+nav.toc a{text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.86rem}
+nav.toc a:hover{border-color:var(--brand);color:var(--brand)}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin:0 0 26px}
+h2{font-size:1.16rem;margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:3px 9px}
+p.lead{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.demo{margin-top:14px;padding:18px;border:1px dashed var(--border);border-radius:12px;background:var(--surface-2)}
+.demo-title{font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 10px}
+.cap{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.note{margin-top:16px;font-size:.85rem;color:var(--muted);background:var(--surface-2);border-left:3px solid var(--brand);border-radius:6px;padding:10px 12px}
+.note a{color:var(--brand)}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow:auto;font-size:.82rem;line-height:1.5;margin:12px 0 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.btn{cursor:pointer;font-weight:600;border-radius:10px;padding:9px 16px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:40px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.sm{padding:5px 10px;font-size:.82rem;min-height:32px}
+.btn.block{width:100%}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{cursor:pointer;border:0;background:transparent;padding:6px 12px;font-size:.84rem}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:34px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctl{display:flex;gap:6px;align-items:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap;margin-bottom:10px}
+.log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:10px;min-height:60px;max-height:170px;overflow:auto;color:var(--muted);white-space:pre-wrap}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.pill.ok{color:var(--ok);background:var(--ok-soft)}.pill.warn{color:var(--warn);background:var(--warn-soft)}.pill.bad{color:var(--bad);background:var(--bad-soft)}
+.num{font-variant-numeric:tabular-nums}
+
+/* price change */
+.checkout{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;max-width:440px}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:.9rem}
+.lines li:last-child{border-bottom:0}
+.lines .amt{text-align:right;white-space:nowrap}
+.lines li.changed{background:var(--warn-soft);margin:0 -8px;padding:6px 8px;border-radius:6px}
+.lines li.removed .name{text-decoration:line-through;color:var(--muted)}
+.lines s{color:var(--muted);font-size:.82rem;margin-right:4px}
+.why{display:block;font-size:.76rem;color:var(--warn)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:10px 0 12px;font-weight:700}
+.total .big{font-size:1.2rem}
+.delta{font-size:.8rem;font-weight:700;margin-left:6px}
+.delta.up{color:var(--bad)}.delta.down{color:var(--ok)}
+.changebox{border:1px solid var(--warn);background:var(--warn-soft);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.changebox h3{margin:0 0 4px;font-size:.95rem}
+.changebox p{margin:0;font-size:.84rem}
+.changebox.bad{border-color:var(--bad);background:var(--bad-soft)}
+.result{margin-top:10px;font-size:.88rem;font-weight:600}
+
+/* phone */
+.field{display:grid;gap:6px;max-width:360px}
+.field label{font-weight:600;font-size:.9rem}
+.field input{border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:10px 12px;font-size:1.05rem;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.field input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.hint{font-size:.8rem;color:var(--muted);margin:0}
+.err{font-size:.82rem;color:var(--bad);margin:0;font-weight:600}
+.okmsg{font-size:.82rem;color:var(--ok);margin:0;font-weight:600}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.84rem;margin:12px 0 0}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-family:ui-monospace,Menlo,Consolas,monospace}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{cursor:pointer;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:.78rem;font-family:ui-monospace,Menlo,Consolas,monospace}
+.readback{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border);font-size:.88rem}
+
+/* moveBefore */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px}
+@media (max-width:620px){.layout{grid-template-columns:1fr}}
+.slot{border:2px dashed var(--border);border-radius:12px;padding:10px;min-height:190px;background:var(--surface)}
+.slot h4{margin:0 0 8px;font-size:.8rem;color:var(--muted)}
+.mover{border:1px solid var(--brand);border-radius:10px;padding:10px;background:var(--brand-soft)}
+.mover iframe{width:100%;height:92px;border:1px solid var(--border);border-radius:8px;background:#fff}
+.spin{display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid var(--brand);border-right-color:transparent;animation:sp 2.4s linear infinite;vertical-align:middle}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bar{height:6px;border-radius:3px;background:var(--border);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:30%;background:var(--brand);animation:slide 6s linear infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+.support{font-size:.84rem;margin:0 0 10px}
+
+/* embed */
+html.embed-mode body{background:transparent}
+html.embed-mode .wrap{max-width:none;padding:8px}
+html.embed-mode header.top,html.embed-mode nav.toc,html.embed-mode .footer{display:none}
+html.embed-mode section.card{display:none}
+html.embed-mode section.card.embed-show{display:block;box-shadow:none;border:0;padding:4px}
+html.embed-mode .embed-show p.lead,html.embed-mode .embed-show pre,html.embed-mode .embed-show .note,html.embed-mode .embed-show .cap.long{display:none}
+html.embed-mode .embed-show h2{font-size:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>🎨 Design Inspiration Daily</h1>
+    <div class="date">2026-12-02 (수) · 결제·체크아웃 UX / 입력·폼 / 트렌드</div>
+  </div>
+  <button class="toggle" id="themeBtn" type="button" aria-pressed="false">다크 모드</button>
+</header>
+<nav class="toc" aria-label="오늘 항목">
+  <a href="#pricechange">💳 결제 직전 금액 변경</a>
+  <a href="#phone">⌨️ 휴대폰 번호 입력</a>
+  <a href="#movebefore">🌀 moveBefore()</a>
+</nav>
+
+<!-- ============ 1. 결제 직전 금액 변경 ============ -->
+<section class="card" id="pricechange" aria-labelledby="h-pc">
+  <h2 id="h-pc">💳 결제 직전 금액 변경 — 몰래 바꿔 청구하지 말고, 무엇이 왜 바뀌었는지 줄 단위로 보여주고, 새 금액으로 한 번 더 누르게 <span class="tag">결제·체크아웃 UX</span></h2>
+  <p class="lead">결제 버튼을 누른 순간 서버의 가격·재고·쿠폰이 화면과 다를 수 있습니다. 원칙은 하나: <b>사용자가 본 금액이 아니면 청구하지 않는다.</b> 클라이언트는 "내가 본 금액(expectedAmount)"을 같이 보내고, 서버는 다르면 결제하지 않고 409로 새 견적을 돌려줍니다.</p>
+
+  <div class="demo">
+    <p class="demo-title">라이브 — 시나리오를 고르고 [결제하기]</p>
+    <div class="ctl"><span id="scLbl">서버 상황</span>
+      <div class="seg" role="group" aria-labelledby="scLbl" id="scSeg">
+        <button type="button" data-v="none" aria-pressed="true">변동 없음</button>
+        <button type="button" data-v="up" aria-pressed="false">가격 인상</button>
+        <button type="button" data-v="down" aria-pressed="false">가격 인하</button>
+        <button type="button" data-v="soldout" aria-pressed="false">품절</button>
+        <button type="button" data-v="coupon" aria-pressed="false">쿠폰 만료</button>
+      </div>
+    </div>
+    <div class="ctl"><span id="modeLbl">처리 방식</span>
+      <div class="seg" role="group" aria-labelledby="modeLbl" id="modeSeg">
+        <button type="button" data-v="good" aria-pressed="true">좋은 예: 다시 확인</button>
+        <button type="button" data-v="bad" aria-pressed="false">나쁜 예: 조용히 반영</button>
+      </div>
+      <button type="button" class="btn sm ghost" id="pcReset">처음으로</button>
+    </div>
+
+    <div class="checkout" id="checkout">
+      <div class="changebox" id="changeBox" role="region" aria-labelledby="chTitle" hidden>
+        <h3 id="chTitle" tabindex="-1"></h3>
+        <p id="chBody"></p>
+      </div>
+      <ul class="lines" id="lines" aria-label="주문 내역"></ul>
+      <div class="total"><span>결제 금액</span><span class="num" id="totalOut"></span></div>
+      <div class="row" id="actions"></div>
+      <p class="result" id="pcResult" role="status" aria-live="polite"></p>
+    </div>
+    <div class="log" id="pcLog" aria-label="요청 로그"></div>
+    <p class="cap">인상·인하·품절·쿠폰 만료 모두 같은 규칙: 바뀐 줄만 노란 배경 + "이전 값 → 새 값 + 이유", 총액 증감을 숫자와 말로, 버튼 문장에 새 금액. 포커스는 변경 안내 제목으로 옮겨 낭독기가 바로 읽게 합니다.</p>
+  </div>
+
+  <pre><code>// 결제 요청에 "사용자가 본 금액"과 견적 ID를 같이 보낸다
+const res = await fetch('/api/payments', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
+  body: JSON.stringify({ quoteId: quote.id, expectedAmount: quote.total }),
+});
+if (res.status === 409) {
+  const { code, quote: next } = await res.json(); // PRICE_CHANGED | SOLD_OUT | COUPON_EXPIRED
+  setQuote(next);                 // 새 견적으로 화면 교체 (결제는 일어나지 않았음)
+  setDiff(diffQuotes(quote, next)); // 줄 단위 변경 목록
+  requestAnimationFrame(() => changeTitleRef.current?.focus());
+  return;                          // 사용자가 새 금액 버튼을 다시 눌러야 진행
+}</code></pre>
+  <div class="note">이 DB의 관련 항목: 주문 금액 요약 패널(09-23), 결제 버튼 중복 제출 방지·멱등키(10-19), 결과를 모르는 결제 상태(10-23), 하단 고정 결제 버튼(11-23).</div>
+</section>
+
+<!-- ============ 2. 휴대폰 번호 입력 ============ -->
+<section class="card" id="phone" aria-labelledby="h-ph">
+  <h2 id="h-ph">⌨️ 휴대폰 번호 입력 — 하이픈은 보여주기만, +82·전각·점 구분은 조용히 정리, 유선 번호는 이유와 함께 막고, 저장은 E.164로 <span class="tag">입력·폼</span></h2>
+  <p class="lead">결제 링크를 문자로 보내거나 결제자 연락처를 받을 때 쓰는 칸입니다. 사람은 <code>010.1234.5678</code>, <code>+82 10-1234-5678</code>, 전각 숫자까지 붙여넣습니다. 받는 건 관대하게, 보여주는 건 3-4-4로, 저장은 국제 표준 <b>E.164</b>(국가번호 포함, 기호 없는 번호 형식. 예: <code>+821012345678</code>)로.</p>
+
+  <div class="demo">
+    <p class="demo-title">라이브 — 입력·붙여넣기·커서 위치 유지</p>
+    <div class="field">
+      <label for="tel">받는 분 휴대폰 번호</label>
+      <input id="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="010-0000-0000" aria-describedby="telHint telMsg" />
+      <p class="hint" id="telHint">숫자만 입력해도 돼요. 결제 링크를 문자로 보내요.</p>
+      <p id="telMsg" aria-live="polite"></p>
+    </div>
+    <div class="chips" aria-label="붙여넣기 예시">
+      <span class="hint">붙여넣기 예시:</span>
+      <button type="button" data-paste="+82 10-1234-5678">+82 10-1234-5678</button>
+      <button type="button" data-paste="０１０－９８７６－５４３２">０１０－９８７６－５４３２</button>
+      <button type="button" data-paste="010.2468.1357">010.2468.1357</button>
+      <button type="button" data-paste="82 1055556666">82 1055556666</button>
+      <button type="button" data-paste="02-123-4567">02-123-4567</button>
+      <button type="button" data-paste="011-234-5678">011-234-5678</button>
+    </div>
+    <dl class="kv">
+      <dt>화면 표시</dt><dd id="oDisp">—</dd>
+      <dt>저장값 (E.164)</dt><dd id="oE164">—</dd>
+      <dt>목록용 마스킹</dt><dd id="oMask">—</dd>
+    </dl>
+    <div class="readback" id="readback" hidden></div>
+    <p class="cap">검사는 입력 중엔 하지 않고(자릿수만), 다 찼거나 칸을 떠날 때 합니다. 붙여넣기는 <code>maxlength</code> 때문에 잘리지 않도록 <b>정규화 뒤에</b> 자릿수를 자릅니다.</p>
+  </div>
+
+  <pre><code>export function normalizeKrMobile(raw: string): string {
+  let s = raw.normalize('NFKC');          // ０１０ → 010, － → -
+  s = s.replace(/[^\d+]/g, '');           // 공백·하이픈·점·괄호 제거
+  if (s.startsWith('+82')) s = s.slice(3);
+  else if (s.startsWith('82') &amp;&amp; s.length &gt;= 11) s = s.slice(2);
+  s = s.replace(/\D/g, '');
+  if (s &amp;&amp; !s.startsWith('0')) s = '0' + s; // +82 10… → 010…
+  return s.slice(0, 11);
+}
+export const formatKrMobile = (d: string) =&gt;
+  d.length &lt; 4 ? d
+  : d.length &lt; 8 ? `${d.slice(0,3)}-${d.slice(3)}`
+  : d.length === 10 ? `${d.slice(0,3)}-${d.slice(3,6)}-${d.slice(6)}` // 01X 구형 10자리
+  : `${d.slice(0,3)}-${d.slice(3,7)}-${d.slice(7)}`;
+export const toE164 = (d: string) =&gt; '+82' + d.slice(1);</code></pre>
+  <div class="note">관련 이전 항목: 형식 있는 번호 입력·커서 보정(09-09), 모바일 키보드 고르기 inputmode·autocomplete(11-25), 이메일 입력(11-11). 오늘은 "휴대폰 번호만의 문제" — +82 정규화, 유선 번호 차단, E.164 저장 — 에 집중.</div>
+</section>
+
+<!-- ============ 3. moveBefore ============ -->
+<section class="card" id="movebefore" aria-labelledby="h-mb">
+  <h2 id="h-mb">🌀 moveBefore() — 요소를 옮겨도 iframe이 다시 로드되지 않고, 포커스·애니메이션이 끊기지 않는 "상태 보존 이동" <span class="tag">트렌드·개념</span></h2>
+  <p class="lead"><code>appendChild</code>/<code>insertBefore</code>로 이미 붙어 있는 요소를 옮기면 브라우저는 내부적으로 "떼었다 다시 붙임"으로 처리합니다. 그래서 <b>iframe은 새로 로드</b>되고, 포커스는 풀리고, CSS 애니메이션은 처음부터 다시 돕니다. <code>parent.moveBefore(node, ref)</code>는 같은 문서 안에서 이 상태를 그대로 둔 채 위치만 바꿉니다.</p>
+
+  <div class="demo">
+    <p class="demo-title">라이브 — 같은 위젯을 두 방식으로 옮겨 보기</p>
+    <p class="support" id="mbSupport"></p>
+    <div class="ctl"><span id="mLbl">옮기는 방법</span>
+      <div class="seg" role="group" aria-labelledby="mLbl" id="mSeg">
+        <button type="button" data-v="append" aria-pressed="true">appendChild</button>
+        <button type="button" data-v="move" aria-pressed="false">moveBefore</button>
+      </div>
+      <button type="button" class="btn sm" id="mvNow">지금 옮기기</button>
+      <button type="button" class="btn sm ghost" id="mvLater">3초 뒤 옮기기</button>
+    </div>
+    <p class="hint">포커스 테스트: [3초 뒤 옮기기]를 누르고 바로 iframe 안 입력칸에 글자를 쳐 보세요.</p>
+    <div class="layout">
+      <div class="slot" id="slotA"><h4>좁은 영역 (사이드)</h4>
+        <div class="mover" id="mover">
+          <div style="font-size:.84rem;font-weight:700;margin-bottom:6px"><span class="spin" aria-hidden="true"></span> 카드 입력 위젯 (PG iframe 흉내)</div>
+          <iframe id="mvFrame" title="가짜 결제 입력 iframe"></iframe>
+          <div class="bar" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+      <div class="slot" id="slotB"><h4>넓은 영역 (본문)</h4></div>
+    </div>
+    <div class="log" id="mbLog" aria-label="이동 로그" role="log"></div>
+    <p class="cap">appendChild로 옮기면 iframe 로드 횟수가 늘고 안의 카운터·입력값이 초기화됩니다. moveBefore는 로드 횟수 그대로, 포커스도 입력칸에 남습니다. 미지원 브라우저에선 자동으로 insertBefore로 폴백합니다.</p>
+  </div>
+
+  <pre><code>// 지원하면 상태 보존 이동, 아니면 기존 방식으로 폴백
+function moveNode(parent: Node &amp; ParentNode, node: Node, ref: Node | null = null) {
+  if ('moveBefore' in parent &amp;&amp; node.isConnected &amp;&amp; parent.isConnected
+      &amp;&amp; node.ownerDocument === parent.ownerDocument) {
+    try { (parent as any).moveBefore(node, ref); return 'moved'; }
+    catch { /* 문서가 다르거나 조건 불충족 → 아래로 */ }
+  }
+  parent.insertBefore(node, ref);          // 이 경우 iframe은 다시 로드된다
+  return 'reinserted';
+}</code></pre>
+  <div class="note">지원 현황(2026-12 기준 확인 범위): Chrome 133+ 출시, Firefox는 2025년 하반기 출시 기록 있음, Safari는 이 글 작성 시점에 확인하지 못함 → 반드시 기능 감지 + 폴백. 참고: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/moveBefore">MDN Element.moveBefore()</a>, <a href="https://caniuse.com/mdn-api_element_movebefore">caniuse</a>.</div>
+</section>
+
+<div class="footer">Design Inspiration Daily · 2026-12-02 (수) · self-contained · ?embed=pricechange|phone|movebefore · ?theme=dark</div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement, qs=new URLSearchParams(location.search);
+const setTheme=t=>{root.setAttribute('data-theme',t);const b=$('#themeBtn');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'라이트 모드':'다크 모드'};
+setTheme(qs.get('theme')==='dark'||(!qs.get('theme')&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+$('#themeBtn').addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+const emb=qs.get('embed');
+if(emb&&document.getElementById(emb)){root.classList.add('embed-mode');document.getElementById(emb).classList.add('embed-show')}
+
+function seg(id,cb){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)});return()=>g.querySelector('[aria-pressed=true]').dataset.v}
+const won=n=>n.toLocaleString('ko-KR')+'원';
+
+/* ---------- 1. price change ---------- */
+const base={id:'q_1',lines:[
+  {k:'bean',name:'원두 1kg',qty:1,unit:24000},
+  {k:'drip',name:'드립백 10개입',qty:2,unit:9000},
+  {k:'ship',name:'배송비',qty:1,unit:3000},
+  {k:'coupon',name:'첫 구매 쿠폰',qty:1,unit:-2000}]};
+const clone=q=>JSON.parse(JSON.stringify(q));
+const tot=q=>q.lines.filter(l=>!l.removed).reduce((s,l)=>s+l.qty*l.unit,0);
+let quote=clone(base), prev=null, phase='ready';
+const getSc=seg('scSeg',()=>reset()), getMode=seg('modeSeg',()=>reset());
+const plog=t=>{const el=$('#pcLog');el.textContent+=t+'\n';el.scrollTop=el.scrollHeight};
+function serverQuote(sc){
+  const q=clone(base);q.id='q_2';
+  if(sc==='up'){const l=q.lines[0];l.unit=26500;l.why='공급가 인상 반영'}
+  if(sc==='down'){const l=q.lines[1];l.unit=8500;l.why='할인 시작'}
+  if(sc==='soldout'){const l=q.lines[1];l.removed=true;l.why='방금 품절됐어요'}
+  if(sc==='coupon'){const l=q.lines[3];l.removed=true;l.why='쿠폰 유효기간 종료(11/30 23:59 KST)'}
+  return q;
+}
+function render(){
+  const ul=$('#lines');ul.innerHTML='';
+  quote.lines.forEach(l=>{
+    const li=document.createElement('li');
+    const p=prev&&prev.lines.find(x=>x.k===l.k);
+    const changed=p&&(p.unit!==l.unit||!!p.removed!==!!l.removed);
+    if(changed)li.className=l.removed?'changed removed':'changed';
+    const amt=l.qty*l.unit;
+    let amtHtml=`<span class="num">${l.removed?'0원':won(amt)}</span>`;
+    if(changed){const pa=p.qty*p.unit;amtHtml=`<s class="num"><span class="sr-only">이전 </span>${won(pa)}</s><span class="sr-only">에서 </span>`+amtHtml}
+    li.innerHTML=`<span class="name">${l.name}${l.qty>1?' × '+l.qty:''}${changed?`<span class="why">${l.why}</span>`:''}</span><span class="amt">${amtHtml}</span>`;
+    ul.appendChild(li);
+  });
+  const t=tot(quote);
+  let tHtml=`<span class="big">${won(t)}</span>`;
+  if(prev){const d=t-tot(prev);if(d){tHtml=`<s class="num" style="font-weight:400;font-size:.85rem;color:var(--muted)"><span class="sr-only">이전 </span>${won(tot(prev))}</s> `+tHtml+`<span class="delta ${d>0?'up':'down'}">${d>0?'▲ '+won(d)+' 늘었어요':'▼ '+won(-d)+' 줄었어요'}</span>`}}
+  $('#totalOut').innerHTML=tHtml;
+  const act=$('#actions');act.innerHTML='';
+  if(phase==='done')return;
+  const pay=document.createElement('button');pay.type='button';pay.className='btn block';
+  pay.textContent=`${won(t)} 결제하기`;pay.addEventListener('click',onPay);act.appendChild(pay);
+  if(phase==='changed'){const back=document.createElement('button');back.type='button';back.className='btn ghost block';back.textContent='장바구니로 돌아가기';back.addEventListener('click',()=>{reset();$('#pcResult').textContent='결제하지 않고 돌아왔어요.'});act.appendChild(back)}
+}
+function onPay(){
+  const sc=getSc(), mode=getMode(), shown=tot(quote);
+  plog(`→ POST /payments {quoteId:"${quote.id}", expectedAmount:${shown}}`);
+  if(phase==='changed'||sc==='none'){finish(shown,shown);return}
+  const next=serverQuote(sc), nt=tot(next);
+  if(mode==='bad'){plog(`← 200 (서버가 ${nt}원으로 청구)`);plog(`⚠ 사용자가 본 금액 ${shown}원 ≠ 청구 ${nt}원 — 민원·차지백 사유`);prev=null;quote=next;finish(shown,nt);return}
+  const code=sc==='soldout'?'SOLD_OUT':sc==='coupon'?'COUPON_EXPIRED':'PRICE_CHANGED';
+  plog(`← 409 ${code} {quote:"${next.id}", total:${nt}} · 결제는 일어나지 않음`);
+  prev=quote;quote=next;phase='changed';
+  const d=nt-shown, box=$('#changeBox');box.hidden=false;box.classList.toggle('bad',d>0||sc==='soldout');
+  const titles={up:'결제 전에 가격이 올랐어요',down:'결제 전에 가격이 내렸어요',soldout:'결제 전에 품절된 상품이 있어요',coupon:'쿠폰을 더는 쓸 수 없어요'};
+  $('#chTitle').textContent=titles[sc];
+  $('#chBody').textContent=`아직 결제되지 않았어요. 결제 금액이 ${won(shown)}에서 ${won(nt)}으로 ${d>0?won(d)+' 늘었어요':won(-d)+' 줄었어요'}. 바뀐 내용을 확인하고 다시 눌러 주세요.`;
+  render();$('#pcResult').textContent='';
+  requestAnimationFrame(()=>$('#chTitle').focus());
+}
+function finish(shown,charged){
+  phase='done';render();$('#changeBox').hidden=true;
+  if(shown===charged){plog(`← 200 승인 ${charged}원`);$('#pcResult').innerHTML=`<span class="pill ok">완료</span> ${won(charged)} 결제됐어요 (시뮬레이션)`}
+  else{$('#pcResult').innerHTML=`<span class="pill bad">나쁜 예</span> 버튼엔 ${won(shown)}이었는데 ${won(charged)}이 청구됐어요`}
+}
+function reset(){quote=clone(base);prev=null;phase='ready';$('#changeBox').hidden=true;$('#pcResult').textContent='';$('#pcLog').textContent='';render()}
+$('#pcReset').addEventListener('click',reset);
+render();
+
+/* ---------- 2. phone ---------- */
+const tel=$('#tel'), msg=$('#telMsg');
+function normalize(raw){
+  let s=raw.normalize('NFKC').replace(/[^\d+]/g,'');
+  if(s.startsWith('+82'))s=s.slice(3);else if(s.startsWith('82')&&s.length>=11)s=s.slice(2);
+  s=s.replace(/\D/g,'');
+  if(s&&!s.startsWith('0'))s='0'+s;
+  return s.slice(0,11);
+}
+function fmt(d){
+  if(d.startsWith('02')){ // 서울 유선: 보여주기만(차단은 검증에서)
+    return d.length<3?d:d.length<6?d.slice(0,2)+'-'+d.slice(2):d.length<10?d.slice(0,2)+'-'+d.slice(2,5)+'-'+d.slice(5):d.slice(0,2)+'-'+d.slice(2,6)+'-'+d.slice(6);
+  }
+  if(d.length<4)return d;if(d.length<8)return d.slice(0,3)+'-'+d.slice(3);
+  if(d.length===10)return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
+  return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
+}
+function validate(d){
+  if(!d)return{err:'휴대폰 번호를 입력해 주세요.'};
+  if(/^0(2|[3-6]\d|70|80)/.test(d)&&!d.startsWith('01'))return{err:'유선·인터넷전화 번호는 문자를 받을 수 없어요. 휴대폰 번호(01로 시작)를 입력해 주세요.'};
+  if(!d.startsWith('01'))return{err:'휴대폰 번호는 01로 시작해요.'};
+  if(d.startsWith('010')&&d.length!==11)return{err:`010 번호는 11자리예요. 지금 ${d.length}자리예요.`};
+  if(/^01[16789]/.test(d)&&(d.length<10||d.length>11))return{err:`10~11자리여야 해요. 지금 ${d.length}자리예요.`};
+  if(!/^01[016789]/.test(d))return{err:'없는 휴대폰 식별번호예요. 앞 세 자리를 확인해 주세요.'};
+  return{ok:true,legacy:!d.startsWith('010')};
+}
+const complete=d=>d.length===11||(d.length===10&&!d.startsWith('010'));
+function update(blur){
+  const d=normalize(tel.value);
+  $('#oDisp').textContent=d?fmt(d):'—';
+  const v=validate(d);
+  const show=blur||complete(d)||d.startsWith('02')||/^0[3-9]/.test(d);
+  if(show&&v.err){tel.setAttribute('aria-invalid','true');msg.className='err';msg.textContent=v.err;}
+  else{tel.removeAttribute('aria-invalid');msg.className=v.ok&&complete(d)?'okmsg':'hint';msg.textContent=v.ok&&complete(d)?(v.legacy?'확인했어요. (01X 구형 번호 — 문자 수신 여부는 통신사 정책에 따라 다를 수 있어요)':'확인했어요.'):(d?`${d.length}/11자리`:'');}
+  const good=v.ok&&complete(d);
+  $('#oE164').textContent=good?'+82'+d.slice(1):'—';
+  $('#oMask').textContent=good?fmt(d).replace(/^(\d{3})-(\d{3,4})-/,(m,a,b)=>a+'-'+'*'.repeat(b.length)+'-'):'—';
+  const rb=$('#readback');rb.hidden=!good;if(good)rb.innerHTML=`<b>${fmt(d)}</b>로 결제 링크를 보낼게요. 번호가 맞나요?`;
+}
+tel.addEventListener('input',()=>{
+  const pos=tel.selectionStart??tel.value.length;
+  const digitsBefore=normalize(tel.value.slice(0,pos)).length;
+  const d=normalize(tel.value);const f=fmt(d);tel.value=f;
+  let i=0,c=0;while(i<f.length&&c<digitsBefore){if(/\d/.test(f[i]))c++;i++}
+  tel.setSelectionRange(i,i);update(false);
+});
+tel.addEventListener('blur',()=>update(true));
+$$('[data-paste]').forEach(b=>b.addEventListener('click',()=>{tel.value=b.dataset.paste;tel.dispatchEvent(new Event('input'));update(true);tel.focus()}));
+update(false);
+
+/* ---------- 3. moveBefore ---------- */
+const supported='moveBefore' in Element.prototype;
+$('#mbSupport').innerHTML=supported?'<span class="pill ok">지원</span> 이 브라우저는 moveBefore()를 지원해요.':'<span class="pill warn">미지원</span> 이 브라우저는 moveBefore()가 없어 insertBefore로 폴백돼요(둘 다 다시 로드됨).';
+const frame=$('#mvFrame'), mover=$('#mover');let loads=0;
+const mlog=t=>{const el=$('#mbLog');el.textContent+=t+'\n';el.scrollTop=el.scrollHeight};
+frame.addEventListener('load',()=>{loads++;mlog(`iframe load #${loads}${loads>1?' ← 다시 로드됨(상태 초기화)':''}`)});
+frame.srcdoc=`<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:8px;font:13px system-ui,sans-serif;color:#14181f}input{font:inherit;padding:4px 6px;width:100%;box-sizing:border-box;border:1px solid #c5ccd6;border-radius:6px}</style><div>켜진 지 <b id="c">0</b>초</div><input aria-label="iframe 안 입력칸" placeholder="여기에 입력해 보세요"><script>let n=0;setInterval(()=>{document.getElementById('c').textContent=++n},1000)<\/script>`;
+const getM=seg('mSeg',()=>{});
+function doMove(){
+  const target=mover.parentElement.id==='slotA'?$('#slotB'):$('#slotA');
+  const method=getM();
+  const ae=document.activeElement, focusInside=mover.contains(ae);
+  const before=loads;
+  let how;
+  if(method==='move'&&supported){try{target.moveBefore(mover,null);how='moveBefore'}catch(e){target.appendChild(mover);how='appendChild(폴백: '+e.name+')'}}
+  else{target.appendChild(mover);how=method==='move'?'insertBefore(미지원 폴백)':'appendChild'}
+  setTimeout(()=>{
+    const still=mover.contains(document.activeElement);
+    mlog(`${how} → ${target.id==='slotA'?'좁은 영역':'넓은 영역'} · 로드 ${loads===before?'그대로 ✓':'증가 ✗'}${focusInside?` · 포커스 ${still?'유지 ✓':'풀림 ✗'}`:''}`);
+  },300);
+}
+$('#mvNow').addEventListener('click',doMove);
+$('#mvLater').addEventListener('click',()=>{mlog('3초 뒤 이동… iframe 입력칸을 눌러 타이핑해 보세요');setTimeout(doMove,3000)});
+})();
+</script>
+</body>
+</html>

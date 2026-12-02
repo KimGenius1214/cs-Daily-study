@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Design Inspiration Daily — 2026-12-01 (화)</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--surface-2:#f0f2f5;--text:#14181f;--muted:#5b6472;--border:#d9dee6;--brand:#4f46e5;--brand-ink:#fff;--brand-soft:#eef0fe;--ok:#15803d;--ok-soft:#e3f5e9;--warn:#92400e;--warn-soft:#fdf3e3;--bad:#b91c1c;--bad-soft:#fdecec;--ring:#2563eb;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06)}
+[data-theme="dark"]{--bg:#0b0e13;--surface:#141922;--surface-2:#1b212c;--text:#e7ebf2;--muted:#9aa4b2;--border:#2f3846;--brand:#8b8cf9;--brand-ink:#0b0e13;--brand-soft:#20233a;--ok:#34d399;--ok-soft:#123024;--warn:#fbbf24;--warn-soft:#2b2210;--bad:#f87171;--bad-soft:#2d1515;--ring:#60a5fa;--shadow:none}
+html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:26px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+header.top h1{font-size:1.4rem;margin:0 0 4px}.date{color:var(--muted);font-size:.92rem}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.toggle{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+nav.toc a{text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.86rem}
+nav.toc a:hover{border-color:var(--brand);color:var(--brand)}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin:0 0 26px}
+h2{font-size:1.16rem;margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:3px 9px}
+p.lead{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.demo{margin-top:14px;padding:18px;border:1px dashed var(--border);border-radius:12px;background:var(--surface-2)}
+.demo-title{font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 10px}
+.cap{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.note{margin-top:16px;font-size:.85rem;color:var(--muted);background:var(--surface-2);border-left:3px solid var(--brand);border-radius:6px;padding:10px 12px}
+.note a{color:var(--brand)}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow:auto;font-size:.82rem;line-height:1.5;margin:12px 0 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.btn{cursor:pointer;font-weight:600;border-radius:10px;padding:9px 16px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);display:inline-flex;gap:8px;align-items:center;min-height:40px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.sm{padding:5px 10px;font-size:.82rem;min-height:32px}
+.btn.link{background:none;border:0;color:var(--brand);padding:4px 2px;min-height:32px;text-decoration:underline}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{cursor:pointer;border:0;background:transparent;padding:6px 12px;font-size:.84rem}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:34px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctl{display:flex;gap:6px;align-items:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap;margin-bottom:8px}
+.log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:10px;min-height:60px;max-height:150px;overflow:auto;color:var(--muted);white-space:pre-wrap}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.pill.ok{color:var(--ok);background:var(--ok-soft)}.pill.warn{color:var(--warn);background:var(--warn-soft)}.pill.bad{color:var(--bad);background:var(--bad-soft)}
+.num{font-variant-numeric:tabular-nums}
+
+/* coachmark */
+.stage{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;min-height:300px;overflow:hidden}
+.appbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--border);padding-bottom:10px}
+.appbar .sp{flex:1}
+.fakechip{border:1px solid var(--border);background:var(--surface-2);border-radius:8px;padding:6px 10px;font-size:.84rem;cursor:pointer;min-height:36px}
+.fakerows{margin-top:10px;display:grid;gap:6px}
+.fakerows div{height:22px;border-radius:6px;background:var(--surface-2)}
+.newdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bad);margin-left:4px;vertical-align:middle}
+.spot{position:relative;z-index:3;box-shadow:0 0 0 3px var(--brand),0 0 0 7px color-mix(in srgb,var(--brand) 30%,transparent);border-radius:8px}
+.dim{position:absolute;inset:0;background:rgba(10,12,18,.45);z-index:2}
+.cm{position:absolute;z-index:4;width:min(270px,calc(100% - 20px));background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.cm::before{content:"";position:absolute;width:12px;height:12px;background:var(--surface);border-left:1px solid var(--border);border-top:1px solid var(--border);transform:rotate(45deg);left:var(--ax,24px);top:-7px}
+.cm.above::before{top:auto;bottom:-7px;transform:rotate(225deg)}
+.cm h3{margin:0 0 4px;font-size:.95rem}
+.cm h3:focus{outline:none}.cm h3:focus-visible{outline:3px solid var(--ring)}
+.cm p{margin:0 0 10px;font-size:.85rem;color:var(--muted)}
+.cm .foot{display:flex;align-items:center;gap:6px}
+.cm .foot .count{font-size:.75rem;color:var(--muted);margin-right:auto}
+.cm .x{position:absolute;top:6px;right:6px;border:0;background:none;cursor:pointer;font-size:1rem;color:var(--muted);width:32px;height:32px;border-radius:8px}
+
+/* attempts */
+.pinbox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}
+.pinbox h4{margin:0 0 8px;font-size:.92rem}
+.pinbox input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);font-size:1.15rem;letter-spacing:.3em}
+.pinbox input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.pinbox input:read-only{background:var(--surface-2);color:var(--muted)}
+.msg{min-height:1.6em;font-size:.85rem;margin-top:8px}
+.msg.bad{color:var(--bad)}.msg.warn{color:var(--warn)}.msg.ok{color:var(--ok)}
+.lockcard{margin-top:10px;border:1px solid var(--warn);background:var(--warn-soft);border-radius:10px;padding:10px 12px;font-size:.85rem}
+.lockcard b{display:block;font-size:.95rem}
+.alertbad{color:#fff;background:#dc2626;border-radius:8px;padding:6px 10px;font-weight:700;font-size:.85rem;margin-top:8px}
+.dots{display:flex;gap:4px;margin-top:6px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--border)}.dots i.used{background:var(--bad)}
+
+/* popover hint */
+.pvstage{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.menu,.tip{margin:0;inset:auto;position:fixed;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.menu{padding:6px;min-width:180px}
+.menu ul{list-style:none;margin:0;padding:0}
+.menu li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px;font-size:.86rem}
+.menu li:hover{background:var(--surface-2)}
+.tip{padding:6px 10px;font-size:.8rem;max-width:220px;background:var(--text);color:var(--bg);border-color:transparent}
+.ibtn{cursor:help;border:1px solid var(--border);background:var(--surface-2);border-radius:50%;width:26px;height:26px;font-size:.78rem;font-weight:700;display:inline-grid;place-items:center;color:var(--muted)}
+.support{font-size:.82rem;margin-bottom:8px}
+.rules{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:12px}
+.rules th,.rules td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+.rules th{background:var(--surface-2)}
+
+/* embed */
+html.embed-mode body{background:transparent}
+html.embed-mode .wrap{max-width:none;padding:8px}
+html.embed-mode header.top,html.embed-mode nav.toc,html.embed-mode .footer{display:none}
+html.embed-mode section.card{display:none}
+html.embed-mode section.card.embed-show{display:block;box-shadow:none;border:0;padding:4px}
+html.embed-mode .embed-show p.lead,html.embed-mode .embed-show pre,html.embed-mode .embed-show .note,html.embed-mode .embed-show .cap.long,html.embed-mode .embed-show .rules{display:none}
+html.embed-mode .embed-show h2{font-size:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>🎨 Design Inspiration Daily</h1>
+    <div class="date">2026-12-01 (화) · 오버레이 / 피드백·상태 + 트렌드</div>
+  </div>
+  <button class="toggle" id="themeBtn" type="button" aria-pressed="false">다크 모드</button>
+</header>
+<nav class="toc" aria-label="오늘 항목">
+  <a href="#coachmark">🪟 신규 기능 코치마크</a>
+  <a href="#attempts">🔔 시도 횟수 제한·잠금</a>
+  <a href="#popoverhint">🌀 popover="hint"</a>
+</nav>
+
+<!-- ============ 1. 코치마크 ============ -->
+<section class="card" id="coachmark" aria-labelledby="h-cm">
+  <h2 id="h-cm">🪟 신규 기능 코치마크 — 한 번에 하나만 가리키고, 건너뛰기는 항상 보이고, 본 건 버전으로 기억하고, 대상이 없으면 그 단계는 조용히 건너뛰기 <span class="tag">오버레이·모달·토스트</span></h2>
+  <p class="lead">코치마크(coachmark)는 화면의 특정 버튼 옆에 말풍선을 띄워 "여기 새로 생겼어요"를 알려 주는 오버레이다. 로그인하자마자 5장짜리 전체화면 슬라이드를 넘기게 하는 대신, <b>실제 버튼 옆에서 하나씩</b> 보여 주고, 언제든 끌 수 있게 하는 게 요즘 방식이다.</p>
+
+  <div class="demo">
+    <p class="demo-title">✅ 가맹점 대시보드 — 12월 업데이트 투어</p>
+    <div class="ctl">
+      <span>배경 딤:</span>
+      <div class="seg" id="cmDim" role="group" aria-label="배경 딤"><button type="button" aria-pressed="false" data-v="off">끔(권장)</button><button type="button" aria-pressed="true" data-v="on">켬</button></div>
+      <span>권한:</span>
+      <div class="seg" id="cmRole" role="group" aria-label="사용자 권한"><button type="button" aria-pressed="true" data-v="owner">대표(환불 가능)</button><button type="button" aria-pressed="false" data-v="staff">직원(환불 메뉴 없음)</button></div>
+    </div>
+    <div class="row" style="margin-bottom:8px">
+      <button class="btn sm" type="button" id="cmStart">투어 시작(처음 방문 가정)</button>
+      <button class="btn sm ghost" type="button" id="cmBump">새 버전 배포(v12 → v13, 새 단계만)</button>
+      <button class="btn sm ghost" type="button" id="cmReset">기억 지우기</button>
+    </div>
+    <div class="stage" id="cmStage">
+      <div class="appbar">
+        <strong style="font-size:.9rem">정산 내역</strong>
+        <span class="sp"></span>
+        <button class="fakechip" type="button" id="tgPeriod">📅 이번 달</button>
+        <button class="fakechip" type="button" id="tgRefund">↩︎ 환불 요청<span class="newdot" aria-hidden="true"></span></button>
+        <button class="fakechip" type="button" id="tgExport">⬇︎ 엑셀 내보내기<span class="newdot" aria-hidden="true"></span></button>
+      </div>
+      <div class="fakerows" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+      <div class="dim" id="cmDimEl" hidden></div>
+      <div class="cm" id="cm" role="dialog" aria-modal="false" aria-labelledby="cmTitle" aria-describedby="cmBody" hidden>
+        <button class="x" type="button" id="cmX" aria-label="안내 닫기">✕</button>
+        <h3 id="cmTitle" tabindex="-1"></h3>
+        <p id="cmBody"></p>
+        <div class="foot">
+          <span class="count" id="cmCount"></span>
+          <button class="btn sm link" type="button" id="cmSkip">건너뛰기</button>
+          <button class="btn sm ghost" type="button" id="cmPrev">이전</button>
+          <button class="btn sm" type="button" id="cmNext">다음</button>
+        </div>
+      </div>
+    </div>
+    <div class="log" id="cmLog" aria-label="동작 로그"></div>
+    <p class="cap">딤을 끄면 사용자가 안내를 보면서도 화면을 그대로 쓸 수 있다(비모달). 직원 권한으로 바꾸고 시작하면 환불 단계가 빠지고 "1/2"로 세어진다 — 없는 버튼을 가리키는 말풍선은 버그다.</p>
+  </div>
+<pre><code>// 단계는 '대상 셀렉터 + 언제 생긴 기능인지(since)'로 선언
+const STEPS = [
+  { id:'export', target:'#tgExport', since:12, title:'엑셀 내보내기', body:'…' },
+  { id:'refund', target:'#tgRefund', since:12, title:'환불 요청',   body:'…' },
+  { id:'period', target:'#tgPeriod', since:13, title:'기간 프리셋', body:'…' },
+];
+// 1) 이미 본 버전 이후 기능만, 2) 지금 화면에 실제로 보이는 대상만
+const seen = Number(store.get('tour:dashboard') ?? 0);
+const steps = STEPS.filter(s =&gt; s.since &gt; seen)
+                   .filter(s =&gt; { const el = document.querySelector(s.target);
+                                  return el &amp;&amp; el.offsetParent !== null; });
+// 끝내든 건너뛰든 '현재 버전까지 봤음'으로 저장 → 다시 안 뜸
+const finish = () =&gt; { store.set('tour:dashboard', CURRENT_VERSION); close(); };</code></pre>
+  <p class="note">왜 이렇게: ① <b>비모달</b>(aria-modal="false")로 두면 포커스 가두기 없이 안내를 보면서 버튼을 눌러 볼 수 있다. ② 열릴 때 포커스는 말풍선 제목으로, 닫힐 때는 <b>가리키던 버튼으로</b> 돌려준다. ③ Esc·✕·건너뛰기 모두 "봤음"으로 기록 — 또 띄우는 건 사용자 시간을 두 번 뺏는 것. ④ 기억은 localStorage가 아니라 <b>서버 사용자 설정</b>에 두면 PC를 바꿔도 다시 안 뜬다(데모는 메모리). 참고: <a href="https://www.nngroup.com/articles/onboarding-tutorials/" target="_blank" rel="noopener">NN/g — Onboarding Tutorials vs. Contextual Help</a></p>
+</section>
+
+<!-- ============ 2. 시도 제한 ============ -->
+<section class="card" id="attempts" aria-labelledby="h-at">
+  <h2 id="h-at">🔔 시도 횟수 제한과 잠금 — 남은 횟수는 끝이 가까울 때만, 잠기면 "언제 풀리는지"를 시각으로, 429는 Retry-After를 따르기 <span class="tag">피드백·상태</span></h2>
+  <p class="lead">결제 비밀번호(PIN)·인증번호는 무차별 대입을 막으려고 시도 횟수를 제한한다. 문제는 화면이다. 처음부터 "1/5"를 빨갛게 띄우면 겁만 주고, 잠긴 뒤 "고객센터 문의"만 말하면 사용자는 갇힌다. 상태는 <b>정상 → 경고(남은 2회부터) → 잠금(해제 시각) → 해제</b> 네 단계로 나눠 설계한다.</p>
+
+  <div class="ctl" style="margin-top:12px">
+    <span>데모 정답 PIN: <code>246810</code> · 5회 틀리면 잠금(데모는 30분 대신 <b>20초</b>)</span>
+    <button class="btn sm ghost" type="button" id="atRate">서버가 429 + Retry-After: 6 응답하게</button>
+    <button class="btn sm ghost" type="button" id="atReset">초기화</button>
+  </div>
+  <div class="grid2">
+    <div class="demo">
+      <p class="demo-title">❌ 흔한 구현 — 처음부터 카운트, 잠기면 막다른 길</p>
+      <div class="pinbox">
+        <h4>결제 비밀번호</h4>
+        <input id="bdPin" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="결제 비밀번호(나쁜 예)" />
+        <button class="btn sm" type="button" id="bdGo" style="margin-top:8px">확인</button>
+        <div id="bdMsg"></div>
+      </div>
+      <p class="cap">1번 틀려도 "(1/5)"가 빨간 경보로 뜨고, 잠기면 언제 풀리는지·다른 방법이 없다. 카운트를 클라이언트가 세서 새로고침하면 초기화되는 것도 흔한 버그.</p>
+    </div>
+    <div class="demo">
+      <p class="demo-title">✅ 권장 — 서버가 준 남은 횟수·해제 시각으로 4상태</p>
+      <div class="pinbox">
+        <h4 id="gdLabel">결제 비밀번호</h4>
+        <input id="gdPin" inputmode="numeric" maxlength="6" autocomplete="off" aria-labelledby="gdLabel" aria-describedby="gdMsg" />
+        <div class="row" style="margin-top:8px">
+          <button class="btn sm" type="button" id="gdGo">확인</button>
+          <button class="btn sm link" type="button" id="gdReset">비밀번호를 잊었어요</button>
+        </div>
+        <div class="msg" id="gdMsg" aria-live="polite"></div>
+        <div class="lockcard" id="gdLock" hidden>
+          <b>보안을 위해 잠시 잠겼어요</b>
+          <span id="gdUntil"></span> 이후 다시 시도할 수 있어요 <span class="num" id="gdLeft" aria-hidden="true"></span>.<br/>지금 바로 쓰려면 <button class="btn sm link" type="button" id="gdReset2">비밀번호 재설정</button>으로 본인 확인 후 풀 수 있어요.
+        </div>
+      </div>
+      <p class="cap">1~2번째 실패는 "다시 입력해 주세요"만. 남은 횟수는 2회 이하에서 경고색으로. 잠금은 <b>절대 시각(KST)</b> + 남은 초를 함께, 그리고 즉시 풀 수 있는 대안 경로를 같은 자리에.</p>
+    </div>
+  </div>
+  <div class="log" id="atLog" aria-label="서버 응답 로그"></div>
+<pre><code>// 서버 응답이 상태의 단일 출처 — 클라이언트는 세지 않는다
+type PinResult =
+  | { ok: true }
+  | { ok: false; code: 'WRONG'; remaining: number }          // 401/422
+  | { ok: false; code: 'LOCKED'; lockedUntil: string }       // ISO, 서버 시각
+  | { ok: false; code: 'RATE_LIMITED'; retryAfterSec: number }; // 429 + Retry-After
+
+function view(r: PinResult) {
+  if (r.ok) return { tone: 'ok' };
+  if (r.code === 'WRONG') return r.remaining &lt;= 2
+    ? { tone: 'warn', text: `${r.remaining}번 더 틀리면 30분간 잠겨요` }
+    : { tone: 'bad',  text: '비밀번호가 맞지 않아요. 다시 입력해 주세요' };
+  if (r.code === 'LOCKED') return { tone: 'lock', until: fmtKST(r.lockedUntil) };
+  return { tone: 'wait', seconds: r.retryAfterSec }; // 버튼만 잠시 비활성, 자동 재시도 금지
+}</code></pre>
+  <p class="note">왜 이렇게: ① 남은 횟수·해제 시각은 <b>서버가 주는 값</b>만 믿는다(새로고침·탭 여러 개로 우회 불가). ② 카운트다운 숫자는 매초 바뀌므로 <code>aria-hidden</code>으로 숨기고, 낭독기에는 "잠겼다"와 "풀렸다" 두 번만 알린다(aria-live="polite" = 하던 낭독을 끊지 않고 끝난 뒤 읽어 주는 알림 영역). ③ <b>429</b>(Too Many Requests)는 계정 잠금이 아니라 "잠깐 쉬어"다. <code>Retry-After</code> 헤더(몇 초 뒤 다시 오라는 서버 지시) 동안 버튼만 비활성. ④ 해제 시각은 "14:32"처럼 KST 절대 시각 — 기기 시계가 틀려도 의미가 같다. 참고: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Retry-After" target="_blank" rel="noopener">MDN Retry-After</a> · <a href="https://pages.nist.gov/800-63-4/sp800-63b.html" target="_blank" rel="noopener">NIST SP 800-63B (rate limiting)</a></p>
+</section>
+
+<!-- ============ 3. popover=hint ============ -->
+<section class="card" id="popoverhint" aria-labelledby="h-ph">
+  <h2 id="h-ph">🌀 popover="hint" — 툴팁을 열어도 열려 있는 메뉴가 닫히지 않게: auto·hint·manual 세 팝오버의 "서로 닫기" 규칙 <span class="tag">트렌드·개념</span></h2>
+  <p class="lead">Popover API의 <code>popover="auto"</code>는 하나가 열리면 다른 auto를 닫는다(메뉴끼리는 맞는 동작). 그런데 메뉴 안의 ⓘ 툴팁까지 auto로 만들면 <b>툴팁을 여는 순간 메뉴가 닫힌다</b>. <code>hint</code>는 "호버로 잠깐 뜨는 보조 정보"용 세 번째 종류로, 열려도 auto를 닫지 않는다.</p>
+
+  <div class="demo">
+    <p class="demo-title">메뉴(auto)를 연 채로 ⓘ에 마우스를 올리거나 Tab으로 포커스해 보세요</p>
+    <div class="support" id="phSupport"></div>
+    <div class="ctl">
+      <span>툴팁 종류:</span>
+      <div class="seg" id="phMode" role="group" aria-label="툴팁 팝오버 종류"><button type="button" aria-pressed="true" data-v="hint">hint</button><button type="button" aria-pressed="false" data-v="auto">auto (문제 재현)</button><button type="button" aria-pressed="false" data-v="manual">manual (직접 관리)</button></div>
+    </div>
+    <div class="pvstage">
+      <button class="btn" type="button" id="phMenuBtn" popovertarget="phMenu" aria-haspopup="true">정산 수수료 ▾</button>
+      <span style="font-size:.85rem;color:var(--muted)">← 메뉴를 열고, 메뉴 안 ⓘ를 호버/포커스</span>
+    </div>
+    <div class="menu" id="phMenu" popover="auto" aria-label="수수료 항목">
+      <ul>
+        <li>카드 수수료 <span class="row" style="gap:4px"><span class="num">2.2%</span><button class="ibtn" type="button" data-tip="t1" aria-describedby="t1">i</button></span></li>
+        <li>간편결제 수수료 <span class="row" style="gap:4px"><span class="num">2.5%</span><button class="ibtn" type="button" data-tip="t2" aria-describedby="t2">i</button></span></li>
+        <li>부가세 <span class="row" style="gap:4px"><span class="num">10%</span><button class="ibtn" type="button" data-tip="t3" aria-describedby="t3">i</button></span></li>
+      </ul>
+    </div>
+    <div class="tip" id="t1" popover="hint" role="tooltip">영세·중소 가맹점은 우대 수수료율이 적용될 수 있어요.</div>
+    <div class="tip" id="t2" popover="hint" role="tooltip">간편결제사가 별도로 받는 수수료가 포함된 값이에요.</div>
+    <div class="tip" id="t3" popover="hint" role="tooltip">수수료 금액에 대해 부과돼요(결제 금액이 아님).</div>
+    <div class="log" id="phLog" aria-label="팝오버 이벤트 로그"></div>
+    <p class="cap">auto 모드로 바꾸면 ⓘ에 올리는 순간 메뉴가 닫히고, ⓘ 버튼째 사라지니 툴팁도 곧 닫힌다(로그에서 순서 확인). hint 미지원 브라우저에서는 값이 manual로 해석되므로, 이 데모는 그때 manual + 직접 닫기 로직으로 폴백한다.</p>
+  </div>
+  <table class="rules">
+    <thead><tr><th>종류</th><th>바깥 클릭·Esc(light dismiss)</th><th>열릴 때 다른 팝오버</th><th>어디에</th></tr></thead>
+    <tbody>
+      <tr><td><code>auto</code></td><td>닫힘</td><td>다른 auto(조상 아닌 것)를 닫음, 열린 hint도 닫는 것으로 추정</td><td>메뉴, 드롭다운, 결제수단 선택</td></tr>
+      <tr><td><code>hint</code></td><td>닫힘</td><td>다른 hint만 닫음, <b>auto는 그대로</b></td><td>툴팁, 미리보기 카드</td></tr>
+      <tr><td><code>manual</code></td><td>안 닫힘(직접 hidePopover)</td><td>아무것도 안 닫음</td><td>토스트, 고정 안내</td></tr>
+    </tbody>
+  </table>
+<pre><code>&lt;button popovertarget="feeMenu"&gt;정산 수수료 ▾&lt;/button&gt;
+&lt;div id="feeMenu" popover="auto"&gt;
+  카드 수수료 2.2% &lt;button aria-describedby="tipCard"&gt;i&lt;/button&gt;
+&lt;/div&gt;
+&lt;div id="tipCard" popover="hint" role="tooltip"&gt;우대 수수료율이 적용될 수 있어요&lt;/div&gt;
+
+// 지원 감지: 모르는 값은 'manual'로 되돌아온다
+const supportsHint = (() =&gt; { const d = document.createElement('div');
+  d.popover = 'hint'; return d.popover === 'hint'; })();
+// 호버·포커스로 열고 닫기 (호버 진입/이탈은 약간 지연을 줘서 깜빡임 방지)
+btn.addEventListener('pointerenter', () =&gt; tip.showPopover());
+btn.addEventListener('focus',        () =&gt; tip.showPopover());
+btn.addEventListener('pointerleave', () =&gt; tip.hidePopover());
+btn.addEventListener('blur',         () =&gt; tip.hidePopover());</code></pre>
+  <p class="note">현황(2026-12 확인): Chrome 133에서 출시(<a href="https://developer.chrome.com/blog/popover-hint" target="_blank" rel="noopener">Chrome 블로그</a>), Firefox는 Intent to Ship 후 구현 버그가 닫힘(정확한 출시 버전은 미확인), Safari는 미확인 → 지금은 <b>감지 후 폴백</b>이 전제. 다음 단계로 호버 열기 자체를 HTML 속성으로 하는 <code>interestfor</code>(10/01 다룸)와 짝을 이룬다. <a href="https://caniuse.com/mdn-html_global_attributes_popover_hint" target="_blank" rel="noopener">caniuse</a></p>
+</section>
+
+<div class="footer">Design Inspiration Daily · 2026-12-01 (화) · self-contained · ?embed=coachmark|attempts|popoverhint · ?theme=dark</div>
+</div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,qs=new URLSearchParams(location.search);
+const setTheme=t=>{root.setAttribute('data-theme',t);const b=$('#themeBtn');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'라이트 모드':'다크 모드'};
+setTheme(qs.get('theme')==='dark'||(!qs.get('theme')&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+$('#themeBtn').addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+const emb=qs.get('embed');
+if(emb&&document.getElementById(emb)){root.classList.add('embed-mode');document.getElementById(emb).classList.add('embed-show')}
+const press=(btns,btn)=>btns.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+const ts=()=>new Date().toLocaleTimeString('ko-KR',{hour12:false});
+const mkLog=el=>m=>{el.textContent=`[${ts()}] ${m}\n`+el.textContent};
+
+/* ===== 1. 코치마크 ===== */
+(()=>{
+const log=mkLog($('#cmLog'));
+const STEPS=[
+  {id:'export',target:'#tgExport',since:12,title:'엑셀 내보내기가 생겼어요',body:'지금 보고 있는 기간·필터 그대로 정산 내역을 받아요.'},
+  {id:'refund',target:'#tgRefund',since:12,title:'환불 요청을 여기서',body:'거래를 골라 부분 환불까지 요청할 수 있어요. 대표 권한에만 보여요.'},
+  {id:'period',target:'#tgPeriod',since:13,title:'기간 프리셋',body:'"지난주·지난달"을 한 번에 고를 수 있어요.'},
+];
+let CURRENT=12,seen=0,dim=false,steps=[],i=0,openFor=null;
+const stage=$('#cmStage'),cm=$('#cm'),dimEl=$('#cmDimEl');
+const segBind=(sel,fn)=>{const b=$$(sel+' button');b.forEach(x=>x.addEventListener('click',()=>{press(b,x);fn(x.dataset.v)}))};
+segBind('#cmDim',v=>{dim=v==='on';if(!cm.hidden)dimEl.hidden=!dim;log(`딤 ${dim?'켬':'끔'}`)});
+segBind('#cmRole',v=>{$('#tgRefund').hidden=v!=='owner';if(!cm.hidden)close('권한 변경');log(`권한: ${v==='owner'?'대표':'직원'} — 환불 버튼 ${v==='owner'?'보임':'숨김'}`)});
+$$('#cmDim button')[0].setAttribute('aria-pressed','true');$$('#cmDim button')[1].setAttribute('aria-pressed','false');
+function visible(el){return el&&!el.hidden&&el.offsetParent!==null}
+function place(){
+  const s=steps[i],t=$(s.target);$$('.spot').forEach(e=>e.classList.remove('spot'));t.classList.add('spot');
+  const sr=stage.getBoundingClientRect(),tr=t.getBoundingClientRect();
+  const w=cm.offsetWidth,h=cm.offsetHeight;
+  let left=tr.left-sr.left+tr.width/2-w/2;left=Math.max(10,Math.min(left,sr.width-w-10));
+  let top=tr.bottom-sr.top+12,above=false;
+  if(top+h>sr.height-6){top=tr.top-sr.top-h-12;above=true}
+  cm.style.left=left+'px';cm.style.top=top+'px';cm.classList.toggle('above',above);
+  cm.style.setProperty('--ax',Math.max(14,Math.min(w-26,tr.left-sr.left+tr.width/2-left-6))+'px');
+}
+function render(){
+  const s=steps[i];$('#cmTitle').textContent=s.title;$('#cmBody').textContent=s.body;
+  $('#cmCount').textContent=`${i+1} / ${steps.length}`;
+  $('#cmPrev').hidden=i===0;$('#cmNext').textContent=i===steps.length-1?'완료':'다음';
+  cm.hidden=false;dimEl.hidden=!dim;place();openFor=$(s.target);$('#cmTitle').focus();
+  log(`단계 ${i+1}/${steps.length}: ${s.id} → 포커스를 말풍선 제목으로`);
+}
+function start(){
+  steps=STEPS.filter(s=>s.since>seen&&s.since<=CURRENT).filter(s=>{const ok=visible($(s.target));if(!ok)log(`'${s.id}' 대상이 화면에 없음 → 단계 제외`);return ok});
+  if(!steps.length){log(`보여줄 단계 없음 (본 버전 v${seen}, 현재 v${CURRENT}) → 아무것도 안 띄움`);return}
+  i=0;render();
+}
+function close(reason){
+  const back=openFor;cm.hidden=true;dimEl.hidden=true;$$('.spot').forEach(e=>e.classList.remove('spot'));
+  seen=CURRENT;log(`${reason} → 'tour:dashboard = v${CURRENT}' 저장, 포커스를 '${back?back.textContent.trim():''}' 버튼으로 복귀`);
+  if(back&&visible(back))back.focus();openFor=null;
+}
+$('#cmStart').addEventListener('click',start);
+$('#cmNext').addEventListener('click',()=>{if(i<steps.length-1){i++;render()}else close('완료')});
+$('#cmPrev').addEventListener('click',()=>{if(i>0){i--;render()}});
+$('#cmSkip').addEventListener('click',()=>close('건너뛰기'));
+$('#cmX').addEventListener('click',()=>close('✕ 닫기'));
+cm.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close('Esc')}});
+$('#cmBump').addEventListener('click',()=>{if(CURRENT===12){CURRENT=13;$('#tgPeriod').insertAdjacentHTML('beforeend','<span class="newdot" aria-hidden="true"></span>');log('v13 배포 — 기간 프리셋 추가. 다시 "투어 시작"하면 새 단계 1개만 나옴')}else log('이미 v13')});
+$('#cmReset').addEventListener('click',()=>{seen=0;log('기억 삭제(본 버전 v0)')});
+addEventListener('resize',()=>{if(!cm.hidden)place()});
+log('"투어 시작"을 눌러 보세요. 다시 누르면 이미 봤으므로 안 뜹니다.');
+})();
+
+/* ===== 2. 시도 제한 ===== */
+(()=>{
+const log=mkLog($('#atLog'));
+const PIN='246810',MAX=5,LOCK_MS=20000;
+// 가짜 서버(상태 보관). 두 데모가 각자 서버를 가진다.
+const mkServer=()=>({fails:0,lockedUntil:0,rateNext:false,
+  check(pin){
+    const now=Date.now();
+    if(this.rateNext){this.rateNext=false;return{status:429,retryAfterSec:6}}
+    if(this.lockedUntil>now)return{status:423,code:'LOCKED',lockedUntil:new Date(this.lockedUntil).toISOString()};
+    if(this.lockedUntil&&this.lockedUntil<=now){this.lockedUntil=0;this.fails=0}
+    if(pin===PIN){this.fails=0;return{status:200,ok:true}}
+    this.fails++;
+    if(this.fails>=MAX){this.lockedUntil=now+LOCK_MS;return{status:423,code:'LOCKED',lockedUntil:new Date(this.lockedUntil).toISOString()}}
+    return{status:401,code:'WRONG',remaining:MAX-this.fails};
+  }});
+let good=mkServer();
+const fmtKST=iso=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date(iso));
+
+// ❌ 나쁜 예: 클라이언트 카운트
+let bdCount=0;
+const bdMsg=$('#bdMsg');
+$('#bdGo').addEventListener('click',()=>{
+  if(bdCount>=MAX){bdMsg.innerHTML='<div class="alertbad">계정이 잠겼습니다. 고객센터로 문의하세요.</div>';return}
+  const v=$('#bdPin').value;
+  if(v===PIN){bdMsg.innerHTML='<div class="msg ok">확인되었습니다</div>';bdCount=0;return}
+  bdCount++;$('#bdPin').value='';
+  bdMsg.innerHTML=bdCount>=MAX?'<div class="alertbad">계정이 잠겼습니다. 고객센터로 문의하세요.</div>':`<div class="alertbad">비밀번호 오류 (${bdCount}/${MAX})</div><div class="dots">${Array.from({length:MAX},(_,k)=>`<i class="${k<bdCount?'used':''}"></i>`).join('')}</div>`;
+});
+
+// ✅ 좋은 예
+const inp=$('#gdPin'),msg=$('#gdMsg'),go=$('#gdGo'),lock=$('#gdLock');
+let lockTimer=null,rateTimer=null;
+function setMsg(tone,text){msg.className='msg '+(tone||'');msg.textContent=text||''}
+function showLock(iso){
+  inp.readOnly=true;inp.removeAttribute('aria-invalid');go.disabled=true;lock.hidden=false;
+  $('#gdUntil').textContent=fmtKST(iso);
+  setMsg('',`보안을 위해 잠겼어요. ${fmtKST(iso)} 이후 다시 시도할 수 있어요.`); // 낭독 1회
+  const until=new Date(iso).getTime();
+  clearInterval(lockTimer);
+  const tick=()=>{const s=Math.max(0,Math.ceil((until-Date.now())/1000));$('#gdLeft').textContent=`(${s}초 남음)`;
+    if(s<=0){clearInterval(lockTimer);inp.readOnly=false;go.disabled=false;lock.hidden=true;setMsg('ok','잠금이 풀렸어요. 다시 입력할 수 있어요.');inp.focus();log('잠금 해제 → 낭독 1회, 입력창 포커스')}};
+  tick();lockTimer=setInterval(tick,1000);
+}
+function submit(){
+  if(go.disabled)return;
+  const v=inp.value;
+  if(!/^\d{6}$/.test(v)){setMsg('bad','숫자 6자리를 입력해 주세요');inp.setAttribute('aria-invalid','true');return}
+  const r=good.check(v);
+  log(`POST /pin/verify → ${r.status} ${JSON.stringify(r).replace(/"status":\d+,?/,'')}`);
+  inp.value='';
+  if(r.status===200){inp.removeAttribute('aria-invalid');setMsg('ok','확인됐어요. 결제를 진행할게요.');return}
+  if(r.status===429){
+    let s=r.retryAfterSec;go.disabled=true;setMsg('warn',`요청이 많아 ${s}초 뒤에 다시 시도할 수 있어요`);
+    clearInterval(rateTimer);rateTimer=setInterval(()=>{s--;go.textContent=s>0?`확인 (${s})`:'확인';if(s<=0){clearInterval(rateTimer);go.disabled=false;setMsg('','')}},1000);
+    log('429는 계정 잠금이 아님 → 버튼만 Retry-After 동안 비활성, 자동 재시도 안 함');return}
+  if(r.code==='LOCKED'){showLock(r.lockedUntil);log(`잠금: lockedUntil=${r.lockedUntil} → KST ${fmtKST(r.lockedUntil)}로 표시`);return}
+  inp.setAttribute('aria-invalid','true');
+  if(r.remaining<=2)setMsg('warn',`비밀번호가 맞지 않아요. ${r.remaining}번 더 틀리면 30분간 잠겨요.`);
+  else setMsg('bad','비밀번호가 맞지 않아요. 다시 입력해 주세요.');
+  inp.focus();
+}
+go.addEventListener('click',submit);
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
+inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,6);if(inp.getAttribute('aria-invalid'))inp.removeAttribute('aria-invalid')});
+const resetPath=()=>log('→ 비밀번호 재설정(본인확인) 화면으로 이동 (데모에선 이동 안 함)');
+$('#gdReset').addEventListener('click',resetPath);$('#gdReset2').addEventListener('click',resetPath);
+$('#atRate').addEventListener('click',()=>{good.rateNext=true;log('다음 요청에 429 + Retry-After: 6 응답 예약')});
+$('#atReset').addEventListener('click',()=>{good=mkServer();bdCount=0;clearInterval(lockTimer);clearInterval(rateTimer);inp.readOnly=false;go.disabled=false;go.textContent='확인';lock.hidden=true;setMsg('','');inp.removeAttribute('aria-invalid');bdMsg.innerHTML='';log('초기화')});
+log('틀린 번호를 몇 번 넣어 보세요. ✅는 3번째 실패부터 경고, 5번째에 잠금(20초).');
+})();
+
+/* ===== 3. popover=hint ===== */
+(()=>{
+const log=mkLog($('#phLog'));
+const hasPopover=typeof HTMLElement!=='undefined'&&HTMLElement.prototype.hasOwnProperty('popover');
+const supportsHint=hasPopover&&(()=>{const d=document.createElement('div');d.popover='hint';return d.popover==='hint'})();
+$('#phSupport').innerHTML=`이 브라우저: Popover API ${hasPopover?'<span class="pill ok">지원</span>':'<span class="pill bad">미지원</span>'} · popover="hint" ${supportsHint?'<span class="pill ok">지원</span>':'<span class="pill warn">미지원 → manual 폴백</span>'}`;
+const menu=$('#phMenu'),btn=$('#phMenuBtn'),tips=$$('.tip');
+let mode='hint';
+function applyMode(m){
+  mode=m;const eff=m==='hint'&&!supportsHint?'manual':m;
+  tips.forEach(t=>{try{if(t.matches(':popover-open'))t.hidePopover()}catch(e){}t.setAttribute('popover',eff)});
+  log(`툴팁 popover="${m}"${eff!==m?` (실제 ${eff}로 폴백)`:''}`);
+}
+const modeBtns=$$('#phMode button');modeBtns.forEach(b=>b.addEventListener('click',()=>{press(modeBtns,b);applyMode(b.dataset.v)}));
+if(!hasPopover){log('Popover API 미지원 — 데모 제한적');return}
+const placeBelow=(el,anchor,gap=6)=>{const r=anchor.getBoundingClientRect();el.style.left=Math.max(8,Math.min(r.left,innerWidth-el.offsetWidth-8))+'px';
+  let top=r.bottom+gap;if(top+el.offsetHeight>innerHeight-8)top=r.top-el.offsetHeight-gap;el.style.top=top+'px'};
+menu.addEventListener('toggle',e=>{log(`메뉴(auto) ${e.newState==='open'?'열림':'닫힘'}`);btn.setAttribute('aria-expanded',e.newState==='open');if(e.newState==='open')placeBelow(menu,btn);else if(mode!=='auto')tips.forEach(t=>{if(t.matches(':popover-open'))t.hidePopover()})});
+btn.setAttribute('aria-expanded','false');
+tips.forEach(t=>t.addEventListener('toggle',e=>log(`  툴팁 #${t.id} ${e.newState==='open'?'열림':'닫힘'}`)));
+let hideT=null;
+const show=b=>{clearTimeout(hideT);const t=document.getElementById(b.dataset.tip);
+  // manual(폴백)일 땐 다른 툴팁을 직접 닫아 hint처럼 흉내
+  if(t.getAttribute('popover')==='manual')tips.forEach(x=>{if(x!==t&&x.matches(':popover-open'))x.hidePopover()});
+  if(!t.matches(':popover-open')){try{t.showPopover()}catch(e){log('showPopover 실패: '+e.name);return}}
+  placeBelow(t,b);};
+const hide=b=>{const t=document.getElementById(b.dataset.tip);hideT=setTimeout(()=>{if(t.matches(':popover-open'))t.hidePopover()},120)};
+$$('.ibtn').forEach(b=>{b.addEventListener('pointerenter',()=>show(b));b.addEventListener('focus',()=>show(b));b.addEventListener('pointerleave',()=>hide(b));b.addEventListener('blur',()=>hide(b));
+  b.addEventListener('keydown',e=>{if(e.key==='Escape'){const t=document.getElementById(b.dataset.tip);if(t.matches(':popover-open')){e.preventDefault();t.hidePopover()}}})});
+applyMode('hint');
+})();
+})();
+</script>
+</body>
+</html>
