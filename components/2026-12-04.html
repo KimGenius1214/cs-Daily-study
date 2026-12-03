@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Design Inspiration Daily — 2026-12-04 (금)</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--surface-2:#f0f2f5;--text:#14181f;--muted:#5b6472;--border:#d9dee6;--brand:#4f46e5;--brand-ink:#fff;--brand-soft:#eef0fe;--ok:#15803d;--ok-soft:#e3f5e9;--warn:#92400e;--warn-soft:#fdf3e3;--bad:#b91c1c;--bad-soft:#fdecec;--info:#1d4ed8;--info-soft:#e6efff;--ring:#2563eb;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06)}
+[data-theme="dark"]{--bg:#0b0e13;--surface:#141922;--surface-2:#1b212c;--text:#e7ebf2;--muted:#9aa4b2;--border:#2f3846;--brand:#8b8cf9;--brand-ink:#0b0e13;--brand-soft:#20233a;--ok:#34d399;--ok-soft:#123024;--warn:#fbbf24;--warn-soft:#2b2210;--bad:#f87171;--bad-soft:#2d1515;--info:#93c5fd;--info-soft:#15223a;--ring:#60a5fa;--shadow:none}
+html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:26px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+header.top h1{font-size:1.4rem;margin:0 0 4px}.date{color:var(--muted);font-size:.92rem}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.toggle{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+nav.toc a{text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.86rem}
+nav.toc a:hover{border-color:var(--brand);color:var(--brand)}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin:0 0 26px}
+h2{font-size:1.16rem;margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:3px 9px}
+p.lead{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.demo{margin-top:14px;padding:18px;border:1px dashed var(--border);border-radius:12px;background:var(--surface-2)}
+.demo-title{font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 10px}
+.cap{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.note{margin-top:16px;font-size:.85rem;color:var(--muted);background:var(--surface-2);border-left:3px solid var(--brand);border-radius:6px;padding:10px 12px}
+.note a{color:var(--brand)}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow:auto;font-size:.82rem;line-height:1.5;margin:12px 0 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.btn{cursor:pointer;font-weight:600;border-radius:10px;padding:9px 16px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:40px}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.sm{padding:5px 10px;font-size:.82rem;min-height:32px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{cursor:pointer;border:0;background:transparent;padding:6px 12px;font-size:.84rem}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:34px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctl{display:flex;gap:6px;align-items:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap;margin-bottom:10px}
+.log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:10px;min-height:52px;max-height:150px;overflow:auto;color:var(--muted);white-space:pre-wrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---- 1. sortable table ---- */
+.tblwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+table.tx{width:100%;border-collapse:collapse;font-size:.86rem;min-width:520px}
+table.tx caption{text-align:left;padding:10px 12px 4px;font-size:.8rem;color:var(--muted)}
+table.tx th,table.tx td{padding:8px 12px;border-bottom:1px solid var(--border);text-align:left;white-space:nowrap}
+table.tx tbody tr:last-child td{border-bottom:0}
+table.tx th{font-weight:600;color:var(--muted);font-size:.8rem;padding:0}
+table.tx th.r,table.tx td.r{text-align:right}
+table.tx th button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:4px;align-items:center;width:100%;padding:9px 12px;border-radius:6px}
+table.tx th.r button{justify-content:flex-end}
+table.tx th button:hover{color:var(--text);background:var(--surface-2)}
+table.tx th button:focus-visible{outline:3px solid var(--ring);outline-offset:-3px}
+table.tx th[aria-sort] button{color:var(--brand);font-weight:700}
+table.tx th svg{width:14px;height:14px;flex:none;opacity:.35}
+table.tx th[aria-sort] svg{opacity:1}
+table.tx th[aria-sort=descending] svg{transform:rotate(180deg)}
+table.tx td.amt{font-variant-numeric:tabular-nums;font-weight:600}
+table.tx tr.tie td{background:var(--warn-soft)}
+.sorthint{font-size:.78rem;color:var(--muted);margin-top:8px}
+.sorthint b{color:var(--brand)}
+.badmark{color:var(--bad);font-weight:700}
+
+/* ---- 2. session timeout ---- */
+.tabs2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.fake{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.fake .chrome{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:.78rem;color:var(--muted)}
+.fake .body{padding:12px;display:flex;flex-direction:column;gap:8px;position:relative;min-height:220px}
+.fake label{font-size:.8rem;color:var(--muted)}
+.fake textarea{width:100%;min-height:64px;border:1px solid var(--border);border-radius:8px;padding:8px;background:var(--surface);resize:vertical}
+.remain{font-size:.82rem}
+.remain b{font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);width:100%;transition:width .3s linear}
+.bar.warn i{background:#f59e0b}.bar.bad i{background:#ef4444}
+.warnbox{border:1px solid #f59e0b;background:var(--warn-soft);border-radius:10px;padding:10px 12px}
+.warnbox h3{margin:0 0 4px;font-size:.92rem;color:var(--warn)}
+.warnbox p{margin:0 0 8px;font-size:.82rem}
+.expired{border:1px solid var(--bad);background:var(--bad-soft);border-radius:10px;padding:10px 12px;font-size:.84rem}
+.expired b{color:var(--bad)}
+.lockcover{position:absolute;inset:0;background:color-mix(in srgb,var(--surface) 70%,transparent);display:flex;align-items:center;justify-content:center;padding:12px}
+
+/* ---- 3. collator ---- */
+.colgrid{display:grid;grid-template-columns:minmax(180px,1fr) minmax(220px,1.4fr);gap:14px}
+@media (max-width:560px){.colgrid{grid-template-columns:1fr}}
+.colgrid textarea{width:100%;min-height:250px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--surface);font-size:.86rem;line-height:1.5}
+ol.sorted{margin:0;padding:8px 12px 8px 36px;background:var(--surface);border:1px solid var(--border);border-radius:10px;font-size:.86rem;min-height:250px}
+ol.sorted li.moved{color:var(--bad);font-weight:700}
+.eqtbl{width:100%;border-collapse:collapse;font-size:.82rem;margin-top:10px;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.eqtbl th,.eqtbl td{border-bottom:1px solid var(--border);padding:6px 10px;text-align:left}
+.eqtbl th{color:var(--muted);font-weight:600}
+.eqtbl td.y{color:var(--ok);font-weight:700}.eqtbl td.n{color:var(--muted)}
+.inp{border:1px solid var(--border);border-radius:8px;padding:6px 10px;background:var(--surface);min-width:0;width:140px}
+
+/* embed */
+html.embed-mode body{background:transparent}
+html.embed-mode .wrap{max-width:none;padding:8px}
+html.embed-mode header.top,html.embed-mode nav.toc,html.embed-mode .footer{display:none}
+html.embed-mode section.card{display:none}
+html.embed-mode section.card.embed-show{display:block;box-shadow:none;border:0;padding:4px}
+html.embed-mode .embed-show p.lead,html.embed-mode .embed-show pre,html.embed-mode .embed-show .note,html.embed-mode .embed-show .cap.long{display:none}
+html.embed-mode .embed-show h2{font-size:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>🎨 Design Inspiration Daily</h1>
+    <div class="date">2026-12-04 (금) · 데이터·테이블 / 피드백·상태 / 트렌드</div>
+  </div>
+  <button class="toggle" id="themeBtn" type="button" aria-pressed="false">다크 모드</button>
+</header>
+<nav class="toc" aria-label="오늘 항목">
+  <a href="#sorttable">📊 정렬 가능한 거래 표</a>
+  <a href="#session">🔔 세션 만료 경고</a>
+  <a href="#collator">🌀 Intl.Collator</a>
+</nav>
+
+<!-- ============ 1. Sortable table ============ -->
+<section class="card" id="sorttable" aria-labelledby="h-st">
+  <h2 id="h-st">📊 정렬 가능한 거래 표 — 헤더 안의 버튼으로 정렬하고, aria-sort는 지금 정렬된 열 하나에만, 금액·일시는 화면 글자가 아니라 원래 값으로, 같은 값은 2차 기준으로 <span class="tag">데이터·테이블·차트</span></h2>
+  <p class="lead">거래 내역 표에서 "금액순"을 눌렀는데 ₩9,900이 ₩120,000보다 뒤에 서는 버그, 한 번쯤 봤을 거예요. 화면에 찍힌 <b>문자열</b>로 비교해서 생기는 일입니다. 아래에서 비교 기준을 바꿔 가며 헤더를 눌러 보세요(Tab → Enter/Space로도 됩니다).</p>
+
+  <div class="demo">
+    <div class="ctl">비교 기준
+      <div class="seg" id="stMode" role="group" aria-label="정렬 비교 기준">
+        <button type="button" data-v="text" aria-pressed="false">화면 문자열로 비교 (나쁜 예)</button>
+        <button type="button" data-v="value" aria-pressed="true">원래 값으로 비교</button>
+      </div>
+    </div>
+    <div class="tblwrap">
+      <table class="tx" id="stTable">
+        <caption>오늘 거래 9건 · <span id="stCapSort">정렬: 일시 내림차순</span></caption>
+        <thead><tr>
+          <th scope="col" data-key="merchant"><button type="button">가맹점<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3l4 5H4z" fill="currentColor"/></svg></button></th>
+          <th scope="col" data-key="at" aria-sort="descending"><button type="button">일시<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3l4 5H4z" fill="currentColor"/></svg></button></th>
+          <th scope="col" data-key="method"><button type="button">결제수단<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3l4 5H4z" fill="currentColor"/></svg></button></th>
+          <th scope="col" class="r" data-key="amount"><button type="button">금액<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3l4 5H4z" fill="currentColor"/></svg></button></th>
+        </tr></thead>
+        <tbody id="stBody"></tbody>
+      </table>
+    </div>
+    <div class="sorthint" id="stHint"></div>
+    <div class="sr-only" aria-live="polite" id="stLive"></div>
+    <p class="cap">헤더 자체가 아니라 <b>헤더 안의 &lt;button&gt;</b>이 눌리는 대상이라 키보드로 바로 닿습니다. 노란 줄은 금액이 같은 행 — 2차 기준(일시 최신순 → 거래ID)이 있어 누를 때마다 순서가 흔들리지 않아요.</p>
+  </div>
+
+<pre><code>// 정렬 키는 "보이는 문자열"이 아니라 원본 값으로. 같은 값이면 2차·3차 기준으로 고정.
+type Dir = 'ascending' | 'descending';
+const collator = new Intl.Collator('ko', { numeric: true });       // 한 번 만들어 재사용
+
+const compareBy: Record&lt;SortKey, (a: Tx, b: Tx) =&gt; number&gt; = {
+  merchant: (a, b) =&gt; collator.compare(a.merchant, b.merchant),
+  method:   (a, b) =&gt; collator.compare(a.method, b.method),
+  amount:   (a, b) =&gt; a.amount - b.amount,                         // number (원 단위 정수)
+  at:       (a, b) =&gt; a.approvedAt.localeCompare(b.approvedAt),    // ISO 8601 문자열은 사전순 = 시간순
+};
+
+export function sortTx(rows: Tx[], key: SortKey, dir: Dir) {
+  const sign = dir === 'ascending' ? 1 : -1;
+  return rows.toSorted((a, b) =&gt;
+    sign * compareBy[key](a, b)
+    || b.approvedAt.localeCompare(a.approvedAt)   // 2차: 최신 먼저 (방향과 무관하게 고정)
+    || a.id.localeCompare(b.id));                 // 3차: 유일 키 → 결과가 항상 하나로 정해짐
+}
+
+// 헤더: aria-sort는 지금 정렬 중인 th 하나에만. 나머지 th에서는 속성을 지운다.
+&lt;th scope="col" aria-sort={sort.key === 'amount' ? sort.dir : undefined}&gt;
+  &lt;button type="button" onClick={() =&gt; toggle('amount')}&gt;금액 &lt;SortIcon aria-hidden /&gt;&lt;/button&gt;
+&lt;/th&gt;</code></pre>
+  <div class="note">근거: WAI-ARIA APG의 <a href="https://www.w3.org/WAI/ARIA/apg/patterns/table/examples/sortable-table/" target="_blank" rel="noopener">Sortable Table 예제</a>가 "th 안의 button + 정렬된 열에만 aria-sort" 구조를 씁니다. <code>Array.prototype.toSorted</code>는 원본 배열을 바꾸지 않는 정렬(ES2023). 서버 페이지네이션 표라면 정렬은 서버가 해야 합니다 — 화면에 받은 20건만 정렬하면 "전체 중 최고액"이 아닙니다(2026-10-02 커서 페이지네이션 편 참고).</div>
+</section>
+
+<!-- ============ 2. Session timeout ============ -->
+<section class="card" id="session" aria-labelledby="h-ss">
+  <h2 id="h-ss">🔔 세션 만료 경고 — 끝나기 전에 묻고, 연장은 버튼 하나로, 남은 시간은 매초 읽지 말고, 탭끼리 맞추고, 쓰던 입력은 지켜두기 <span class="tag">피드백·상태</span></h2>
+  <p class="lead">관리자 화면에서 정산 메모를 길게 쓰다 저장을 눌렀더니 로그인 화면 — 가장 억울한 에러입니다. 데모는 시간을 줄였어요: <b>세션 40초, 남은 20초에 경고</b>(실서비스라면 30분 세션에 2분 전 경고 정도). 두 칸은 같은 사이트의 <b>탭 두 개</b>이고, 실제 <code>BroadcastChannel</code>(같은 출처의 다른 탭·창끼리 메시지를 주고받는 브라우저 API)로 연결돼 있습니다.</p>
+
+  <div class="demo">
+    <div class="ctl">방식
+      <div class="seg" id="ssMode" role="group" aria-label="세션 만료 처리 방식">
+        <button type="button" data-v="bad" aria-pressed="false">경고 없이 만료 (나쁜 예)</button>
+        <button type="button" data-v="good" aria-pressed="true">미리 경고 + 연장</button>
+      </div>
+      <button type="button" class="btn sm" id="ssStart">세션 시작(리셋)</button>
+    </div>
+    <div class="tabs2" id="ssTabs"></div>
+    <div class="log" id="ssLog" aria-label="탭 간 메시지 기록" tabindex="0"></div>
+    <p class="cap">탭 A에서 "연장하기"를 누르면 탭 B의 경고도 같이 닫혀요. 남은 시간 숫자는 화면에만 바뀌고, 스크린리더에는 <b>경고가 뜰 때 · 10초 남았을 때 · 만료될 때</b> 세 번만 알립니다.</p>
+  </div>
+
+<pre><code>// 1) 남은 시간은 "카운터를 1씩 깎기"가 아니라 마감 시각에서 계산 — 백그라운드 탭은 타이머가 늦춰진다
+let deadline = Date.now() + SESSION_MS;
+const remaining = () =&gt; deadline - Date.now();
+
+// 2) 탭끼리 같은 마감 시각을 공유 (연장·로그아웃을 모든 탭에 전파)
+const ch = new BroadcastChannel('session');
+function extend() {
+  deadline = Date.now() + SESSION_MS;        // 실제로는 서버 /session/refresh 성공 후
+  ch.postMessage({ type: 'extend', deadline });
+  closeWarning();
+}
+ch.onmessage = ({ data }) =&gt; {
+  if (data.type === 'extend') { deadline = data.deadline; closeWarning(); }
+  if (data.type === 'logout') expire('다른 탭에서 로그아웃했어요');
+};
+
+// 3) 경고는 1초마다 확인하되, 알림(aria-live)은 문턱을 넘을 때만
+setInterval(() =&gt; {
+  const r = remaining();
+  if (r &lt;= 0) return expire();
+  if (r &lt;= WARN_MS &amp;&amp; !warningOpen) openWarning();     // role="alertdialog", 포커스 → [연장하기]
+  if (r &lt;= 60_000 &amp;&amp; !said1min) { announce('1분 남았습니다'); said1min = true; }
+}, 1000);
+
+// 4) 만료 직전에 쓰던 입력을 임시 저장 → 재로그인 후 복원
+function expire(reason = '세션이 만료되었어요') {
+  saveDraft(formRef.current);                  // sessionStorage 등 (민감정보·카드번호는 제외!)
+  router.replace(`/login?next=${encodeURIComponent(location.pathname)}`);
+}</code></pre>
+  <div class="note">근거: WCAG 2.2 <a href="https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html" target="_blank" rel="noopener">2.2.1 Timing Adjustable</a>(시간 제한이 있으면 끝나기 전에 경고하고 최소 20초 안에 간단한 동작으로 연장할 수 있게 — 단 끄거나 연장하는 게 보안을 해치는 경우 등은 예외)와 <a href="https://www.w3.org/WAI/WCAG22/Understanding/timeouts.html" target="_blank" rel="noopener">2.2.6 Timeouts</a>(AAA, 데이터가 사라지는 비활동 시간을 미리 알리기). 결제 승인 단계(PG 인증창 등)는 연장 불가한 외부 제한이 있을 수 있어, 그 경우는 "남은 시간 표시 + 다시 시도"로 대신하는 걸 권장(추정).</div>
+</section>
+
+<!-- ============ 3. Intl.Collator ============ -->
+<section class="card" id="collator" aria-labelledby="h-co">
+  <h2 id="h-co">🌀 Intl.Collator — "가맹점 10"이 "가맹점 2" 앞에 서지 않게 numeric, 대소문자·악센트를 같은 글자로 볼지는 sensitivity, 그리고 로케일은 꼭 적기 <span class="tag">트렌드·개념</span></h2>
+  <p class="lead"><code>Intl.Collator</code>는 "언어 규칙대로 두 문자열의 순서를 정하는" 비교기입니다. <code>arr.sort()</code>는 UTF-16 코드 단위 순서(사람 눈과 무관)로, <code>a.localeCompare(b)</code>는 로케일을 안 넘기면 <b>실행 환경 기본 언어</b>로 비교해요 — Next.js라면 서버(Node, 보통 en-US)와 브라우저(ko-KR) 결과가 달라질 수 있습니다. 왼쪽 목록을 고쳐 가며 방식을 바꿔 보세요. 빨간 줄은 바로 앞 방식과 위치가 달라진 항목.</p>
+
+  <div class="demo">
+    <div class="ctl">정렬 방식
+      <div class="seg" id="coMode" role="group" aria-label="정렬 방식">
+        <button type="button" data-v="raw" aria-pressed="false">sort()</button>
+        <button type="button" data-v="lc" aria-pressed="false">localeCompare('en')</button>
+        <button type="button" data-v="ko" aria-pressed="false">Collator('ko')</button>
+        <button type="button" data-v="kon" aria-pressed="true">Collator('ko', {numeric})</button>
+      </div>
+    </div>
+    <div class="colgrid">
+      <div><label class="demo-title" for="coIn" style="display:block">입력 (한 줄에 하나)</label>
+        <textarea id="coIn" spellcheck="false">가맹점 2
+가맹점 10
+가맹점 1
+카페 10호점
+카페 9호점
+Apple
+apple
+ABC
+ＡＢＣ
+Zebra
+éclair
+eclair
+가나다
+_임시</textarea></div>
+      <div><div class="demo-title">결과 <span id="coWhich"></span></div><ol class="sorted" id="coOut"></ol></div>
+    </div>
+
+    <div class="demo-title" style="margin-top:16px">같은 값으로 볼까? — sensitivity (검색·중복 검사에 사용)</div>
+    <div class="row">
+      <input class="inp" id="coA" value="ABC" aria-label="비교할 문자열 A"> <span aria-hidden="true">vs</span>
+      <input class="inp" id="coB" value="ａｂｃ" aria-label="비교할 문자열 B">
+      <div class="seg" id="coPreset" role="group" aria-label="예시 쌍">
+        <button type="button" data-v="ABC|ａｂｃ" aria-pressed="true">전각/대소문자</button>
+        <button type="button" data-v="éclair|eclair" aria-pressed="false">악센트</button>
+        <button type="button" data-v="가맹점|가맹점 " aria-pressed="false">끝 공백</button>
+      </div>
+    </div>
+    <table class="eqtbl"><thead><tr><th scope="col">sensitivity</th><th scope="col">뜻</th><th scope="col">결과</th></tr></thead><tbody id="coEq"></tbody></table>
+
+    <div class="row" style="margin-top:14px">
+      <button type="button" class="btn sm ghost" id="coBench">20,000개 정렬 속도 재기</button>
+      <span class="cap num" id="coBenchOut" aria-live="polite" style="margin:0"></span>
+    </div>
+    <p class="cap long">끝 공백처럼 Collator가 같다고 보지 않는 차이는 비교 전에 <code>trim()</code>·<code>normalize('NFC')</code>로 먼저 정리하세요. 결과는 브라우저에 들어 있는 ICU(유니코드 정렬 데이터) 버전에 따라 조금 다를 수 있어, 이 표는 지금 브라우저에서 실시간으로 계산한 값입니다.</p>
+  </div>
+
+<pre><code>// 정렬기는 모듈 최상단에서 한 번 — sort 콜백 안에서 localeCompare(…, options)를 부르면 매번 새로 만든다
+export const koCollator = new Intl.Collator('ko', { numeric: true });          // "10호점" &gt; "9호점"
+export const koSearch   = new Intl.Collator('ko', { usage: 'search', sensitivity: 'base' });
+
+merchants.toSorted((a, b) =&gt; koCollator.compare(a.name, b.name));
+
+// 중복 가맹점명 검사: 대소문자·전각·악센트 차이는 같은 이름으로
+const isDup = (a: string, b: string) =&gt;
+  koSearch.compare(a.normalize('NFC').trim(), b.normalize('NFC').trim()) === 0;
+
+// SSR 주의: 로케일을 생략하면 서버·브라우저 기본 언어가 달라 하이드레이션 불일치가 날 수 있다
+names.sort((a, b) =&gt; a.localeCompare(b));        // ❌ 환경마다 순서가 다름
+names.sort(koCollator.compare);                   // ✅ 어디서 돌려도 같은 순서 (같은 ICU 버전이면)</code></pre>
+  <div class="note">지원: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Collator" target="_blank" rel="noopener">MDN Intl.Collator</a> — 오래전부터 모든 주요 브라우저가 지원하는 Baseline 기능. 이 페이지의 정렬 예시는 Node 22에서 실측했고, <code>'ko'</code> 로케일에서는 한글이 라틴 문자보다 앞에 옵니다(<code>'en'</code>은 반대). 엑셀·DB(ORDER BY) 정렬과 결과가 다를 수 있으니 서버 정렬 표와 클라이언트 정렬 표를 섞지 마세요.</div>
+</section>
+
+<div class="footer">Design Inspiration Daily · 2026-12-04 (금) · self-contained · ?embed=sorttable|session|collator · ?theme=dark</div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement, qs=new URLSearchParams(location.search);
+const setTheme=t=>{root.setAttribute('data-theme',t);const b=$('#themeBtn');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'라이트 모드':'다크 모드'};
+setTheme(qs.get('theme')==='dark'||(!qs.get('theme')&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+$('#themeBtn').addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+const emb=qs.get('embed');
+if(emb&&document.getElementById(emb)){root.classList.add('embed-mode');document.getElementById(emb).classList.add('embed-show')}
+function seg(id,cb){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)});return()=>g.querySelector('[aria-pressed=true]').dataset.v}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>'₩'+n.toLocaleString('ko-KR');
+
+/* ---------- 1. sortable table ---------- */
+(()=>{
+const ROWS=[
+ {id:'T1001',merchant:'가맹점 2',at:'2026-12-04T09:12',method:'신용카드',amount:12000},
+ {id:'T1002',merchant:'가맹점 10',at:'2026-12-04T14:05',method:'카카오페이',amount:9900},
+ {id:'T1003',merchant:'카페 9호점',at:'2026-12-04T11:40',method:'계좌이체',amount:120000},
+ {id:'T1004',merchant:'카페 10호점',at:'2026-12-04T08:03',method:'신용카드',amount:1200},
+ {id:'T1005',merchant:'가맹점 1',at:'2026-12-04T15:30',method:'토스페이',amount:980000},
+ {id:'T1006',merchant:'Bakery',at:'2026-12-04T10:21',method:'신용카드',amount:12000},
+ {id:'T1007',merchant:'apple store',at:'2026-12-04T13:18',method:'가상계좌',amount:45000},
+ {id:'T1008',merchant:'가맹점 3',at:'2026-12-04T09:55',method:'계좌이체',amount:12000},
+ {id:'T1009',merchant:'편의점',at:'2026-12-04T16:47',method:'카카오페이',amount:3500},
+];
+const fmtAt=iso=>{const [d,t]=iso.split('T');const [h,m]=t.split(':').map(Number);const [,mo,da]=d.split('-').map(Number);return `${mo}월 ${da}일 ${h<12?'오전':'오후'} ${h%12||12}:${String(m).padStart(2,'0')}`};
+const LABEL={merchant:'가맹점',at:'일시',method:'결제수단',amount:'금액'};
+const FIRST={merchant:'ascending',method:'ascending',at:'descending',amount:'descending'};
+const col=new Intl.Collator('ko',{numeric:true});
+const display={merchant:r=>r.merchant,method:r=>r.method,at:r=>fmtAt(r.at),amount:r=>won(r.amount)};
+const byValue={merchant:(a,b)=>col.compare(a.merchant,b.merchant),method:(a,b)=>col.compare(a.method,b.method),amount:(a,b)=>a.amount-b.amount,at:(a,b)=>a.at.localeCompare(b.at)};
+let sort={key:'at',dir:'descending'};
+const getMode=seg('stMode',()=>render(true));
+function sorted(){
+  const s=sort.dir==='ascending'?1:-1, mode=getMode();
+  const cmp=mode==='text'?(a,b)=>{const x=display[sort.key](a),y=display[sort.key](b);return x<y?-1:x>y?1:0}:byValue[sort.key];
+  const arr=ROWS.slice();
+  if(mode==='text'){ // 나쁜 예: 2차 기준 없음 + 화면 문자열
+    return arr.sort((a,b)=>s*cmp(a,b));
+  }
+  return arr.sort((a,b)=>s*cmp(a,b)||b.at.localeCompare(a.at)||a.id.localeCompare(b.id));
+}
+function render(announce){
+  const rows=sorted();
+  const counts={};rows.forEach(r=>{const k=display[sort.key](r);counts[k]=(counts[k]||0)+1});
+  $('#stBody').innerHTML=rows.map(r=>`<tr class="${counts[display[sort.key](r)]>1?'tie':''}"><td>${esc(r.merchant)}</td><td class="num">${esc(fmtAt(r.at))}</td><td>${esc(r.method)}</td><td class="r amt">${esc(won(r.amount))}</td></tr>`).join('');
+  $$('#stTable th').forEach(th=>{if(th.dataset.key===sort.key)th.setAttribute('aria-sort',sort.dir);else th.removeAttribute('aria-sort')});
+  const dirKo=sort.dir==='ascending'?'오름차순':'내림차순';
+  $('#stCapSort').textContent=`정렬: ${LABEL[sort.key]} ${dirKo}`;
+  const bad=getMode()==='text';
+  let hint=`<b>${LABEL[sort.key]} ${dirKo}</b> · 비교: ${bad?'<span class="badmark">화면 문자열</span>':'원래 값'}`;
+  if(bad&&sort.key==='amount')hint+=` — ₩ 뒤 숫자를 <i>글자</i>로 비교해 "₩9,900" &gt; "₩120,000"이 됩니다.`;
+  else if(bad&&sort.key==='at')hint+=` — "오전/오후"가 먼저 비교돼 시간 순서가 무너집니다.`;
+  else if(bad&&sort.key==='merchant')hint+=` — "가맹점 10"이 "가맹점 2"보다 앞, 라틴 문자가 한글보다 앞에 섭니다.`;
+  else if(!bad)hint+=` · 같은 값은 일시 최신순 → 거래ID로 고정`;
+  $('#stHint').innerHTML=hint;
+  if(announce)$('#stLive').textContent=`${LABEL[sort.key]} ${dirKo}으로 정렬됨, ${rows.length}건`;
+}
+$$('#stTable th button').forEach(b=>b.addEventListener('click',()=>{
+  const key=b.closest('th').dataset.key;
+  sort = sort.key===key ? {key,dir:sort.dir==='ascending'?'descending':'ascending'} : {key,dir:FIRST[key]};
+  render(true);
+}));
+render(false);
+})();
+
+/* ---------- 2. session timeout ---------- */
+(()=>{
+const SESSION_MS=40000, WARN_MS=20000, NUDGE_MS=10000;
+const getMode=seg('ssMode',()=>{if(running)startAll()});
+const logEl=$('#ssLog');
+const log=m=>{const t=new Date();logEl.textContent+=`[${String(t.getMinutes()).padStart(2,'0')}:${String(t.getSeconds()).padStart(2,'0')}] ${m}\n`;logEl.scrollTop=logEl.scrollHeight};
+const hasBC='BroadcastChannel' in window;
+const tabs=[];
+function makeTab(name){
+  const el=document.createElement('div');el.className='fake';
+  const id='ss'+name;
+  el.innerHTML=`<div class="chrome"><span>🗂 탭 ${name} · admin.paysable.example/settlement</span><span class="num" id="${id}clk"></span></div>
+  <div class="body">
+    <div class="remain">세션 남은 시간 <b id="${id}rem">-</b></div>
+    <div class="bar" id="${id}bar"><i></i></div>
+    <label for="${id}memo">정산 메모 (입력 보존 확인용)</label>
+    <textarea id="${id}memo" placeholder="여기에 뭔가 적어 두고 만료를 기다려 보세요"></textarea>
+    <div class="warnbox" id="${id}warn" role="alertdialog" aria-modal="false" aria-labelledby="${id}wt" aria-describedby="${id}wd" hidden>
+      <h3 id="${id}wt">곧 자동 로그아웃돼요</h3>
+      <p id="${id}wd">보안을 위해 활동이 없으면 로그아웃됩니다. 계속하려면 연장하세요. <span aria-hidden="true">(남은 <b class="num" id="${id}wr"></b>)</span></p>
+      <div class="row"><button type="button" class="btn sm" data-act="extend">연장하기</button><button type="button" class="btn sm ghost" data-act="logout">지금 로그아웃</button></div>
+    </div>
+    <div class="sr-only" aria-live="assertive" id="${id}live"></div>
+  </div>`;
+  $('#ssTabs').appendChild(el);
+  const T={name,el,id,deadline:0,warned:false,nudged:false,expired:false,returnFocus:null,draft:null,
+    ch:hasBC?new BroadcastChannel('cs-daily-session-demo'):null,
+    q:s=>el.querySelector('#'+id+s)};
+  if(T.ch)T.ch.onmessage=({data})=>{
+    if(data.from===name)return;
+    log(`탭 ${name} ← 수신 ${JSON.stringify({type:data.type})}`);
+    if(data.type==='extend'){T.deadline=data.deadline;closeWarn(T,false)}
+    if(data.type==='logout')expire(T,'다른 탭에서 로그아웃했어요');
+    if(data.type==='start'){T.deadline=data.deadline;reset(T)}
+  };
+  el.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;
+    if(b.dataset.act==='extend')extend(T);
+    if(b.dataset.act==='logout'){post(T,{type:'logout'});expire(T,'로그아웃했어요')}
+    if(b.dataset.act==='relogin')relogin(T);
+  });
+  return T;
+}
+function post(T,msg){msg.from=T.name;log(`탭 ${T.name} → 전송 ${JSON.stringify({type:msg.type})}`);
+  if(T.ch)T.ch.postMessage(msg);else tabs.forEach(o=>{if(o!==T&&o.ch===null){if(msg.type==='extend'){o.deadline=msg.deadline;closeWarn(o,false)}if(msg.type==='logout')expire(o,'다른 탭에서 로그아웃했어요')}})}
+function say(T,m){const l=T.q('live');l.textContent='';setTimeout(()=>l.textContent=m,50)}
+function reset(T){
+  T.warned=false;T.nudged=false;T.expired=false;
+  T.q('warn').hidden=true;
+  const cover=T.el.querySelector('.lockcover');if(cover)cover.remove();
+  T.q('memo').disabled=false;
+}
+function extend(T){
+  T.deadline=Date.now()+SESSION_MS;post(T,{type:'extend',deadline:T.deadline});closeWarn(T,true);
+}
+function closeWarn(T,restore){
+  if(T.q('warn').hidden)return;
+  T.q('warn').hidden=true;T.warned=false;T.nudged=false;
+  if(restore&&T.returnFocus&&document.contains(T.returnFocus))T.returnFocus.focus();
+  say(T,'세션을 연장했어요');
+}
+function openWarn(T){
+  T.warned=true;
+  if(T.el.contains(document.activeElement)||T.name==='A'&&!tabs[1].el.contains(document.activeElement)){
+    T.returnFocus=document.activeElement;T.q('warn').hidden=false;T.q('warn').querySelector('[data-act=extend]').focus({preventScroll:true});
+  } else T.q('warn').hidden=false;
+}
+function expire(T,reason){
+  if(T.expired)return;T.expired=true;
+  T.q('warn').hidden=true;
+  const memo=T.q('memo');
+  const good=getMode()==='good';
+  if(good&&memo.value.trim()){T.draft=memo.value;try{sessionStorage.setItem('draft-'+T.name,memo.value)}catch(e){}}
+  memo.value='';memo.disabled=true;
+  const c=document.createElement('div');c.className='lockcover';
+  c.innerHTML=`<div class="expired" role="status"><b>${esc(reason||'세션이 만료되었어요')}.</b> ${good?(T.draft?'쓰던 메모는 임시 저장해 뒀어요 — 다시 로그인하면 복원됩니다.':'다시 로그인하면 보던 화면으로 돌아옵니다.'):'다시 로그인해 주세요.'}<div style="margin-top:8px"><button type="button" class="btn sm" data-act="relogin">다시 로그인</button></div></div>`;
+  T.el.querySelector('.body').appendChild(c);
+  if(T.el.contains(document.activeElement)||document.activeElement===document.body)c.querySelector('button').focus({preventScroll:true});
+}
+function relogin(T){
+  T.deadline=Date.now()+SESSION_MS;reset(T);
+  const memo=T.q('memo');
+  let d=T.draft;try{d=sessionStorage.getItem('draft-'+T.name)||d;sessionStorage.removeItem('draft-'+T.name)}catch(e){}
+  if(d){memo.value=d;T.draft=null;say(T,'임시 저장한 메모를 복원했어요')}
+  memo.focus({preventScroll:true});
+}
+let running=false;
+function tick(){
+  if(!running)return;
+  const now=Date.now();
+  tabs.forEach(T=>{
+    const r=Math.max(0,T.deadline-now), s=Math.ceil(r/1000);
+    T.q('rem').textContent=T.expired?'만료됨':`0:${String(s).padStart(2,'0')}`;
+    const bar=T.q('bar');bar.querySelector('i').style.width=(T.expired?0:r/SESSION_MS*100)+'%';
+    bar.className='bar'+(r<=NUDGE_MS?' bad':r<=WARN_MS?' warn':'');
+    T.q('clk').textContent=new Date(now).toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit'})+' KST';
+    if(T.expired)return;
+    if(r<=0){expire(T);return}
+    if(getMode()!=='good')return;
+    if(r<=WARN_MS&&!T.warned)openWarn(T);
+    if(T.warned)T.q('wr').textContent=`${s}초`;
+    if(r<=NUDGE_MS&&!T.nudged){T.nudged=true;say(T,`${s}초 남았어요. 연장하려면 연장하기를 누르세요`)}
+  });
+}
+function startAll(){
+  running=true;
+  const dl=Date.now()+SESSION_MS;
+  tabs.forEach(T=>{T.deadline=dl;T.draft=null;reset(T);try{sessionStorage.removeItem('draft-'+T.name)}catch(e){}});
+  logEl.textContent='';log(`세션 시작 · ${getMode()==='good'?'경고 모드':'경고 없음'}${hasBC?'':' (BroadcastChannel 미지원 → 직접 호출로 대체)'}`);
+}
+tabs.push(makeTab('A'),makeTab('B'));
+$('#ssStart').addEventListener('click',startAll);
+log('대기 중 — [세션 시작]을 누르면 40초 세션이 시작돼요');setInterval(tick,250);
+})();
+
+/* ---------- 3. Intl.Collator ---------- */
+(()=>{
+const coll={ko:new Intl.Collator('ko'),kon:new Intl.Collator('ko',{numeric:true})};
+const NAMES={raw:"arr.sort() — UTF-16 코드 순",lc:"a.localeCompare(b, 'en') — 서버 기본값 흉내",ko:"new Intl.Collator('ko')",kon:"new Intl.Collator('ko', { numeric: true })"};
+let prev=null;
+const getMode=seg('coMode',()=>draw());
+function sortWith(m,a){
+  a=a.slice();
+  if(m==='raw')return a.sort();
+  if(m==='lc')return a.sort((x,y)=>x.localeCompare(y,'en'));
+  return a.sort(coll[m].compare);
+}
+function draw(){
+  const items=$('#coIn').value.split('\n').map(s=>s.replace(/\r/g,'')).filter(s=>s.trim()!=='');
+  const m=getMode(), out=sortWith(m,items);
+  $('#coWhich').textContent='· '+NAMES[m];
+  $('#coOut').innerHTML=out.map((s,i)=>`<li class="${prev&&prev[i]!==s?'moved':''}">${esc(s)}</li>`).join('');
+  prev=out;
+}
+$('#coIn').addEventListener('input',()=>{prev=null;draw()});
+draw();
+const SENS=[['base','기본 글자만 (a = A = á = ａ)'],['accent','악센트까지 구분'],['case','대소문자까지 구분'],['variant','전부 구분 (기본값)']];
+function eq(){
+  const a=$('#coA').value,b=$('#coB').value;
+  $('#coEq').innerHTML=SENS.map(([s,d])=>{const r=new Intl.Collator('ko',{usage:'search',sensitivity:s}).compare(a,b)===0;return `<tr><th scope="row"><code>${s}</code></th><td>${d}</td><td class="${r?'y':'n'}">${r?'같음':'다름'}</td></tr>`}).join('')
+   +`<tr><th scope="row"><code>===</code></th><td>문자열 그대로</td><td class="${a===b?'y':'n'}">${a===b?'같음':'다름'}</td></tr>`;
+}
+$('#coA').addEventListener('input',eq);$('#coB').addEventListener('input',eq);
+seg('coPreset',v=>{const [a,b]=v.split('|');$('#coA').value=a;$('#coB').value=b;eq()});
+eq();
+$('#coBench').addEventListener('click',()=>{
+  const btn=$('#coBench');btn.disabled=true;$('#coBenchOut').textContent='측정 중…';
+  setTimeout(()=>{
+    const syl=()=>String.fromCharCode(0xAC00+Math.floor(Math.random()*11172));
+    const data=Array.from({length:20000},()=>`${syl()}${syl()} ${Math.floor(Math.random()*500)}호점`);
+    let t=performance.now();data.slice().sort((a,b)=>a.localeCompare(b,'ko',{numeric:true}));const t1=performance.now()-t;
+    const c=new Intl.Collator('ko',{numeric:true});
+    t=performance.now();data.slice().sort(c.compare);const t2=performance.now()-t;
+    $('#coBenchOut').textContent=`localeCompare(…,'ko',{numeric}) ${t1.toFixed(0)}ms · collator.compare ${t2.toFixed(0)}ms (이 브라우저 실측, 엔진에 따라 차이 폭 다름)`;
+    btn.disabled=false;
+  },30);
+});
+})();
+})();
+</script>
+</body>
+</html>
