@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Design Inspiration Daily — 2026-12-03 (목)</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--surface-2:#f0f2f5;--text:#14181f;--muted:#5b6472;--border:#d9dee6;--brand:#4f46e5;--brand-ink:#fff;--brand-soft:#eef0fe;--ok:#15803d;--ok-soft:#e3f5e9;--warn:#92400e;--warn-soft:#fdf3e3;--bad:#b91c1c;--bad-soft:#fdecec;--info:#1d4ed8;--info-soft:#e6efff;--neutral:#475467;--neutral-soft:#eceff3;--ring:#2563eb;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06)}
+[data-theme="dark"]{--bg:#0b0e13;--surface:#141922;--surface-2:#1b212c;--text:#e7ebf2;--muted:#9aa4b2;--border:#2f3846;--brand:#8b8cf9;--brand-ink:#0b0e13;--brand-soft:#20233a;--ok:#34d399;--ok-soft:#123024;--warn:#fbbf24;--warn-soft:#2b2210;--bad:#f87171;--bad-soft:#2d1515;--info:#93c5fd;--info-soft:#15223a;--neutral:#c3cad5;--neutral-soft:#232a35;--ring:#60a5fa;--shadow:none}
+html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:26px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+header.top h1{font-size:1.4rem;margin:0 0 4px}.date{color:var(--muted);font-size:.92rem}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.toggle{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+nav.toc a{text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.86rem}
+nav.toc a:hover{border-color:var(--brand);color:var(--brand)}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin:0 0 26px}
+h2{font-size:1.16rem;margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:3px 9px}
+p.lead{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.demo{margin-top:14px;padding:18px;border:1px dashed var(--border);border-radius:12px;background:var(--surface-2)}
+.demo-title{font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 10px}
+.cap{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.note{margin-top:16px;font-size:.85rem;color:var(--muted);background:var(--surface-2);border-left:3px solid var(--brand);border-radius:6px;padding:10px 12px}
+.note a{color:var(--brand)}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow:auto;font-size:.82rem;line-height:1.5;margin:12px 0 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.btn{cursor:pointer;font-weight:600;border-radius:10px;padding:9px 16px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:40px}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.sm{padding:5px 10px;font-size:.82rem;min-height:32px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{cursor:pointer;border:0;background:transparent;padding:6px 12px;font-size:.84rem}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:34px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctl{display:flex;gap:6px;align-items:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap;margin-bottom:10px}
+.log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:10px;min-height:60px;max-height:170px;overflow:auto;color:var(--muted);white-space:pre-wrap}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---- 1. route focus mini app ---- */
+.app{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.app .chrome{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:.78rem;color:var(--muted)}
+.app .chrome .tabtitle{background:var(--surface);border:1px solid var(--border);border-radius:8px 8px 0 0;padding:2px 10px;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.skip{position:absolute;left:10px;top:-60px;z-index:3;background:var(--brand);color:var(--brand-ink);padding:8px 12px;border-radius:8px;font-weight:700;text-decoration:none;font-size:.85rem}
+.skip:focus{top:40px}
+.app header.bar{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.app header.bar .logo{font-weight:800;font-size:.9rem}
+.app nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0;flex-wrap:wrap}
+.app nav a{display:block;padding:6px 10px;border-radius:8px;color:var(--text);text-decoration:none;font-size:.86rem}
+.app nav a:hover{background:var(--surface-2)}
+.app nav a[aria-current=page]{background:var(--brand-soft);color:var(--brand);font-weight:700}
+.app main{padding:14px 14px 18px;min-height:150px}
+.app main h1{font-size:1.05rem;margin:0 0 6px}
+.app main h1:focus{outline:none}
+.app main h1:focus-visible{outline:3px solid var(--ring);outline-offset:3px;border-radius:4px}
+.app main .loading{color:var(--muted);font-size:.86rem}
+.app main p{margin:.3rem 0;font-size:.88rem}
+.app .ann{position:absolute;right:10px;bottom:8px;font-size:.72rem;background:#111827;color:#fff;padding:4px 8px;border-radius:6px;opacity:0;transform:translateY(4px);transition:.2s}
+.app .ann.show{opacity:.92;transform:none}
+.focusmeter{font-size:.8rem;margin-top:8px}
+.focusmeter b{color:var(--brand)}
+
+/* ---- 2. status badge ---- */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 9px 2px 7px;white-space:nowrap;border:1px solid transparent}
+.badge svg{width:14px;height:14px;flex:none}
+.badge.ok{color:var(--ok);background:var(--ok-soft)}
+.badge.warn{color:var(--warn);background:var(--warn-soft)}
+.badge.bad{color:var(--bad);background:var(--bad-soft)}
+.badge.info{color:var(--info);background:var(--info-soft)}
+.badge.neutral{color:var(--neutral);background:var(--neutral-soft)}
+.badge.unknown{color:var(--muted);background:transparent;border:1px dashed var(--border)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.dot.ok{background:#22c55e}.dot.warn{background:#f59e0b}.dot.bad{background:#ef4444}.dot.info{background:#3b82f6}.dot.neutral{background:#9ca3af}.dot.unknown{background:#9ca3af}
+.txlist{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.txlist li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 12px;border-bottom:1px solid var(--border)}
+.txlist li:last-child{border-bottom:0}
+.txlist .who{font-weight:600;font-size:.9rem}
+.txlist .meta{font-size:.76rem;color:var(--muted);grid-column:1}
+.txlist .right{grid-row:1/3;grid-column:2;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.txlist .amt{font-weight:700;font-variant-numeric:tabular-nums}
+.txlist .amt s{color:var(--muted);font-weight:400;font-size:.8rem;margin-right:4px}
+.txlist .sub{font-size:.74rem;color:var(--muted)}
+.gray .txlist{filter:grayscale(1)}
+.legendtbl{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:10px}
+.legendtbl th,.legendtbl td{border-bottom:1px solid var(--border);padding:5px 6px;text-align:left;vertical-align:top}
+.legendtbl th{color:var(--muted);font-weight:600}
+
+/* ---- 3. list format ---- */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 11px;font-size:.84rem;cursor:pointer}
+.chips label:has(input:checked){border-color:var(--brand);background:var(--brand-soft);color:var(--brand);font-weight:700}
+.chips input{accent-color:var(--brand)}
+.outtbl{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:12px;background:var(--surface);border-radius:10px;overflow:hidden}
+.outtbl th,.outtbl td{border-bottom:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}
+.outtbl th{width:38%;color:var(--muted);font-weight:600;font-size:.78rem}
+.outtbl td code{font-size:.78rem;color:var(--muted);display:block}
+.outtbl tr.bad td{color:var(--bad)}
+.preview{margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.9rem}
+.preview .strong{font-weight:700}
+
+/* embed */
+html.embed-mode body{background:transparent}
+html.embed-mode .wrap{max-width:none;padding:8px}
+html.embed-mode header.top,html.embed-mode nav.toc,html.embed-mode .footer{display:none}
+html.embed-mode section.card{display:none}
+html.embed-mode section.card.embed-show{display:block;box-shadow:none;border:0;padding:4px}
+html.embed-mode .embed-show p.lead,html.embed-mode .embed-show pre,html.embed-mode .embed-show .note,html.embed-mode .embed-show .cap.long{display:none}
+html.embed-mode .embed-show h2{font-size:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>🎨 Design Inspiration Daily</h1>
+    <div class="date">2026-12-03 (목) · 내비게이션·탭 / 카드·리스트 / 트렌드</div>
+  </div>
+  <button class="toggle" id="themeBtn" type="button" aria-pressed="false">다크 모드</button>
+</header>
+<nav class="toc" aria-label="오늘 항목">
+  <a href="#routefocus">🧭 화면 이동 후 포커스·안내</a>
+  <a href="#statusbadge">🃏 결제 상태 배지</a>
+  <a href="#listformat">🌀 Intl.ListFormat</a>
+</nav>
+
+<!-- ============ 1. Route focus ============ -->
+<section class="card" id="routefocus" aria-labelledby="h-rf">
+  <h2 id="h-rf">🧭 화면 이동 후 포커스와 안내 — 본문 바로가기 링크, 새 화면 제목으로 포커스, 탭 제목 갱신, 이동했다는 사실은 한 번만 말하기 <span class="tag">내비게이션·탭</span></h2>
+  <p class="lead">SPA(한 페이지 앱: 주소만 바꾸고 화면 일부를 JS로 갈아끼우는 앱)에서는 링크를 눌러도 브라우저가 "새 페이지"로 여기지 않아요. 그래서 키보드·스크린리더 사용자는 <b>포커스가 방금 누른 메뉴에 남은 채</b>, 화면이 바뀐 줄도 모르는 일이 생깁니다. 아래 미니 앱에서 Tab으로 메뉴를 눌러 세 방식을 비교해 보세요.</p>
+
+  <div class="demo">
+    <div class="ctl">이동 후 처리:
+      <div class="seg" id="rfSeg" role="group" aria-label="이동 후 처리 방식">
+        <button type="button" data-v="none" aria-pressed="false">아무것도 안 함</button>
+        <button type="button" data-v="h1" aria-pressed="true">제목(h1)으로 포커스</button>
+        <button type="button" data-v="live" aria-pressed="false">포커스 유지 + 안내만</button>
+      </div>
+    </div>
+    <div class="ctl"><label><input type="checkbox" id="rfSlow" checked> 데이터 로딩 700ms 흉내(제목은 로딩이 끝난 뒤 포커스)</label></div>
+
+    <div class="app" id="miniApp">
+      <div class="chrome"><span aria-hidden="true">●●●</span><span class="tabtitle" id="fakeTitle">대시보드 · paysable</span></div>
+      <a class="skip" href="#appMain" id="skipLink">본문 바로가기</a>
+      <header class="bar">
+        <span class="logo">paysable</span>
+        <nav aria-label="주 메뉴"><ul>
+          <li><a href="#/dashboard" data-route="dashboard" aria-current="page">대시보드</a></li>
+          <li><a href="#/tx" data-route="tx">거래내역</a></li>
+          <li><a href="#/settle" data-route="settle">정산</a></li>
+          <li><a href="#/settings" data-route="settings">설정</a></li>
+        </ul></nav>
+      </header>
+      <main id="appMain" tabindex="-1"></main>
+      <div class="ann" id="annBubble" aria-hidden="true"></div>
+      <div class="sr-only" id="routeLive" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <div class="focusmeter" aria-live="off">지금 포커스: <b id="focusNow">—</b></div>
+    <div class="log" id="rfLog" aria-label="이동 기록"></div>
+    <p class="cap">팁: 미니 앱 위쪽에서 Tab을 한 번 누르면 "본문 바로가기"가 나타나요. 메뉴는 Enter로 이동. 검은 말풍선은 스크린리더가 읽을 안내 문구(실제로는 화면에 안 보임)를 보여 주는 장치입니다.</p>
+    <p class="cap long">"제목으로 포커스"는 다음 Tab이 본문 첫 요소로 가므로 키보드 사용자는 메뉴를 다시 지나칠 필요가 없어요. "포커스 유지 + 안내만"은 메뉴를 연달아 훑는 사용자에게 편하지만, 다음 Tab이 다시 메뉴로 갑니다. 대부분의 앱은 앞쪽을 기본으로, 탭·필터처럼 "같은 화면 안 바뀜"은 뒤쪽을 씁니다.</p>
+  </div>
+
+<pre><code>// Next.js App Router — 화면 전환 후 새 화면 제목으로 포커스 (클라이언트 컴포넌트)
+'use client';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef } from 'react';
+
+export function PageHeading({ children }: { children: React.ReactNode }) {
+  const ref = useRef&lt;HTMLHeadingElement&gt;(null);
+  const pathname = usePathname();
+  const first = useRef(true);
+  useEffect(() =&gt; {
+    if (first.current) { first.current = false; return; } // 최초 진입은 브라우저 기본 동작에 맡김
+    ref.current?.focus({ preventScroll: false });
+  }, [pathname]);
+  // tabIndex={-1}: Tab 순서엔 안 넣고, 스크립트로만 포커스 가능
+  return &lt;h1 ref={ref} tabIndex={-1} className="focus:outline-none focus-visible:ring"&gt;{children}&lt;/h1&gt;;
+}
+
+// layout.tsx — 본문 바로가기: 화면 맨 처음 Tab에서만 보이는 링크
+&lt;a href="#main" className="sr-only focus:not-sr-only"&gt;본문 바로가기&lt;/a&gt;
+&lt;main id="main" tabIndex={-1}&gt;{children}&lt;/main&gt;
+
+// 각 page.tsx — 탭 제목은 metadata로 (스크린리더 안내의 1순위 재료)
+export const metadata = { title: '거래내역 · paysable' };</code></pre>
+  <div class="note">참고: Next.js 공식 접근성 문서는 App Router에 <b>route announcer(경로 안내기)</b>가 기본 내장돼 있고 document.title → 첫 h1 → 경로 순으로 읽을 거리를 찾는다고 설명합니다 — 그래서 직접 aria-live를 또 만들면 두 번 읽힐 수 있어요. 포커스 이동까지 자동인지는 문서에 명시가 없어 <b>추정상 직접 관리</b>가 필요합니다(실기기 스크린리더로 확인 권장). <a href="https://nextjs.org/docs/architecture/accessibility" target="_blank" rel="noopener">Next.js Accessibility</a></div>
+</section>
+
+<!-- ============ 2. Status badge ============ -->
+<section class="card" id="statusbadge" aria-labelledby="h-sb">
+  <h2 id="h-sb">🃏 결제 상태 배지 — 상태 이름은 한 사전에서, 색·아이콘·글자 세 겹으로, 부분취소는 남은 금액까지, 모르는 코드는 숨기지 말고 원문으로 <span class="tag">카드·리스트</span></h2>
+  <p class="lead">거래 목록의 상태 배지는 "초록=좋음" 정도로 대충 만들기 쉽지만, 결제에선 상태가 7~10개로 늘고 백엔드가 새 코드를 예고 없이 추가합니다. 화면마다 문구가 달라지지 않게 <b>상태 사전(코드→문구·톤·아이콘·설명)</b> 하나에서 꺼내 쓰는 게 핵심이에요.</p>
+
+  <div class="demo">
+    <div class="ctl">보기:
+      <div class="seg" id="sbSeg" role="group" aria-label="배지 방식">
+        <button type="button" data-v="good" aria-pressed="true">좋은 예: 색+아이콘+글자</button>
+        <button type="button" data-v="dot" aria-pressed="false">나쁜 예: 색 점만</button>
+        <button type="button" data-v="raw" aria-pressed="false">나쁜 예: 서버 코드 그대로</button>
+      </div>
+      <label><input type="checkbox" id="sbGray"> 흑백으로 보기(색각 이상 흉내)</label>
+    </div>
+    <div id="sbWrap"><ul class="txlist" id="txList" aria-label="최근 거래"></ul></div>
+    <p class="cap">흑백을 켜면 "색 점만" 방식은 상태 구분이 사라지지만, 좋은 예는 아이콘 모양과 글자로 여전히 읽힙니다. 맨 아래 <code>CHARGEBACK_REQ</code>처럼 사전에 없는 코드는 "확인 필요"로 묶되 원문 코드를 함께 보여 줘 CS 문의 때 그대로 불러 줄 수 있게 했어요.</p>
+    <table class="legendtbl" aria-label="상태 사전">
+      <thead><tr><th>서버 코드</th><th>배지</th><th>톤</th><th>설명(배지 옆/상세에 노출)</th></tr></thead>
+      <tbody id="legendBody"></tbody>
+    </table>
+  </div>
+
+<pre><code>// 상태 사전 — 문구·톤·아이콘을 한 곳에서. satisfies로 코드 누락을 컴파일 타임에 잡기
+type PaymentStatus = 'APPROVED' | 'PENDING' | 'WAITING_DEPOSIT' | 'PARTIAL_CANCELED'
+  | 'CANCELED' | 'FAILED' | 'SETTLED';
+type Tone = 'ok' | 'warn' | 'bad' | 'info' | 'neutral';
+
+const STATUS = {
+  APPROVED:         { label: '승인',     tone: 'ok',      icon: 'check' },
+  PENDING:          { label: '처리 중',  tone: 'info',    icon: 'clock' },
+  WAITING_DEPOSIT:  { label: '입금 대기', tone: 'warn',    icon: 'clock' },
+  PARTIAL_CANCELED: { label: '부분취소', tone: 'warn',    icon: 'minus' },
+  CANCELED:         { label: '취소',     tone: 'neutral', icon: 'x' },
+  FAILED:           { label: '실패',     tone: 'bad',     icon: 'alert' },
+  SETTLED:          { label: '정산 완료', tone: 'ok',      icon: 'check' },
+} as const satisfies Record&lt;PaymentStatus, { label: string; tone: Tone; icon: string }&gt;;
+
+// 서버가 모르는 코드를 보내도 화면이 깨지지 않게
+export function statusMeta(code: string) {
+  return code in STATUS
+    ? STATUS[code as PaymentStatus]
+    : { label: '확인 필요', tone: 'neutral' as const, icon: 'help', raw: code };
+}
+
+// 배지: 아이콘은 장식(aria-hidden), 의미는 글자가 전달
+&lt;span className={`badge ${m.tone}`}&gt;
+  &lt;Icon name={m.icon} aria-hidden /&gt;{m.label}
+  {'raw' in m &amp;&amp; &lt;code&gt;({m.raw})&lt;/code&gt;}
+&lt;/span&gt;</code></pre>
+  <div class="note">원칙 근거: WCAG 1.4.1 "색만으로 정보를 전달하지 않기", 1.4.11 비텍스트 대비(아이콘 3:1). 톤은 "결과가 사용자에게 좋은가"가 아니라 "사용자가 뭔가 해야 하는가"로 고르면 일관됩니다 — 취소는 실패가 아니므로 빨강 대신 회색. <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html" target="_blank" rel="noopener">WCAG Use of Color</a></div>
+</section>
+
+<!-- ============ 3. Intl.ListFormat ============ -->
+<section class="card" id="listformat" aria-labelledby="h-lf">
+  <h2 id="h-lf">🌀 Intl.ListFormat — "카드, 계좌 및 간편결제"를 join(', ')과 조사 if문 없이, 그리고 "외 N개"로 줄이는 법 <span class="tag">트렌드·개념</span></h2>
+  <p class="lead"><code>Intl.ListFormat</code>은 배열을 그 언어의 자연스러운 나열 문장으로 바꿔 주는 브라우저 내장 API예요. "그리고(conjunction)", "또는(disjunction)", "단위(unit)" 세 종류가 있고, 언어마다 마지막 연결어(및/또는, and/or, Oxford comma)를 알아서 넣어 줍니다. 아래에서 고른 결제 수단이 각 방식으로 어떻게 나오는지 보세요.</p>
+
+  <div class="demo">
+    <div class="ctl">결제 수단:</div>
+    <div class="chips" id="lfChips" role="group" aria-label="결제 수단 선택"></div>
+    <div class="ctl" style="margin-top:12px">언어:
+      <div class="seg" id="lfLoc" role="group" aria-label="언어">
+        <button type="button" data-v="ko" aria-pressed="true">한국어</button>
+        <button type="button" data-v="en" aria-pressed="false">English</button>
+        <button type="button" data-v="ja" aria-pressed="false">日本語</button>
+      </div>
+      <label>"외 N개" 기준 <select id="lfMax" aria-label="최대 표시 개수"><option>2</option><option selected>3</option><option>5</option></select>개</label>
+    </div>
+    <table class="outtbl" aria-live="polite">
+      <tbody id="lfOut"></tbody>
+    </table>
+    <div class="preview" id="lfPreview"></div>
+    <p class="cap">"및"은 공문서 느낌이 있어 캐주얼한 화면에선 쉼표 나열이 더 자연스러울 수도 있어요. 그럴 땐 <code>style: 'narrow'</code>나 <code>type: 'unit'</code>을 시험해 보고 고르세요 — 핵심은 <b>언어별 규칙을 내가 if문으로 다시 만들지 않는 것</b>입니다.</p>
+  </div>
+
+<pre><code>const fmt = (locale: string, type: Intl.ListFormatType = 'conjunction') =&gt;
+  new Intl.ListFormat(locale, { style: 'long', type });
+
+fmt('ko').format(['카드', '계좌', '간편결제']);           // "카드, 계좌 및 간편결제"
+fmt('ko', 'disjunction').format(['카드', '계좌']);        // "카드 또는 계좌"
+fmt('en').format(['card', 'bank', 'wallet']);            // "card, bank, and wallet"
+
+// "외 N개" — 앞의 max-1개 + "외 N개"를 다시 ListFormat에 넣지 말고 문장으로 붙이기
+export function summarize(items: string[], max = 3, locale = 'ko') {
+  if (items.length &lt;= max) return fmt(locale).format(items);
+  const head = items.slice(0, max - 1);
+  const rest = items.length - head.length;
+  return `${new Intl.ListFormat(locale, { type: 'unit', style: 'short' }).format(head)} 외 ${rest}개`;
+}
+
+// formatToParts로 항목만 굵게 (React)
+fmt('ko').formatToParts(items).map((p, i) =&gt;
+  p.type === 'element' ? &lt;b key={i}&gt;{p.value}&lt;/b&gt; : p.value);</code></pre>
+  <div class="note">지원: MDN 기준 2021년 4월부터 주요 브라우저 모두 지원하는 Baseline 기능(Node 12+ 포함). 출력 문구는 브라우저의 CLDR 데이터 버전에 따라 미세하게 다를 수 있으니 <b>스냅숏 테스트에 문자열을 하드코딩하지 말 것</b>(추정상 가장 흔한 함정). 이 페이지의 예시 문자열은 Node 22에서 실측했습니다. <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/ListFormat" target="_blank" rel="noopener">MDN Intl.ListFormat</a></div>
+</section>
+
+<div class="footer">Design Inspiration Daily · 2026-12-03 (목) · self-contained · ?embed=routefocus|statusbadge|listformat · ?theme=dark</div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement, qs=new URLSearchParams(location.search);
+const setTheme=t=>{root.setAttribute('data-theme',t);const b=$('#themeBtn');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'라이트 모드':'다크 모드'};
+setTheme(qs.get('theme')==='dark'||(!qs.get('theme')&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+$('#themeBtn').addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+const emb=qs.get('embed');
+if(emb&&document.getElementById(emb)){root.classList.add('embed-mode');document.getElementById(emb).classList.add('embed-show')}
+function seg(id,cb){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)});return()=>g.querySelector('[aria-pressed=true]').dataset.v}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- 1. route focus ---------- */
+const ROUTES={
+  dashboard:{t:'대시보드',body:'<p>오늘 결제 <b class="num">128건</b> · 승인율 97.6%</p><p><a href="#/tx" data-route="tx">최근 거래 보기</a></p>'},
+  tx:{t:'거래내역',body:'<p>최근 30일 거래 <b class="num">3,412건</b></p><p><button class="btn sm ghost" type="button">엑셀 내보내기</button></p>'},
+  settle:{t:'정산',body:'<p>다음 입금 예정 <b class="num">12월 5일</b> · 4,820,000원</p><p><button class="btn sm ghost" type="button">정산 내역서</button></p>'},
+  settings:{t:'설정',body:'<p><label>상호명 <input value="에이블 커피" style="padding:4px 6px;border:1px solid var(--border);border-radius:6px;background:var(--surface)"></label></p>'}
+};
+const getRf=seg('rfSeg',()=>{});
+const main=$('#appMain'), live=$('#routeLive'), bubble=$('#annBubble');
+const rlog=t=>{const el=$('#rfLog');el.textContent+=t+'\n';el.scrollTop=el.scrollHeight};
+let navSeq=0, bubbleT;
+function describe(el){if(!el||el===document.body)return 'body (포커스 잃음)';if(el.id==='appMain')return '<main> 본문';if(el.tagName==='H1')return '<h1> "'+el.textContent+'"';if(el.tagName==='A')return '링크 "'+el.textContent.trim()+'"';if(el.tagName==='BUTTON')return '버튼 "'+el.textContent.trim()+'"';return el.tagName.toLowerCase()}
+document.addEventListener('focusin',()=>{$('#focusNow').textContent=describe(document.activeElement)});
+function say(msg){live.textContent='';setTimeout(()=>{live.textContent=msg},50);bubble.textContent='🔊 '+msg;bubble.classList.add('show');clearTimeout(bubbleT);bubbleT=setTimeout(()=>bubble.classList.remove('show'),2200)}
+function render(key,initial){
+  const r=ROUTES[key];if(!r)return;
+  const seq=++navSeq, mode=getRf(), slow=$('#rfSlow').checked;
+  $$('#miniApp nav a').forEach(a=>{if(a.dataset.route===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const doneRender=()=>{
+    if(seq!==navSeq)return; // 늦게 끝난 이전 이동은 무시
+    main.innerHTML=`<h1 tabindex="-1">${r.t}</h1>${r.body}`;
+    $('#fakeTitle').textContent=r.t+' · paysable';
+    if(initial)return;
+    if(mode==='h1'){main.querySelector('h1').focus();rlog(`→ ${r.t}: h1로 포커스 이동 (스크린리더는 포커스된 제목을 읽음)`)}
+    else if(mode==='live'){say(r.t+' 화면으로 이동했습니다');rlog(`→ ${r.t}: 포커스는 메뉴에 그대로, 라이브 영역으로 1회 안내`)}
+    else{rlog(`→ ${r.t}: 화면만 바뀜. 포커스: ${describe(document.activeElement)} · 안내 없음 ✗`)}
+  };
+  if(slow&&!initial){main.innerHTML=`<h1 tabindex="-1">${r.t}</h1><p class="loading">불러오는 중…</p>`;
+    main.setAttribute('aria-busy','true');setTimeout(()=>{main.removeAttribute('aria-busy');doneRender()},700)}
+  else doneRender();
+}
+$('#miniApp').addEventListener('click',e=>{const a=e.target.closest('a[data-route]');if(!a)return;e.preventDefault();render(a.dataset.route,false)});
+$('#skipLink').addEventListener('click',e=>{e.preventDefault();main.focus();rlog('본문 바로가기 → <main>으로 포커스 (다음 Tab은 본문 첫 요소)')});
+render('dashboard',true);
+
+/* ---------- 2. status badge ---------- */
+const ICON={
+  check:'<path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  clock:'<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 5v3.2l2 1.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  minus:'<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 8h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  x:'<path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  alert:'<path d="M8 2l6.5 11.5h-13z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6.5v3.2M8 11.8v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  help:'<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2 1.6"/><path d="M6.4 6.4a1.7 1.7 0 113 1c-.6.4-1.4.7-1.4 1.6M8 11.6v.1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'
+};
+const STATUS={
+  APPROVED:{label:'승인',tone:'ok',icon:'check',desc:'결제가 승인됨. 정산 대기 중.'},
+  PENDING:{label:'처리 중',tone:'info',icon:'clock',desc:'카드사 응답 대기. 결과를 조회로 확정.'},
+  WAITING_DEPOSIT:{label:'입금 대기',tone:'warn',icon:'clock',desc:'가상계좌 발급됨. 고객 입금 필요(기한 표시).'},
+  PARTIAL_CANCELED:{label:'부분취소',tone:'warn',icon:'minus',desc:'일부 금액만 취소. 남은 금액을 함께 표시.'},
+  CANCELED:{label:'취소',tone:'neutral',icon:'x',desc:'전액 취소. 실패가 아니므로 빨강 아님.'},
+  FAILED:{label:'실패',tone:'bad',icon:'alert',desc:'승인 거절. 사유를 함께 표시.'},
+  SETTLED:{label:'정산 완료',tone:'ok',icon:'check',desc:'가맹점 계좌로 입금 완료.'}
+};
+const meta=c=>STATUS[c]||{label:'확인 필요',tone:'unknown',icon:'help',desc:'사전에 없는 코드. 원문을 함께 노출.',raw:c};
+const TX=[
+  {who:'김*수',meta:'12.03 09:41 · 신한카드',amt:38000,code:'APPROVED'},
+  {who:'이*진',meta:'12.03 09:12 · 가상계좌(국민)',amt:120000,code:'WAITING_DEPOSIT',sub:'12.04 23:59까지 입금'},
+  {who:'박*호',meta:'12.02 18:05 · 카카오페이',amt:54000,code:'PARTIAL_CANCELED',cancel:12000},
+  {who:'최*아',meta:'12.02 15:30 · 현대카드',amt:21000,code:'CANCELED'},
+  {who:'정*우',meta:'12.02 11:02 · 삼성카드',amt:89000,code:'FAILED',sub:'한도 초과'},
+  {who:'한*결',meta:'12.01 20:44 · 토스페이',amt:15500,code:'SETTLED'},
+  {who:'오*민',meta:'12.01 10:10 · 비씨카드',amt:67000,code:'CHARGEBACK_REQ'}
+];
+const won=n=>n.toLocaleString('ko-KR')+'원';
+function badge(m,mode){
+  if(mode==='dot')return `<span class="dot ${m.tone}" title="${esc(m.label)}"></span>`;
+  if(mode==='raw')return `<code style="font-size:.74rem">${esc(m.raw||Object.keys(STATUS).find(k=>STATUS[k]===m))}</code>`;
+  return `<span class="badge ${m.tone}"><svg viewBox="0 0 16 16" aria-hidden="true">${ICON[m.icon]}</svg>${esc(m.label)}${m.raw?` <code style="font-weight:400">(${esc(m.raw)})</code>`:''}</span>`;
+}
+const getSb=seg('sbSeg',()=>drawTx());
+function drawTx(){
+  const mode=getSb();
+  $('#txList').innerHTML=TX.map(t=>{const m=meta(t.code);
+    let amt=won(t.amt), sub=t.sub||'';
+    if(t.code==='PARTIAL_CANCELED'){amt=`<s>${won(t.amt)}</s>${won(t.amt-t.cancel)}`;sub=`${won(t.cancel)} 취소됨 · 남은 금액 ${won(t.amt-t.cancel)}`}
+    if(t.code==='CANCELED')amt=`<s>${won(t.amt)}</s>0원`;
+    return `<li><span class="who">${esc(t.who)}</span><span class="meta">${esc(t.meta)}</span>
+      <span class="right"><span class="amt">${amt}</span>${badge(m,mode)}${sub&&mode==='good'?`<span class="sub">${esc(sub)}</span>`:''}</span></li>`}).join('');
+}
+$('#sbGray').addEventListener('change',e=>$('#sbWrap').classList.toggle('gray',e.target.checked));
+$('#legendBody').innerHTML=[...Object.keys(STATUS),'(그 외)'].map(k=>{const m=k==='(그 외)'?meta('…'):STATUS[k];return `<tr><td><code>${k}</code></td><td>${badge(m,'good').replace(/ <code[^]*?<\/code>/,'')}</td><td>${m.tone}</td><td>${esc(m.desc)}</td></tr>`}).join('');
+drawTx();
+
+/* ---------- 3. Intl.ListFormat ---------- */
+const METHODS={ko:['신용카드','계좌이체','카카오페이','토스페이','가상계좌','휴대폰'],en:['Credit card','Bank transfer','KakaoPay','Toss Pay','Virtual account','Mobile'],ja:['クレジットカード','口座振替','KakaoPay','Toss Pay','バーチャル口座','携帯決済']};
+const OTHER={ko:n=>` 외 ${n}개`,en:n=>` and ${n} more`,ja:n=>` ほか${n}件`};
+let sel=[0,1,2];
+const getLoc=seg('lfLoc',()=>{drawChips();drawLf()});
+function drawChips(){const L=METHODS[getLoc()];$('#lfChips').innerHTML=L.map((m,i)=>`<label><input type="checkbox" value="${i}" ${sel.includes(i)?'checked':''}> ${esc(m)}</label>`).join('')}
+$('#lfChips').addEventListener('change',()=>{sel=$$('#lfChips input:checked').map(i=>+i.value);drawLf()});
+$('#lfMax').addEventListener('change',drawLf);
+const has='ListFormat' in Intl;
+function lf(loc,o,items){return has?new Intl.ListFormat(loc,o).format(items):items.join(', ')+' (미지원)'}
+function drawLf(){
+  const loc=getLoc(), items=sel.map(i=>METHODS[loc][i]), max=+$('#lfMax').value;
+  if(!items.length){$('#lfOut').innerHTML='<tr><td colspan="2">결제 수단을 하나 이상 고르세요.</td></tr>';$('#lfPreview').textContent='';return}
+  const rows=[
+    ['join(", ")','items.join(", ")',items.join(', '),true],
+    ['conjunction (그리고)',"type:'conjunction'",lf(loc,{type:'conjunction'},items)],
+    ['disjunction (또는)',"type:'disjunction'",lf(loc,{type:'disjunction'},items)],
+    ['unit · narrow',"type:'unit', style:'narrow'",lf(loc,{type:'unit',style:'narrow'},items)],
+  ];
+  let summary;
+  if(items.length<=max)summary=lf(loc,{type:'conjunction'},items);
+  else{const head=items.slice(0,max-1);summary=lf(loc,{type:'unit',style:'short'},head)+OTHER[loc](items.length-head.length)}
+  rows.push([`요약 (최대 ${max}개)`,'summarize(items, max)',summary]);
+  $('#lfOut').innerHTML=rows.map(([k,c,v,bad])=>`<tr class="${bad&&items.length>1?'bad':''}"><th scope="row">${esc(k)}<code>${esc(c)}</code></th><td>${esc(v)}${bad&&items.length>1?' <small>— 마지막 연결어 없음</small>':''}</td></tr>`).join('');
+  const parts=has?new Intl.ListFormat(loc,{type:'disjunction'}).formatToParts(items):[{type:'literal',value:items.join(', ')}];
+  const msg={ko:['',' 중에서 골라 결제할 수 있어요.'],en:['Pay with ','.'],ja:['','でお支払いいただけます。']}[loc];
+  $('#lfPreview').innerHTML=`<span class="demo-title" style="display:block">formatToParts 미리보기 — 항목만 굵게</span>${esc(msg[0])}${parts.map(p=>p.type==='element'?`<span class="strong">${esc(p.value)}</span>`:esc(p.value)).join('')}${esc(msg[1])}`;
+}
+drawChips();drawLf();
+})();
+</script>
+</body>
+</html>
