@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Design Inspiration Daily — 2026-12-07 (월)</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--surface-2:#f0f2f5;--text:#14181f;--muted:#5b6472;--border:#d9dee6;--brand:#4f46e5;--brand-ink:#fff;--brand-soft:#eef0fe;--ok:#15803d;--ok-soft:#e3f5e9;--warn:#92400e;--warn-soft:#fdf3e3;--bad:#b91c1c;--bad-soft:#fdecec;--info:#1d4ed8;--info-soft:#e6efff;--ring:#2563eb;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06);--track:#9aa3b2}
+[data-theme="dark"]{--bg:#0b0e13;--surface:#141922;--surface-2:#1b212c;--text:#e7ebf2;--muted:#9aa4b2;--border:#2f3846;--brand:#8b8cf9;--brand-ink:#0b0e13;--brand-soft:#20233a;--ok:#34d399;--ok-soft:#123024;--warn:#fbbf24;--warn-soft:#2b2210;--bad:#f87171;--bad-soft:#2d1515;--info:#93c5fd;--info-soft:#15223a;--ring:#60a5fa;--shadow:none;--track:#566173}
+html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:26px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+header.top h1{font-size:1.4rem;margin:0 0 4px}.date{color:var(--muted);font-size:.92rem}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.toggle{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+nav.toc a{text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.86rem}
+nav.toc a:hover{border-color:var(--brand);color:var(--brand)}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin:0 0 26px}
+h2{font-size:1.16rem;margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:3px 9px}
+p.lead{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.demo{margin-top:14px;padding:18px;border:1px dashed var(--border);border-radius:12px;background:var(--surface-2)}
+.demo-title{font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 10px}
+.cap{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.note{margin-top:16px;font-size:.85rem;color:var(--muted);background:var(--surface-2);border-left:3px solid var(--brand);border-radius:6px;padding:10px 12px}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow:auto;font-size:.82rem;line-height:1.5;margin:12px 0 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.btn{cursor:pointer;font-weight:600;border-radius:10px;padding:9px 16px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:40px}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.sm{padding:5px 10px;font-size:.82rem;min-height:32px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{cursor:pointer;border:0;background:transparent;padding:6px 12px;font-size:.84rem}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:34px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctl{display:flex;gap:6px;align-items:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap;margin-bottom:10px}
+.log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:10px;min-height:52px;max-height:150px;overflow:auto;color:var(--muted);white-space:pre-wrap}
+
+/* ---- 1. switch ---- */
+.setlist{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.setlist li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 14px}
+.setlist li+li{border-top:1px solid var(--border)}
+.setlist .lbl{font-weight:600;font-size:.92rem}
+.setlist .desc{font-size:.8rem;color:var(--muted);margin-top:2px}
+.setlist .msg{font-size:.8rem;margin-top:4px;min-height:0}
+.setlist .msg.bad{color:var(--bad)}.setlist .msg.ok{color:var(--ok)}.setlist .msg.pend{color:var(--muted)}
+.sw{all:unset;box-sizing:border-box;cursor:pointer;flex:none;position:relative;width:52px;height:30px;border-radius:999px;background:var(--track);transition:background .18s;margin-top:2px}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .18s}
+.sw[aria-checked=true]{background:var(--brand)}
+.sw[aria-checked=true]::after{transform:translateX(22px)}
+.sw:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.sw[aria-busy=true]::after{background:radial-gradient(circle,#fff 45%,transparent 46%),conic-gradient(var(--brand) 0 25%,#ddd 0)}
+.sw[aria-busy=true]::before{content:"";position:absolute;inset:-4px;border-radius:999px;border:2px dashed var(--muted);opacity:.6;animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* 형태 외 단서: 켜짐에 체크 표시 */
+.sw .i{position:absolute;top:7px;width:16px;height:16px;color:#fff;font-size:12px;line-height:16px;text-align:center;font-weight:800}
+.sw .i.on{left:7px;opacity:0}.sw .i.off{right:6px;opacity:1}
+.sw[aria-checked=true] .i.on{opacity:1}.sw[aria-checked=true] .i.off{opacity:0}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;padding:6px 0}
+.chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--brand)}
+.dirty{font-size:.78rem;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:2px 8px}
+.bad-ex{border:1px solid var(--bad);border-radius:10px;padding:10px;background:var(--bad-soft)}
+
+/* ---- 2. combobox ---- */
+.field{display:flex;flex-direction:column;gap:6px;position:relative;max-width:420px}
+.field label{font-weight:600;font-size:.9rem}
+.field .hint{font-size:.78rem;color:var(--muted)}
+.cbx{display:flex;align-items:center;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:0 6px 0 12px}
+.cbx:focus-within{outline:3px solid var(--ring);outline-offset:1px}
+.cbx input{flex:1;border:0;background:transparent;padding:10px 0;outline:none;min-width:0}
+.cbx .clear{all:unset;cursor:pointer;width:28px;height:28px;border-radius:6px;display:grid;place-items:center;color:var(--muted)}
+.cbx .clear:hover{background:var(--surface-2)}
+.cbx .clear:focus-visible{outline:2px solid var(--ring)}
+.cbx[data-invalid=true]{border-color:var(--bad)}
+[role=listbox]{list-style:none;margin:4px 0 0;padding:4px;position:absolute;top:100%;left:0;right:0;z-index:5;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14);max-height:236px;overflow:auto}
+[role=option]{padding:8px 10px;border-radius:7px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:.88rem}
+[role=option] small{color:var(--muted);font-size:.76rem}
+[role=option][aria-selected=true]{background:var(--brand-soft);outline:2px solid var(--brand);outline-offset:-2px}
+[role=option] mark{background:transparent;color:var(--brand);font-weight:700}
+.empty-opt{padding:10px;font-size:.84rem;color:var(--muted)}
+.picked{font-size:.82rem;padding:6px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--border)}
+.picked b{color:var(--brand)}
+.err{font-size:.8rem;color:var(--bad)}
+
+/* ---- 3. DisplayNames ---- */
+table.dn{width:100%;border-collapse:collapse;font-size:.86rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+table.dn th,table.dn td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:left}
+table.dn th{font-size:.78rem;color:var(--muted);font-weight:600}
+table.dn tr:last-child td{border-bottom:0}
+table.dn td.code{font-family:ui-monospace,Menlo,Consolas,monospace}
+.miss{color:var(--bad);font-weight:600}
+.fb{color:var(--warn);font-weight:600}
+.cur-pick{display:grid;gap:8px}
+.cur-pick label{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);cursor:pointer}
+.cur-pick label:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.cur-pick .sub{font-size:.78rem;color:var(--muted)}
+.cur-pick input{accent-color:var(--brand)}
+
+/* embed */
+html.embed-mode body{background:transparent}
+html.embed-mode .wrap{max-width:none;padding:8px}
+html.embed-mode header.top,html.embed-mode nav.toc,html.embed-mode .footer{display:none}
+html.embed-mode section.card{display:none}
+html.embed-mode section.card.embed-show{display:block;box-shadow:none;border:0;padding:4px}
+html.embed-mode .embed-show p.lead,html.embed-mode .embed-show pre,html.embed-mode .embed-show .note,html.embed-mode .embed-show .cap.long{display:none}
+html.embed-mode .embed-show h2{font-size:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>🎨 Design Inspiration Daily</h1>
+    <div class="date">2026-12-07 (월) · 버튼·액션 / 입력·폼 / 트렌드</div>
+  </div>
+  <button class="toggle" id="themeBtn" type="button" aria-pressed="false">다크 모드</button>
+</header>
+<nav class="toc" aria-label="오늘 항목">
+  <a href="#switch">🔘 즉시 적용 스위치</a>
+  <a href="#combobox">⌨️ 가맹점 자동완성 콤보박스</a>
+  <a href="#displaynames">🌀 Intl.DisplayNames</a>
+</nav>
+
+<!-- ============ 1. Switch ============ -->
+<section class="card" id="switch" aria-labelledby="h-sw">
+  <h2 id="h-sw">🔘 설정 스위치 — 누르는 즉시 적용될 때만 스위치, 저장 버튼이 있으면 체크박스, 실패하면 되돌리고 이유를, 연타는 마지막 뜻대로 <span class="tag">버튼·액션</span></h2>
+  <p class="lead">스위치(토글)는 "누르는 순간 세상이 바뀐다"는 약속입니다. 그래서 저장 버튼을 따로 눌러야 하는 폼에 스위치를 쓰면 사용자는 이미 적용된 줄 알고 떠납니다. 아래에서 서버 응답을 바꿔 가며 스위치를 눌러 보세요. Space/Enter로도 동작합니다.</p>
+
+  <div class="demo">
+    <div class="ctl">서버 응답:
+      <div class="seg" id="swResp" role="group" aria-label="서버 응답 흉내">
+        <button type="button" data-v="ok" aria-pressed="true">성공(0.6초)</button>
+        <button type="button" data-v="slow" aria-pressed="false">느림(2.5초)</button>
+        <button type="button" data-v="fail" aria-pressed="false">실패</button>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <p class="demo-title">✅ 즉시 적용 — role="switch" + 낙관적 표시 + 실패 시 되돌림</p>
+        <ul class="setlist" id="swList">
+          <li>
+            <div><div class="lbl" id="sw1-l">결제 알림 받기</div><div class="desc" id="sw1-d">결제가 승인될 때마다 앱 푸시를 보냅니다.</div><div class="msg" id="sw1-m" aria-live="polite"></div></div>
+            <button type="button" class="sw" role="switch" aria-checked="true" aria-labelledby="sw1-l" aria-describedby="sw1-d sw1-m" data-key="notify"><span class="i on" aria-hidden="true">✓</span><span class="i off" aria-hidden="true">–</span></button>
+          </li>
+          <li>
+            <div><div class="lbl" id="sw2-l">자동 정산</div><div class="desc" id="sw2-d">매일 오전 9시(KST)에 정산 계좌로 보냅니다. 끄면 수동 출금만 됩니다.</div><div class="msg" id="sw2-m" aria-live="polite"></div></div>
+            <button type="button" class="sw" role="switch" aria-checked="true" aria-labelledby="sw2-l" aria-describedby="sw2-d sw2-m" data-key="settle"><span class="i on" aria-hidden="true">✓</span><span class="i off" aria-hidden="true">–</span></button>
+          </li>
+          <li>
+            <div><div class="lbl" id="sw3-l">해외 카드 결제 허용</div><div class="desc" id="sw3-d">해외 발급 카드의 결제를 받습니다.</div><div class="msg" id="sw3-m" aria-live="polite"></div></div>
+            <button type="button" class="sw" role="switch" aria-checked="false" aria-labelledby="sw3-l" aria-describedby="sw3-d sw3-m" data-key="intl"><span class="i on" aria-hidden="true">✓</span><span class="i off" aria-hidden="true">–</span></button>
+          </li>
+        </ul>
+        <p class="cap">켜고 끄는 즉시 보이게 바꾸고(낙관적 표시), 서버가 거절하면 원래 자리로 되돌린 뒤 <b>그 줄 아래에</b> 이유를 남깁니다. 저장 중에도 다시 누를 수 있고, 마지막에 누른 값만 서버에 남습니다.</p>
+      </div>
+      <div>
+        <p class="demo-title">✅ 저장 버튼이 있는 폼 — 체크박스</p>
+        <form id="swForm" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px">
+          <fieldset style="border:0;margin:0;padding:0">
+            <legend style="font-weight:600;font-size:.92rem;padding:0">영수증 이메일에 넣을 항목 <span class="dirty" id="dirty" hidden>저장 안 됨</span></legend>
+            <label class="chk"><input type="checkbox" name="r" value="vat" checked> 부가세 내역</label>
+            <label class="chk"><input type="checkbox" name="r" value="card"> 카드 승인번호</label>
+            <label class="chk"><input type="checkbox" name="r" value="memo" checked> 가맹점 메모</label>
+          </fieldset>
+          <div class="row" style="margin-top:8px"><button class="btn sm" type="submit">저장</button><button class="btn sm ghost" type="reset">되돌리기</button><span id="formMsg" class="cap" style="margin:0" role="status"></span></div>
+        </form>
+        <p class="cap">여러 개를 고친 뒤 한 번에 확정하는 곳은 체크박스. "저장 안 됨" 배지로 아직 적용 전임을 보여 줍니다.</p>
+        <p class="demo-title" style="margin-top:14px">❌ 이러지 말기</p>
+        <div class="bad-ex">
+          <div class="row" style="justify-content:space-between"><span style="font-size:.9rem" id="badLbl">켜짐</span><button type="button" class="sw" role="switch" aria-checked="true" id="badSw" aria-labelledby="badLbl"><span class="i on" aria-hidden="true">✓</span><span class="i off" aria-hidden="true">–</span></button></div>
+          <p class="cap" style="margin-top:6px">라벨이 상태("켜짐/꺼짐")만 말하면 무엇이 켜졌는지 모릅니다. 라벨은 <b>설정 이름</b>으로 고정하고, 상태는 스위치 자신(aria-checked)이 말하게 하세요.</p>
+        </div>
+      </div>
+    </div>
+    <div class="log" id="swLog" aria-label="서버로 간 요청 기록"></div>
+  </div>
+  <pre><code>&lt;!-- 라벨은 설정 이름, 상태는 aria-checked --&gt;
+&lt;span id="l"&gt;자동 정산&lt;/span&gt;
+&lt;button type="button" role="switch" aria-checked="true" aria-labelledby="l"&gt;&lt;/button&gt;
+
+// 연타해도 마지막 뜻만 남기기 + 실패 시 '확정값'으로 되돌리기
+let confirmed = true, seq = 0;
+sw.onclick = async () =&gt; {
+  const want = sw.getAttribute('aria-checked') !== 'true';
+  sw.setAttribute('aria-checked', want);          // 낙관적 표시
+  sw.setAttribute('aria-busy', 'true');
+  const my = ++seq;
+  try {
+    await api.patch('/settings', { autoSettle: want });
+    if (my !== seq) return;                          // 더 새 클릭이 있으면 무시
+    confirmed = want; msg('');
+  } catch (e) {
+    if (my !== seq) return;
+    sw.setAttribute('aria-checked', confirmed);      // 서버가 인정한 값으로
+    msg(`바꾸지 못했어요: ${e.reason}`);
+  } finally { if (my === seq) sw.removeAttribute('aria-busy'); }
+};</code></pre>
+  <div class="note">참고: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/switch/">WAI-ARIA APG — Switch 패턴</a> · 스위치 vs 체크박스 기준은 대부분의 디자인 시스템(예: Polaris, Material)이 "즉시 적용이면 스위치"로 같음.</div>
+</section>
+
+<!-- ============ 2. Combobox ============ -->
+<section class="card" id="combobox" aria-labelledby="h-cb">
+  <h2 id="h-cb">⌨️ 가맹점 자동완성 콤보박스 — 입력은 거르기만, 값은 목록에서 골라야 생기고, 포커스는 입력창에 둔 채 화살표로 고르고, 결과 수는 타이핑이 멈추면 한 번만 <span class="tag">입력·폼</span></h2>
+  <p class="lead">"가맹점"처럼 이름이 겹치는 대상을 고를 때, 입력한 글자를 그대로 값으로 쓰면 "카페 9호점"과 "카페 9호점(구)" 중 어디로 갈지 모릅니다. 입력은 <b>검색어</b>일 뿐이고, 실제 값(가맹점 ID)은 목록에서 고를 때만 정해집니다. ↑↓로 이동, Enter로 선택, Esc로 닫기(한 번 더 누르면 비우기).</p>
+  <div class="demo">
+    <div class="grid2">
+      <form id="cbForm" novalidate>
+        <div class="field">
+          <label for="cbInput" id="cbLabel">가맹점</label>
+          <span class="hint" id="cbHint">이름·사업자번호 일부로 찾을 수 있어요.</span>
+          <div class="cbx" id="cbBox">
+            <input id="cbInput" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cbList" aria-describedby="cbHint cbErr" autocomplete="off" spellcheck="false" placeholder="예: 카페, 220-81">
+            <button type="button" class="clear" id="cbClear" aria-label="가맹점 입력 지우기" hidden>✕</button>
+          </div>
+          <ul id="cbList" role="listbox" aria-label="가맹점 검색 결과" hidden></ul>
+          <span class="err" id="cbErr"></span>
+        </div>
+        <div class="row" style="margin-top:12px"><button class="btn sm" type="submit">이 가맹점 거래 조회</button></div>
+      </form>
+      <div>
+        <p class="demo-title">폼이 실제로 가진 값</p>
+        <div class="picked" id="cbPicked">선택된 가맹점 없음 (merchantId = null)</div>
+        <p class="cap">글자를 고치면 선택이 풀립니다. "카페 9호점"이라고 똑같이 타이핑해도 고르지 않았다면 값은 null — 제출 시 "목록에서 골라 주세요"로 안내합니다.</p>
+        <div class="sr-only" id="cbStatus" role="status" aria-live="polite"></div>
+        <p class="cap long">스크린리더용 안내(시각 사용자에겐 숨김): <code id="cbStatusEcho">—</code></p>
+      </div>
+    </div>
+  </div>
+  <pre><code>&lt;input role="combobox" aria-expanded="true" aria-controls="list"
+       aria-activedescendant="opt-3" aria-autocomplete="list"&gt;
+&lt;ul id="list" role="listbox"&gt;
+  &lt;li id="opt-3" role="option" aria-selected="true"&gt;카페 9호점&lt;/li&gt;
+&lt;/ul&gt;
+
+// 포커스는 input에 그대로, '가상 포커스'만 옮긴다
+input.addEventListener('keydown', e =&gt; {
+  if (e.isComposing) return;                 // 한글 조합 중 Enter 무시
+  if (e.key === 'ArrowDown') move(+1);
+  if (e.key === 'ArrowUp')   move(-1);
+  if (e.key === 'Enter' &amp;&amp; active) { e.preventDefault(); pick(active); }
+  if (e.key === 'Escape') open ? close() : clear();
+});
+input.addEventListener('input', () =&gt; {
+  merchantId = null;                         // 글자를 고치면 선택 해제
+  render(filter(input.value));
+  announceLater(`결과 ${n}건`);               // 타이핑 멈춘 뒤 한 번만
+});</code></pre>
+  <div class="note">참고: <a href="https://www.w3.org/WAI/ARIA/apg/patterns/combobox/">WAI-ARIA APG — Combobox 패턴</a>. 목록 50건 이상·서버 검색이면 요청 경합 처리(10/19 "검색 입력 경합")를 함께 적용.</div>
+</section>
+
+<!-- ============ 3. DisplayNames ============ -->
+<section class="card" id="displaynames" aria-labelledby="h-dn">
+  <h2 id="h-dn">🌀 Intl.DisplayNames — USD를 '미국 달러'로, KR을 '대한민국'으로, 코드→이름 사전을 직접 들고 다니지 않기 <span class="tag">트렌드·개념</span></h2>
+  <p class="lead">통화·국가·언어 이름표를 <code>{USD:'미국 달러', ...}</code> 같은 객체로 직접 관리하면, 새 통화가 들어올 때마다 빠진 이름이 화면에 <code>undefined</code>로 찍힙니다. <code>Intl.DisplayNames</code>는 브라우저에 이미 든 다국어 데이터(CLDR)로 코드를 사람 말로 바꿔 줍니다. 아래에서 종류·언어·대체 방식을 바꿔 보세요.</p>
+  <div class="demo">
+    <div class="ctl">종류:
+      <div class="seg" id="dnType" role="group" aria-label="이름 종류">
+        <button type="button" data-v="currency" aria-pressed="true">통화</button>
+        <button type="button" data-v="region" aria-pressed="false">국가·지역</button>
+        <button type="button" data-v="language" aria-pressed="false">언어</button>
+      </div>
+      언어:
+      <div class="seg" id="dnLoc" role="group" aria-label="표시 언어">
+        <button type="button" data-v="ko" aria-pressed="true">한국어</button>
+        <button type="button" data-v="en" aria-pressed="false">English</button>
+        <button type="button" data-v="ja" aria-pressed="false">日本語</button>
+      </div>
+      모르는 코드:
+      <div class="seg" id="dnFb" role="group" aria-label="모르는 코드 처리">
+        <button type="button" data-v="code" aria-pressed="true">코드 그대로(기본)</button>
+        <button type="button" data-v="none" aria-pressed="false">undefined</button>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <p class="demo-title">손으로 만든 사전 vs DisplayNames</p>
+        <table class="dn" id="dnTable"><thead><tr><th scope="col">코드</th><th scope="col">손 사전(4개만 등록)</th><th scope="col">Intl.DisplayNames</th></tr></thead><tbody></tbody></table>
+        <p class="cap">손 사전은 등록 안 된 코드에서 빈칸이 되고, 영어·일본어 화면에선 사전을 또 만들어야 합니다.</p>
+      </div>
+      <div>
+        <p class="demo-title">적용 예: 해외 결제 통화 고르기</p>
+        <fieldset class="cur-pick" id="curPick" style="border:0;padding:0;margin:0"><legend class="sr-only">결제 통화</legend></fieldset>
+        <p class="cap">이름은 DisplayNames, 금액은 NumberFormat(<code>currencyDisplay</code>), 코드는 보조로 함께. 이름만 보여주면 같은 "달러"권(USD·HKD·SGD)이 헷갈립니다.</p>
+      </div>
+    </div>
+    <p class="cap" id="dnSupport"></p>
+  </div>
+  <pre><code>const cur = new Intl.DisplayNames(['ko'], { type: 'currency' });
+cur.of('USD');   // '미국 달러'
+cur.of('KRW');   // '대한민국 원'
+cur.of('ABC');   // 'ABC'  ← 모르면 코드 그대로(fallback: 'code' 기본)
+
+const strict = new Intl.DisplayNames(['ko'], { type: 'region', fallback: 'none' });
+strict.of('QQ'); // undefined ← "모르는 코드"를 내가 따로 처리하고 싶을 때
+
+cur.of('usd1');  // RangeError ← 형식이 틀린 코드는 예외. 서버 값이면 try/catch
+
+// 금액까지 이름으로: NumberFormat이 같은 데이터를 씀
+new Intl.NumberFormat('ko', { style: 'currency', currency: 'USD',
+  currencyDisplay: 'name' }).format(12.5);   // '12.50 미국 달러'</code></pre>
+  <div class="note">출력 문구는 브라우저·OS의 CLDR/ICU 버전에 따라 조금 달라질 수 있습니다(예: "일본 엔화" vs "일본 엔" — 추정). 화면 테스트에서 이 문자열을 정확히 비교(스냅샷)하지 말고, 코드 값으로 검증하세요. 참고: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DisplayNames">MDN Intl.DisplayNames</a></div>
+</section>
+
+<div class="footer">Design Inspiration Daily · 2026-12-07 (월) · self-contained · ?embed=switch|combobox|displaynames · ?theme=dark</div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement, qs=new URLSearchParams(location.search);
+const setTheme=t=>{root.setAttribute('data-theme',t);const b=$('#themeBtn');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'라이트 모드':'다크 모드'};
+setTheme(qs.get('theme')==='dark'||(!qs.get('theme')&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+$('#themeBtn').addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+const emb=qs.get('embed');
+if(emb&&document.getElementById(emb)){root.classList.add('embed-mode');document.getElementById(emb).classList.add('embed-show')}
+function seg(id,cb){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb(b.dataset.v)});return()=>g.querySelector('[aria-pressed=true]').dataset.v}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const now=()=>new Date().toLocaleTimeString('en-GB',{hourCycle:'h23',timeZone:'Asia/Seoul'});
+
+/* ---------- 1. switch ---------- */
+(()=>{
+const resp=seg('swResp');
+const log=$('#swLog');
+const L=t=>{log.textContent=`[${now()}] ${t}\n`+log.textContent};
+const NAMES={notify:'결제 알림 받기',settle:'자동 정산',intl:'해외 카드 결제 허용'};
+const REASON={notify:'알림 서버 점검 중이에요. 잠시 후 다시 시도해 주세요.',settle:'정산 계좌 인증이 만료되어 켤 수 없어요. 계좌를 다시 인증해 주세요.',intl:'해외 카드 결제는 관리자 권한이 필요해요.'};
+const fake=(key,val)=>new Promise((res,rej)=>{const m=resp();setTimeout(()=>m==='fail'?rej(new Error(REASON[key])):res(),m==='slow'?2500:600)});
+$$('#swList .sw').forEach(sw=>{
+  const key=sw.dataset.key, msg=document.getElementById(sw.getAttribute('aria-describedby').split(' ')[1]);
+  let confirmed=sw.getAttribute('aria-checked')==='true', seq=0, timer;
+  const setMsg=(t,c)=>{msg.textContent=t;msg.className='msg '+(c||'')};
+  sw.addEventListener('click',async()=>{
+    const want=sw.getAttribute('aria-checked')!=='true';
+    sw.setAttribute('aria-checked',want);sw.setAttribute('aria-busy','true');
+    const my=++seq; clearTimeout(timer);
+    setMsg('저장 중…','pend');
+    L(`PATCH ${key}=${want} (요청 #${my})`);
+    try{
+      await fake(key,want);
+      if(my!==seq){L(`요청 #${my} 응답 도착 — 더 새 요청이 있어 무시`);return}
+      confirmed=want; setMsg(`${want?'켰어요':'껐어요'}`,'ok'); L(`요청 #${my} 성공 → 확정값 ${want}`);
+      timer=setTimeout(()=>setMsg(''),2500);
+    }catch(e){
+      if(my!==seq){L(`요청 #${my} 실패 — 더 새 요청이 있어 무시`);return}
+      sw.setAttribute('aria-checked',confirmed);
+      setMsg(`${NAMES[key]}을(를) 바꾸지 못했어요. ${e.message}`,'bad'); L(`요청 #${my} 실패 → ${confirmed}로 되돌림`);
+    }finally{ if(my===seq) sw.removeAttribute('aria-busy') }
+  });
+});
+$('#badSw').addEventListener('click',e=>{const s=e.currentTarget;const v=s.getAttribute('aria-checked')!=='true';s.setAttribute('aria-checked',v);$('#badLbl').textContent=v?'켜짐':'꺼짐'});
+const f=$('#swForm'); const snap=()=>[...f.querySelectorAll('input')].map(i=>i.checked).join();
+let saved=snap();
+const upd=()=>{$('#dirty').hidden=snap()===saved};
+f.addEventListener('change',()=>{upd();$('#formMsg').textContent=''});
+f.addEventListener('reset',()=>setTimeout(()=>{upd();$('#formMsg').textContent='되돌렸어요'},0));
+f.addEventListener('submit',e=>{e.preventDefault();saved=snap();upd();$('#formMsg').textContent='저장했어요';L('POST receipt-options (폼 저장 1회)')});
+})();
+
+/* ---------- 2. combobox ---------- */
+(()=>{
+const DATA=[
+ {id:'M-1001',name:'카페 9호점',biz:'220-81-12345'},
+ {id:'M-1002',name:'카페 9호점(구)',biz:'220-81-12345'},
+ {id:'M-1003',name:'카페 10호점',biz:'220-81-23456'},
+ {id:'M-1004',name:'베이커리 성수',biz:'101-86-77777'},
+ {id:'M-1005',name:'편의점 역삼',biz:'120-81-55555'},
+ {id:'M-1006',name:'가맹점 2',biz:'211-87-00002'},
+ {id:'M-1007',name:'가맹점 10',biz:'211-87-00010'},
+ {id:'M-1008',name:'Apple Store 가로수길',biz:'105-81-00001'},
+ {id:'M-1009',name:'꽃집 연남',biz:'314-12-99999'},
+ {id:'M-1010',name:'카카오 선물샵',biz:'120-81-47521'},
+];
+const input=$('#cbInput'), list=$('#cbList'), box=$('#cbBox'), clearBtn=$('#cbClear'), err=$('#cbErr'), picked=$('#cbPicked'), status=$('#cbStatus'), echo=$('#cbStatusEcho');
+let items=[], active=-1, sel=null, annT;
+const norm=s=>s.normalize('NFC').toLowerCase().replace(/[\s-]/g,'');
+const hl=(t,q)=>{if(!q)return esc(t);const i=t.toLowerCase().indexOf(q.toLowerCase());return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))};
+const announce=(t,delay=500)=>{clearTimeout(annT);annT=setTimeout(()=>{status.textContent=t;echo.textContent=t},delay)};
+function open(){list.hidden=false;input.setAttribute('aria-expanded','true')}
+function close(){list.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant');active=-1}
+function render(){
+  const q=input.value.trim(), nq=norm(q);
+  items=nq?DATA.filter(d=>norm(d.name).includes(nq)||norm(d.biz).includes(nq)):DATA.slice();
+  active=-1; input.removeAttribute('aria-activedescendant');
+  list.innerHTML=items.length?items.map((d,i)=>`<li role="option" id="opt-${i}" aria-selected="false" data-i="${i}"><span>${hl(d.name,q)}</span><small>${hl(d.biz,q)}</small></li>`).join(''):`<li class="empty-opt" role="presentation">"${esc(q)}"와 맞는 가맹점이 없어요. 사업자번호로도 찾아보세요.</li>`;
+  open();
+  announce(items.length?`결과 ${items.length}건. 위아래 화살표로 고르세요.`:'결과 없음');
+}
+function move(d){
+  if(list.hidden){render();}
+  if(!items.length)return;
+  active=(active+d+items.length)%items.length;
+  $$('#cbList [role=option]').forEach((o,i)=>o.setAttribute('aria-selected',i===active));
+  const o=document.getElementById('opt-'+active); input.setAttribute('aria-activedescendant',o.id); o.scrollIntoView({block:'nearest'});
+}
+function pick(i){
+  sel=items[i]; input.value=sel.name; close(); err.textContent=''; box.dataset.invalid='false'; input.removeAttribute('aria-invalid');
+  picked.innerHTML=`선택: <b>${esc(sel.name)}</b> · ${esc(sel.biz)} (merchantId = ${sel.id})`;
+  clearBtn.hidden=false; announce(`${sel.name} 선택됨`,0);
+}
+function unpick(){ if(sel){sel=null;picked.textContent='선택된 가맹점 없음 (merchantId = null)'} }
+input.addEventListener('input',()=>{unpick();clearBtn.hidden=!input.value;render()});
+input.addEventListener('focus',()=>{if(!sel)render()});
+input.addEventListener('blur',close);
+input.addEventListener('keydown',e=>{
+  if(e.isComposing||e.keyCode===229)return;
+  if(e.key==='ArrowDown'){e.preventDefault();move(1)}
+  else if(e.key==='ArrowUp'){e.preventDefault();move(-1)}
+  else if(e.key==='Enter'){ if(!list.hidden&&active>=0){e.preventDefault();pick(active)} }
+  else if(e.key==='Escape'){ if(!list.hidden){close()} else {input.value='';unpick();clearBtn.hidden=true} }
+  else if(e.key==='Tab'){close()}
+});
+list.addEventListener('mousedown',e=>e.preventDefault());
+list.addEventListener('click',e=>{const o=e.target.closest('[role=option]');if(o)pick(+o.dataset.i)});
+clearBtn.addEventListener('click',()=>{input.value='';unpick();clearBtn.hidden=true;input.focus()});
+document.addEventListener('click',e=>{if(!e.target.closest('#combobox .field'))close()});
+$('#cbForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!sel){
+    err.textContent=input.value.trim()?`"${input.value.trim()}"은(는) 목록에서 고른 가맹점이 아니에요. 목록에서 골라 주세요.`:'가맹점을 골라 주세요.';
+    box.dataset.invalid='true'; input.setAttribute('aria-invalid','true'); input.focus(); return;
+  }
+  err.textContent=''; announce(`${sel.name}(${sel.id}) 거래를 조회합니다.`,0);
+  picked.innerHTML+=' — <span style="color:var(--ok)">조회 요청 보냄</span>';
+});
+})();
+
+/* ---------- 3. DisplayNames ---------- */
+(()=>{
+const HAND={USD:'미국 달러',KRW:'원',JPY:'엔',EUR:'유로'};
+const CODES={currency:['KRW','USD','JPY','EUR','HKD','SGD','VND','ABC'],region:['KR','US','JP','TW','HK','VN','QQ'],language:['ko','en-US','ja','zh-Hans','zh-Hant','vi','xx']};
+const HANDR={region:{KR:'한국',US:'미국',JP:'일본',TW:'대만'},language:{ko:'한국어',en:'영어',ja:'일본어'}};
+const supported=typeof Intl!=='undefined'&&'DisplayNames' in Intl;
+const getT=seg('dnType',draw), getL=seg('dnLoc',draw), getF=seg('dnFb',draw);
+function name(type,loc,fb,code){
+  if(!supported)return {v:code,f:true};
+  try{const v=new Intl.DisplayNames([loc],{type,fallback:fb}).of(code);return {v,f:v===code}}catch(e){return {v:'RangeError',f:true}}
+}
+function draw(){
+  const t=getT(),l=getL(),fb=getF();
+  const hand=t==='currency'?HAND:HANDR[t];
+  $('#dnTable tbody').innerHTML=CODES[t].map(c=>{
+    const h=hand[c], r=name(t,l,fb,c);
+    const hs=l!=='ko'?`<span class="miss">${h?'한국어만 있음':'없음'}</span>`:(h?esc(h):'<span class="miss">undefined</span>');
+    const rs=r.v===undefined?'<span class="miss">undefined</span>':(r.f?`<span class="fb">${esc(r.v)}</span>`:esc(r.v));
+    return `<tr><td class="code">${c}</td><td>${hs}</td><td>${rs}</td></tr>`}).join('');
+}
+draw();
+const PICK=[['KRW',13500],['USD',10],['JPY',1450],['HKD',78]];
+const cd=new Intl.DisplayNames(['ko'],{type:'currency'});
+$('#curPick').insertAdjacentHTML('beforeend',PICK.map(([c,a],i)=>{
+  const money=new Intl.NumberFormat('ko-KR',{style:'currency',currency:c}).format(a);
+  return `<label><input type="radio" name="cur" value="${c}" ${i===0?'checked':''}><span><b>${esc(cd.of(c))}</b> <span class="sub">${c}</span><br><span class="sub">${esc(money)}</span></span></label>`}).join(''));
+$('#dnSupport').textContent=supported?'이 브라우저는 Intl.DisplayNames를 지원합니다. 주황색 = 이름을 못 찾아 코드로 대체된 값.':'이 브라우저는 Intl.DisplayNames 미지원 — 코드로 대체 표시 중.';
+})();
+})();
+</script>
+</body>
+</html>
