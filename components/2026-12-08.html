@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Design Inspiration Daily — 2026-12-08 (화)</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--surface-2:#f0f2f5;--text:#14181f;--muted:#5b6472;--border:#d9dee6;--brand:#4f46e5;--brand-ink:#fff;--brand-soft:#eef0fe;--ok:#15803d;--ok-soft:#e3f5e9;--warn:#92400e;--warn-soft:#fdf3e3;--bad:#b91c1c;--bad-soft:#fdecec;--info:#1d4ed8;--info-soft:#e6efff;--ring:#2563eb;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06);--track:#9aa3b2}
+[data-theme="dark"]{--bg:#0b0e13;--surface:#141922;--surface-2:#1b212c;--text:#e7ebf2;--muted:#9aa4b2;--border:#2f3846;--brand:#8b8cf9;--brand-ink:#0b0e13;--brand-soft:#20233a;--ok:#34d399;--ok-soft:#123024;--warn:#fbbf24;--warn-soft:#2b2210;--bad:#f87171;--bad-soft:#2d1515;--info:#93c5fd;--info-soft:#15223a;--ring:#60a5fa;--shadow:none;--track:#566173}
+html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:26px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+header.top h1{font-size:1.4rem;margin:0 0 4px}.date{color:var(--muted);font-size:.92rem}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.toggle{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+nav.toc a{text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.86rem}
+nav.toc a:hover{border-color:var(--brand);color:var(--brand)}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin:0 0 26px}
+h2{font-size:1.16rem;margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:3px 9px}
+p.lead{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.demo{margin-top:14px;padding:18px;border:1px dashed var(--border);border-radius:12px;background:var(--surface-2)}
+.demo-title{font-size:.78rem;font-weight:700;color:var(--muted);margin:0 0 10px}
+.cap{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.note{margin-top:16px;font-size:.85rem;color:var(--muted);background:var(--surface-2);border-left:3px solid var(--brand);border-radius:6px;padding:10px 12px}
+.note a{color:var(--brand)}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow:auto;font-size:.82rem;line-height:1.5;margin:12px 0 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.btn{cursor:pointer;font-weight:600;border-radius:10px;padding:9px 16px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:40px}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.sm{padding:5px 10px;font-size:.82rem;min-height:32px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{cursor:pointer;border:0;background:transparent;padding:6px 12px;font-size:.84rem}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:34px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctl{display:flex;gap:6px;align-items:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap;margin-bottom:10px}
+.log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:10px;min-height:52px;max-height:150px;overflow:auto;color:var(--muted);white-space:pre-wrap}
+
+/* ---- 1. QR dialog ---- */
+dialog.qr{border:0;border-radius:18px;padding:0;width:min(400px,calc(100vw - 32px));background:var(--surface);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog.qr::backdrop{background:rgba(10,12,18,.55)}
+.qr-in{padding:22px 22px 18px;text-align:center}
+.qr-in h3{margin:0;font-size:1.05rem}
+.qr-amt{font-size:1.7rem;font-weight:800;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.qr-sub{font-size:.82rem;color:var(--muted)}
+.qr-box{position:relative;width:228px;height:228px;margin:14px auto 8px;background:#fff;border-radius:12px;padding:14px}
+.qr-box svg{width:100%;height:100%;display:block;transition:filter .2s,opacity .2s}
+.qr-box.expired svg{filter:blur(5px);opacity:.35}
+.qr-over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#14181f;font-weight:700}
+.qr-timer{font-variant-numeric:tabular-nums;font-size:.9rem}
+.qr-timer.low{color:var(--bad);font-weight:700}
+.qr-status{display:inline-flex;gap:6px;align-items:center;font-size:.85rem;color:var(--muted);margin-top:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--info);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.qr-actions{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.qr-confirm{margin-top:12px;text-align:left;background:var(--warn-soft);border:1px solid var(--warn);border-radius:12px;padding:12px}
+.qr-confirm p{margin:0 0 10px;font-size:.88rem}
+.qr-done{padding:8px 0}
+.qr-done .big{font-size:2.4rem;color:var(--ok)}
+.qr-done dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;text-align:left;font-size:.86rem;margin:12px auto 0;max-width:260px}
+.qr-done dt{color:var(--muted)}.qr-done dd{margin:0;font-variant-numeric:tabular-nums}
+.qr-fail{background:var(--bad-soft);color:var(--bad);border-radius:10px;padding:8px 10px;font-size:.85rem;margin-top:10px}
+.sim{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);font-size:.78rem;color:var(--muted)}
+
+/* ---- 2. setup checklist ---- */
+.ck{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}
+.ck-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ck-head h3{margin:0;font-size:1rem}
+.ck-count{font-size:.84rem;color:var(--muted)}
+.ck progress{width:100%;height:8px;margin:10px 0 4px;accent-color:var(--brand)}
+.ck ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.ck li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface)}
+.ck li.todo{border-color:var(--brand);background:var(--brand-soft)}
+.ck .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.ic.todo{background:var(--brand);color:var(--brand-ink)}
+.ic.wait{background:var(--info-soft);color:var(--info);border:1px solid var(--info)}
+.ic.block{background:var(--surface-2);color:var(--muted);border:1px dashed var(--muted)}
+.ic.done{background:var(--ok-soft);color:var(--ok)}
+.ck .t{font-weight:600;font-size:.92rem}
+.ck .s{font-size:.8rem;color:var(--muted)}
+.ck .st{font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.st.todo{background:var(--brand);color:var(--brand-ink)}.st.wait{background:var(--info-soft);color:var(--info)}.st.block{background:var(--surface-2);color:var(--muted);border:1px solid var(--border)}.st.done{background:var(--ok-soft);color:var(--ok)}
+.ck details{margin-top:10px;font-size:.86rem}
+.ck details summary{cursor:pointer;color:var(--muted)}
+.ck details ol{margin-top:8px}
+.ck details li{opacity:.8}
+.ck-next{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface-2);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.88rem}
+.ck-done{text-align:center;padding:10px 0}
+.ck-done .big{font-size:1.9rem}
+.bad-ck{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}
+.bad-ck .pct{font-size:1.6rem;font-weight:800}
+.bad-ck ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.bad-ck li{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:.88rem}
+
+/* ---- 3. AbortSignal ---- */
+.ab-out{margin-top:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface);padding:12px 14px;min-height:64px}
+.ab-out .h{font-weight:700}
+.ab-out.ok{border-color:var(--ok);background:var(--ok-soft)}
+.ab-out.warn{border-color:var(--warn);background:var(--warn-soft)}
+.ab-out.muted{color:var(--muted)}
+.ab-bar{height:6px;border-radius:999px;background:var(--border);overflow:hidden;margin-top:10px}
+.ab-bar i{display:block;height:100%;width:0;background:var(--brand);transition:width .1s linear}
+.ab-panel{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--surface)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font:12px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--border);border-radius:999px;padding:2px 9px;background:var(--surface-2)}
+.chip.on{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
+
+/* embed */
+html.embed-mode body{background:transparent}
+html.embed-mode .wrap{max-width:none;padding:8px}
+html.embed-mode header.top,html.embed-mode nav.toc,html.embed-mode .footer{display:none}
+html.embed-mode section.card{display:none}
+html.embed-mode section.card.embed-show{display:block;box-shadow:none;border:0;padding:4px}
+html.embed-mode .embed-show p.lead,html.embed-mode .embed-show pre,html.embed-mode .embed-show .note,html.embed-mode .embed-show .cap.long{display:none}
+html.embed-mode .embed-show h2{font-size:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>🎨 Design Inspiration Daily</h1>
+    <div class="date">2026-12-08 (화) · 오버레이·모달 / 피드백·상태 / 트렌드</div>
+  </div>
+  <button class="toggle" id="themeBtn" type="button" aria-pressed="false">다크 모드</button>
+</header>
+<nav class="toc" aria-label="오늘 항목">
+  <a href="#qr">🪟 QR 결제 모달</a>
+  <a href="#setup">🔔 가맹점 개통 체크리스트</a>
+  <a href="#abort">🌀 AbortSignal.timeout·any</a>
+</nav>
+
+<!-- ============ 1. QR payment dialog ============ -->
+<section class="card" id="qr" aria-labelledby="h-qr">
+  <h2 id="h-qr">🪟 QR 결제 모달 — 남은 시간은 보이되 말은 아끼고, 만료되면 흐리게 막고 새로 받기, 결제되면 스스로 완료로, 닫기 전엔 QR을 살릴지 묻기 <span class="tag">오버레이·모달</span></h2>
+  <p class="lead">매장 단말·태블릿에서 금액을 띄우고 손님이 폰으로 찍어 결제하는 화면입니다. 이 모달은 "사용자가 버튼을 누르는" 모달이 아니라 <b>밖에서 일어난 일(손님의 결제)을 기다리는</b> 모달이라, 시간·완료·닫기를 모달이 스스로 처리해야 합니다. 아래 버튼으로 열고, 모달 맨 아래 "흉내" 버튼으로 손님 쪽 행동을 바꿔 보세요. Esc·바깥 영역으로 닫으려 해도 바로 닫히지 않습니다.</p>
+
+  <div class="demo">
+    <div class="ctl">QR 유효시간:
+      <div class="seg" id="qrTtl" role="group" aria-label="QR 유효시간(데모)">
+        <button type="button" data-v="20" aria-pressed="true">20초(데모)</button>
+        <button type="button" data-v="180" aria-pressed="false">3분(실서비스 예)</button>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn" type="button" id="qrOpen">QR로 결제 받기 · 12,900원</button>
+      <span class="cap" id="qrResult" aria-live="polite" style="margin:0"></span>
+    </div>
+    <p class="cap">✅ 모달이 열려 있는 동안 2초마다 결제 상태를 조회(폴링)하고, 탭이 가려지면 멈췄다가 돌아오면 즉시 한 번 조회합니다. 닫히면 진행 중이던 조회 요청까지 AbortController로 끊습니다.</p>
+    <div class="log" id="qrLog" aria-label="QR 모달 이벤트 로그"></div>
+  </div>
+
+  <dialog class="qr" id="qrDlg" aria-labelledby="qrTitle">
+    <div class="qr-in">
+      <div id="qrWait">
+        <h3 id="qrTitle" tabindex="-1">손님 휴대폰으로 QR을 찍어 주세요</h3>
+        <div class="qr-amt" aria-label="결제 금액 12,900원">12,900원</div>
+        <div class="qr-sub">가맹점: 성수 베이커리 · 주문 #A-20419</div>
+        <div class="qr-box" id="qrBox">
+          <svg id="qrSvg" viewBox="0 0 29 29" role="img" aria-label="결제용 QR 코드 (데모 무늬)" shape-rendering="crispEdges"></svg>
+          <div class="qr-over" id="qrOver" hidden>
+            <span>QR이 만료됐어요</span>
+            <button class="btn sm" type="button" id="qrRenew">새 QR 받기</button>
+          </div>
+        </div>
+        <div class="qr-timer" id="qrTimer" aria-hidden="true">남은 시간 0:20</div>
+        <div class="qr-status" id="qrStatus"><span class="dot" aria-hidden="true"></span><span>결제를 기다리는 중</span></div>
+        <div class="qr-fail" id="qrFail" role="alert" hidden></div>
+        <div class="qr-confirm" id="qrAsk" hidden>
+          <p id="qrAskText"><b>QR을 취소하고 닫을까요?</b><br>닫기만 하면 손님이 이미 찍은 QR로 결제가 계속될 수 있어요. 취소하면 이 QR로는 더 이상 결제되지 않아요.</p>
+          <div class="row">
+            <button class="btn danger sm" type="button" id="qrCancelQr">QR 취소하고 닫기</button>
+            <button class="btn ghost sm" type="button" id="qrKeep">계속 기다리기</button>
+          </div>
+        </div>
+        <div class="qr-actions" id="qrActs">
+          <button class="btn ghost" type="button" id="qrClose">닫기</button>
+        </div>
+      </div>
+      <div id="qrDone" class="qr-done" hidden>
+        <div class="big" aria-hidden="true">✓</div>
+        <h3 id="qrDoneTitle" tabindex="-1">12,900원 결제 완료</h3>
+        <dl>
+          <dt>결제 수단</dt><dd id="qrDoneMethod">-</dd>
+          <dt>승인 일시</dt><dd id="qrDoneAt">-</dd>
+          <dt>승인 번호</dt><dd id="qrDoneNo">-</dd>
+        </dl>
+        <div class="qr-actions"><button class="btn" type="button" id="qrDoneClose">확인</button></div>
+      </div>
+      <div class="sim" aria-label="데모 흉내 버튼">
+        <span>손님 쪽 흉내:</span>
+        <button class="btn ghost sm" type="button" id="simPay">결제함</button>
+        <button class="btn ghost sm" type="button" id="simDecline">카드 거절</button>
+      </div>
+    </div>
+  </dialog>
+
+  <pre><code>// 닫기 경로(Esc·닫기 버튼)를 한 곳으로 모아, 기다리는 중이면 먼저 묻는다
+dlg.addEventListener('cancel', (e) =&gt; {        // Esc
+  if (state === 'waiting') { e.preventDefault(); askBeforeClose(); }
+});
+// 폴링: 열려 있을 때만, 탭이 보일 때만, 닫히면 진행 중 요청까지 끊기
+function startPolling() {
+  ctrl = new AbortController();
+  const tick = async () =&gt; {
+    if (document.hidden) return;                 // 가려지면 쉬기
+    const r = await fetch(`/qr/${token}/status`, { signal: ctrl.signal });
+    const { status } = await r.json();
+    if (status === 'PAID') return showPaid();   // 손님 결제 → 모달이 스스로 완료로
+    if (status === 'DECLINED') return showDeclined();
+  };
+  timer = setInterval(tick, 2000);
+  document.addEventListener('visibilitychange', tick, { signal: ctrl.signal });
+}
+function stopPolling() { clearInterval(timer); ctrl?.abort(); }</code></pre>
+  <div class="note">이 QR 무늬는 데모용 장식이라 찍어도 아무것도 나오지 않습니다. 웹 페이지는 화면 밝기를 직접 올릴 수 없어서(일반 웹 API로는 불가 — 추정), 대신 QR 주변 흰 여백(quiet zone)을 넉넉히 두고 다크 모드에서도 QR 바탕은 흰색으로 고정했습니다.</div>
+</section>
+
+<!-- ============ 2. Setup checklist ============ -->
+<section class="card" id="setup" aria-labelledby="h-setup">
+  <h2 id="h-setup">🔔 가맹점 개통 체크리스트 — 지금 할 일을 맨 위로, 기다리는 일은 누가·언제까지, 막힌 일은 왜 막혔는지, 다 끝나면 접어서 치우기 <span class="tag">피드백·상태</span></h2>
+  <p class="lead">가입 직후 "결제를 받으려면 아직 할 일이 남았다"는 상태를 보여주는 카드입니다. 퍼센트 하나로는 <b>지금 내가 뭘 해야 하는지</b>를 알 수 없습니다. 단계를 <b>할 일 · 기다리는 중(남이 처리) · 막힘(앞 단계 필요) · 완료</b> 넷으로 나누고, 할 일을 맨 위로 올립니다. 오른쪽 버튼을 눌러 단계를 끝내 보세요.</p>
+
+  <div class="demo">
+    <div class="ctl">
+      <button class="btn ghost sm" type="button" id="ckReview">심사팀이 서류 승인(흉내)</button>
+      <button class="btn ghost sm" type="button" id="ckReset">처음 상태로</button>
+    </div>
+    <div class="grid2">
+      <div>
+        <p class="demo-title">✅ 상태별로 묶고, 할 일을 앞으로</p>
+        <div class="ck" id="ck" aria-labelledby="ckTitle">
+          <div id="ckBody"></div>
+        </div>
+        <div class="sr-only" aria-live="polite" id="ckLive"></div>
+      </div>
+      <div>
+        <p class="demo-title">❌ 흔한 실수 — 숫자만, 이유 없는 회색 버튼</p>
+        <div class="bad-ck">
+          <div class="pct">40%</div>
+          <div class="s" style="font-size:.8rem;color:var(--muted)">개통 진행률</div>
+          <ul>
+            <li>사업자 정보 입력 <span>✓</span></li>
+            <li>정산 계좌 인증 <span>✓</span></li>
+            <li>대표자 본인인증 <button class="btn sm" type="button" disabled>인증하기</button></li>
+            <li>서류 심사 <button class="btn sm" type="button" disabled>진행</button></li>
+            <li>결제 수단 계약 <button class="btn sm" type="button" disabled>계약</button></li>
+          </ul>
+        </div>
+        <p class="cap">본인인증은 지금 할 수 있는데 왜 회색인지, 서류 심사는 내가 기다리는 건지 내가 할 건지, 계약은 언제 열리는지 아무것도 알 수 없습니다. 비활성 버튼은 이유를 말하지 않고 Tab으로도 닿지 않아, 키보드 사용자는 왜 막혔는지 물어볼 길조차 없습니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <pre><code>// 단계 상태는 서버가 주고, 화면은 정렬·문구만 담당
+const ORDER = { todo: 0, wait: 1, block: 2, done: 3 };
+const steps = data.steps.toSorted((a, b) =&gt;
+  ORDER[a.state] - ORDER[b.state] || a.seq - b.seq);
+
+// 막힌 단계엔 '무엇 때문에'를, 기다리는 단계엔 '누가·언제쯤'을 꼭 붙인다
+// { key:'contract', state:'block', blockedBy:'review' }  → "서류 심사가 끝나면 열려요"
+// { key:'review',   state:'wait',  owner:'심사팀', eta:'1~2영업일' }
+
+// 완료 시 낭독기에는 남은 개수만 한 문장으로
+live.textContent = `${step.title} 완료. 남은 단계 ${left}개.`;</code></pre>
+  <div class="note">진행 막대는 HTML <code>&lt;progress&gt;</code>(완료 정도를 나타내는 기본 요소)를 쓰고, 옆에 "5단계 중 2단계"라는 글자를 같이 둬서 막대를 못 보는 사람도 같은 정보를 받게 했습니다. 다 끝나면 축하 애니메이션을 길게 띄우기보다 짧은 완료 카드 + 다음 행동(첫 결제 받기) 하나만 남기고, 닫으면 다시 나오지 않게 합니다.</div>
+</section>
+
+<!-- ============ 3. AbortSignal ============ -->
+<section class="card" id="abort" aria-labelledby="h-abort">
+  <h2 id="h-abort">🌀 AbortSignal.timeout()·any() — 시간 초과와 사용자 취소를 신호 하나로 묶고, 끊긴 이유는 err.name으로 가르기 <span class="tag">트렌드·개념</span></h2>
+  <p class="lead"><code>AbortSignal</code>은 "이 작업 그만둬" 라는 신호입니다. <code>AbortSignal.timeout(ms)</code>는 정해진 시간이 지나면 스스로 끊기는 신호를, <code>AbortSignal.any([...])</code>는 여러 신호 중 <b>하나라도</b> 끊기면 끊기는 신호를 만듭니다. 덕분에 "3초 넘으면 포기 + 사용자가 취소 버튼 누르면 포기 + 화면을 떠나면 포기"를 setTimeout·플래그 없이 한 줄로 씁니다. 응답 시간을 고르고 조회를 눌러 보세요.</p>
+
+  <div class="demo">
+    <div class="ctl">서버 응답 시간:
+      <div class="seg" id="abLat" role="group" aria-label="서버 응답 시간 흉내">
+        <button type="button" data-v="1000" aria-pressed="true">1초</button>
+        <button type="button" data-v="5000" aria-pressed="false">5초</button>
+        <button type="button" data-v="99999" aria-pressed="false">응답 없음</button>
+      </div>
+      <span>· 제한 시간 3초</span>
+    </div>
+    <div class="grid2">
+      <div class="ab-panel" id="abPanel">
+        <p class="demo-title">✅ any([사용자 취소, timeout(3000), 화면 떠남])</p>
+        <div class="row">
+          <button class="btn" type="button" id="abGo">결제 결과 조회</button>
+          <button class="btn ghost" type="button" id="abCancel" disabled>취소</button>
+          <button class="btn ghost sm" type="button" id="abLeave">다른 화면으로 이동(흉내)</button>
+        </div>
+        <div class="ab-bar" aria-hidden="true"><i id="abBar"></i></div>
+        <div class="chips" aria-label="신호 상태">
+          <span class="chip" id="cUser">user</span><span class="chip" id="cTime">timeout(3000)</span><span class="chip" id="cLeave">unmount</span>
+        </div>
+        <div class="ab-out muted" id="abOut" aria-live="polite">아직 조회하지 않았어요.</div>
+      </div>
+      <div class="ab-panel">
+        <p class="demo-title">끊긴 이유에 따라 사용자에게 할 말이 다르다</p>
+        <ul style="margin:0;padding-left:18px;font-size:.86rem">
+          <li><code>TimeoutError</code> — 우리가 기다리다 포기한 것. <b>결제가 실패한 게 아닐 수 있으니</b> "확인 중"으로 두고 다시 조회.</li>
+          <li><code>AbortError</code> + 사용자 취소 — 본인이 그만둔 것. 에러 문구 띄우지 않기.</li>
+          <li><code>AbortError</code> + 화면 떠남 — 아무 말도 하지 않기(볼 사람이 없음). 상태 갱신도 하지 않기.</li>
+          <li>그 밖의 에러 — 네트워크 끊김 등 진짜 실패. 재시도 버튼.</li>
+        </ul>
+        <div class="log" id="abLog" aria-label="AbortSignal 로그"></div>
+      </div>
+    </div>
+  </div>
+
+  <pre><code>const user = new AbortController();       // 취소 버튼
+const page = new AbortController();       // 컴포넌트 unmount (React useEffect cleanup)
+
+try {
+  const res = await fetch(`/payments/${id}`, {
+    signal: AbortSignal.any([user.signal, page.signal, AbortSignal.timeout(3000)]),
+  });
+  show(await res.json());
+} catch (err) {
+  if (err.name === 'TimeoutError') showPending('응답이 늦어요. 결제 결과를 다시 확인할게요.');
+  else if (err.name === 'AbortError') { /* 사용자가 취소했거나 화면을 떠남: 조용히 */ }
+  else showRetry(err);
+}
+
+// 어떤 신호 때문에 끊겼는지가 필요하면 각자 reason을 넣어 둔다
+user.abort(new DOMException('사용자 취소', 'AbortError'));</code></pre>
+  <div class="note"><code>AbortSignal.any()</code>는 2024년에 주요 브라우저에 모두 들어와 Baseline이 됐고, <code>AbortSignal.timeout()</code>은 그보다 먼저 지원됐습니다(MDN·web-features 기준). 오래된 브라우저를 받아야 하면 이 페이지 스크립트처럼 "없으면 직접 묶는" 작은 대체 함수를 두세요. timeout 신호의 끊김 이유는 <code>TimeoutError</code>라서 일반 취소(<code>AbortError</code>)와 구분됩니다. 참고: <a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/any_static">MDN AbortSignal.any()</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static">MDN AbortSignal.timeout()</a></div>
+</section>
+
+<div class="footer">Design Inspiration Daily · 2026-12-08 (화) · self-contained · ?embed=qr|setup|abort · ?theme=dark</div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement, qs=new URLSearchParams(location.search);
+const setTheme=t=>{root.setAttribute('data-theme',t);const b=$('#themeBtn');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'라이트 모드':'다크 모드'};
+setTheme(qs.get('theme')==='dark'||(!qs.get('theme')&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+$('#themeBtn').addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+const emb=qs.get('embed');
+if(emb&&document.getElementById(emb)){root.classList.add('embed-mode');document.getElementById(emb).classList.add('embed-show')}
+function seg(id,cb){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb(b.dataset.v)});return()=>g.querySelector('[aria-pressed=true]').dataset.v}
+const kst=()=>new Date().toLocaleTimeString('en-GB',{hourCycle:'h23',timeZone:'Asia/Seoul'});
+const logger=el=>t=>{el.textContent=`[${kst()}] ${t}\n`+el.textContent};
+
+/* ---------- 1. QR dialog ---------- */
+(()=>{
+const ttl=seg('qrTtl'); const L=logger($('#qrLog'));
+const dlg=$('#qrDlg'), svg=$('#qrSvg'), box=$('#qrBox'), over=$('#qrOver'), timerEl=$('#qrTimer');
+const ask=$('#qrAsk'), acts=$('#qrActs'), fail=$('#qrFail'), status=$('#qrStatus');
+let state='idle', token=0, expiresAt=0, tick=null, poll=null, ctrl=null, customer=null, opener=null, announced=new Set();
+// SR-only announcer inside dialog
+const live=document.createElement('div');live.className='sr-only';live.setAttribute('aria-live','polite');dlg.appendChild(live);
+const say=t=>{live.textContent='';setTimeout(()=>live.textContent=t,30)};
+
+function drawQR(seed){
+  let s=seed*9301+49297; const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+  const N=29, cells=[];
+  const finder=(x,y)=>{cells.push(`<rect x="${x}" y="${y}" width="7" height="7" fill="#111"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#111"/>`)};
+  const inF=(x,y)=>(x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(!inF(x,y)&&rnd()>.52)cells.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="#111"/>`)}
+  finder(0,0);finder(N-7,0);finder(0,N-7);
+  svg.innerHTML=`<rect width="29" height="29" fill="#fff"/>`+cells.join('');
+}
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function issue(){
+  token++; expiresAt=Date.now()+Number(ttl())*1000; announced=new Set(); customer=null;
+  drawQR(token); box.classList.remove('expired'); over.hidden=true; fail.hidden=true;
+  status.hidden=false; timerEl.classList.remove('low');
+  state='waiting'; L(`QR #${token} 발급 (유효 ${ttl()}초)`);
+  clearInterval(tick); tick=setInterval(updateTimer,250); updateTimer();
+  startPolling();
+}
+function updateTimer(){
+  const left=Math.max(0,Math.ceil((expiresAt-Date.now())/1000));
+  timerEl.textContent=`남은 시간 ${fmt(left)}`;
+  timerEl.classList.toggle('low',left<=10);
+  // 매초 읽지 않고, 정해진 지점에서만 한 번씩
+  for(const p of [60,10]){ if(left===p&&!announced.has(p)){announced.add(p);say(`QR 유효시간 ${p}초 남았어요.`)} }
+  if(left===0&&state==='waiting')expire();
+}
+function expire(){
+  state='expired'; stopPolling(); clearInterval(tick);
+  box.classList.add('expired'); over.hidden=false; status.hidden=true;
+  timerEl.textContent='만료됨'; L(`QR #${token} 만료 → 폴링 중지`);
+  say('QR이 만료됐어요. 새 QR 받기 버튼을 눌러 주세요.');
+  $('#qrRenew').focus();
+}
+function startPolling(){
+  stopPolling(); ctrl=new AbortController(); const sig=ctrl.signal; const myToken=token;
+  const check=async(why)=>{
+    if(document.hidden||state!=='waiting')return;
+    try{
+      const st=await fakeStatus(myToken,sig);
+      if(myToken!==token||state!=='waiting')return; // 옛 QR 응답은 버림
+      if(st==='PAID')showPaid(); else if(st==='DECLINED')showDeclined();
+    }catch(e){ if(e.name!=='AbortError')L('조회 실패: '+e.message) }
+  };
+  poll=setInterval(()=>check('interval'),2000);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden){L('탭 복귀 → 즉시 조회');check('visible')} else L('탭 가려짐 → 폴링 쉬기') },{signal:sig});
+}
+function stopPolling(){ clearInterval(poll); if(ctrl){ctrl.abort();ctrl=null} }
+function fakeStatus(tk,signal){
+  return new Promise((res,rej)=>{
+    const t=setTimeout(()=>{ const c=customer; if(c&&c.token===tk){customer=null;res(c.st)} else res('WAITING') },400);
+    signal.addEventListener('abort',()=>{clearTimeout(t);rej(new DOMException('aborted','AbortError'))},{once:true});
+  });
+}
+function showPaid(){
+  state='paid'; stopPolling(); clearInterval(tick);
+  const now=new Date();
+  $('#qrDoneMethod').textContent='간편결제 · 신한카드(1234)';
+  $('#qrDoneAt').textContent=now.toLocaleString('ko-KR',{timeZone:'Asia/Seoul',dateStyle:'medium',timeStyle:'short'})+' KST';
+  $('#qrDoneNo').textContent=String(30000000+Math.floor(Math.random()*9999999));
+  $('#qrWait').hidden=true; $('#qrDone').hidden=false;
+  $('#qrDoneTitle').focus(); L(`QR #${token} 결제 완료 → 완료 화면 전환, 폴링 중지`);
+}
+function showDeclined(){
+  fail.hidden=false; fail.textContent='손님 카드가 거절됐어요(한도 초과). 같은 QR로 다른 수단을 고르게 안내해 주세요.';
+  L('결제 거절 → QR은 그대로 유지, 계속 대기');
+}
+function askBeforeClose(){ ask.hidden=false; acts.hidden=true; $('#qrKeep').focus(); L('닫기 요청 → 대기 중이라 확인 질문') }
+function hideAsk(){ ask.hidden=true; acts.hidden=false }
+function finish(msg){ stopPolling(); clearInterval(tick); state='idle'; hideAsk(); dlg.close(); $('#qrResult').textContent=msg; }
+
+$('#qrOpen').addEventListener('click',e=>{ opener=e.currentTarget; $('#qrWait').hidden=false; $('#qrDone').hidden=true; hideAsk(); dlg.showModal(); issue(); $('#qrTitle').focus(); $('#qrResult').textContent=''; });
+dlg.addEventListener('cancel',e=>{ if(state==='waiting'){e.preventDefault(); askBeforeClose()} else if(state==='paid'){e.preventDefault(); finish('12,900원 결제 완료')} });
+dlg.addEventListener('click',e=>{ if(e.target===dlg){ if(state==='waiting')askBeforeClose(); else if(state==='expired')finish('QR 만료로 닫힘'); } });
+dlg.addEventListener('close',()=>{ stopPolling(); clearInterval(tick); opener&&opener.focus(); L('모달 닫힘 → 진행 중 조회까지 abort, 포커스 복귀') });
+$('#qrClose').addEventListener('click',()=>{ if(state==='waiting')askBeforeClose(); else finish('QR 만료로 닫힘') });
+$('#qrKeep').addEventListener('click',()=>{ hideAsk(); $('#qrTitle').focus(); L('계속 기다리기') });
+$('#qrCancelQr').addEventListener('click',()=>{ L(`QR #${token} 취소 요청(서버에서 토큰 무효화)`); finish('QR 결제를 취소했어요') });
+$('#qrRenew').addEventListener('click',()=>{ issue(); $('#qrTitle').focus(); say('새 QR을 띄웠어요.') });
+$('#qrDoneClose').addEventListener('click',()=>finish('12,900원 결제 완료'));
+$('#simPay').addEventListener('click',()=>{ if(state!=='waiting'){L('흉내 무시: 대기 상태가 아님');return} customer={token,st:'PAID'}; L('손님이 결제함 → 다음 폴링에서 감지') });
+$('#simDecline').addEventListener('click',()=>{ if(state!=='waiting')return; customer={token,st:'DECLINED'}; L('손님 카드 거절 → 다음 폴링에서 감지') });
+})();
+
+/* ---------- 2. Setup checklist ---------- */
+(()=>{
+const body=$('#ckBody'), live=$('#ckLive');
+const INIT=()=>[
+  {key:'biz',seq:1,title:'사업자 정보 입력',state:'done',done:'12월 5일 완료'},
+  {key:'acct',seq:2,title:'정산 계좌 인증',state:'done',done:'12월 5일 완료'},
+  {key:'kyc',seq:3,title:'대표자 본인인증',state:'todo',hint:'휴대폰 인증으로 1분이면 끝나요.',cta:'인증하기'},
+  {key:'review',seq:4,title:'서류 심사',state:'wait',owner:'페이서블 심사팀',eta:'보통 1~2영업일'},
+  {key:'contract',seq:5,title:'결제 수단 계약',state:'block',blockedBy:'review',cta:'계약하기',hint:'카드·간편결제 수수료를 확인하고 전자서명해요.'},
+];
+let steps=INIT(), dismissed=false;
+const ORDER={todo:0,wait:1,block:2,done:3};
+const LABEL={todo:'할 일',wait:'기다리는 중',block:'아직 못 해요',done:'완료'};
+const ICON={todo:'!',wait:'⋯',block:'🔒',done:'✓'};
+const byKey=k=>steps.find(s=>s.key===k);
+function desc(s){
+  if(s.state==='todo')return s.hint;
+  if(s.state==='wait')return `${s.owner}가 확인 중 · ${s.eta}. 따로 하실 일은 없어요.`;
+  if(s.state==='block')return `${byKey(s.blockedBy).title}가 끝나면 열려요.`;
+  return s.done;
+}
+function item(s){
+  const btn=s.state==='todo'?`<button class="btn sm" type="button" data-do="${s.key}">${s.cta}</button>`:'';
+  return `<li class="${s.state}"><span class="ic ${s.state}" aria-hidden="true">${ICON[s.state]}</span>
+    <div><div class="t">${s.title}<span class="st ${s.state}">${LABEL[s.state]}</span></div><div class="s">${desc(s)}</div></div>${btn}</li>`;
+}
+function render(){
+  const total=steps.length, done=steps.filter(s=>s.state==='done').length;
+  if(done===total){
+    body.innerHTML=dismissed?`<p class="s" style="margin:0;color:var(--muted)">개통 안내를 닫았어요. (설정 › 가맹점 정보에서 다시 볼 수 있음)</p>`:
+    `<div class="ck-done"><div class="big" aria-hidden="true">🎉</div><h3 id="ckTitle" tabindex="-1" style="margin:4px 0">개통 완료 — 이제 결제를 받을 수 있어요</h3>
+     <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" type="button">첫 결제 받기</button><button class="btn ghost" type="button" id="ckDismiss">닫기</button></div></div>`;
+    const d=$('#ckDismiss'); d&&d.addEventListener('click',()=>{dismissed=true;render()});
+    return;
+  }
+  const open=[...steps.filter(s=>s.state!=='done')].sort((a,b)=>ORDER[a.state]-ORDER[b.state]||a.seq-b.seq);
+  const closed=steps.filter(s=>s.state==='done');
+  const next=open.find(s=>s.state==='todo');
+  body.innerHTML=`<div class="ck-head"><h3 id="ckTitle">결제를 받으려면 ${total-done}단계가 남았어요</h3><span class="ck-count">${total}단계 중 ${done}단계 완료</span></div>
+    <progress max="${total}" value="${done}" aria-label="개통 진행">${done}/${total}</progress>
+    ${next?`<div class="ck-next"><span><b>지금 할 일:</b> ${next.title}</span></div>`:`<div class="ck-next"><span>지금은 하실 일이 없어요. 심사가 끝나면 알림을 보내 드릴게요.</span></div>`}
+    <ol aria-label="남은 단계">${open.map(item).join('')}</ol>
+    ${closed.length?`<details><summary>완료한 단계 ${closed.length}개 보기</summary><ol aria-label="완료한 단계">${closed.map(item).join('')}</ol></details>`:''}`;
+}
+function complete(key){
+  const s=byKey(key); if(!s||s.state==='done')return;
+  s.state='done'; s.done='방금 완료';
+  steps.forEach(x=>{ if(x.state==='block'&&byKey(x.blockedBy).state==='done'){x.state='todo'} });
+  const left=steps.filter(x=>x.state!=='done').length;
+  render();
+  live.textContent=left?`${s.title} 완료. 남은 단계 ${left}개.`:'모든 단계 완료. 이제 결제를 받을 수 있어요.';
+  const nextBtn=body.querySelector('[data-do]'); (nextBtn||body.querySelector('#ckTitle')||body).focus?.();
+}
+body.addEventListener('click',e=>{const b=e.target.closest('[data-do]'); if(b) complete(b.dataset.do)});
+$('#ckReview').addEventListener('click',()=>complete('review'));
+$('#ckReset').addEventListener('click',()=>{steps=INIT();dismissed=false;render();live.textContent='처음 상태로 되돌렸어요.'});
+render();
+})();
+
+/* ---------- 3. AbortSignal ---------- */
+(()=>{
+const lat=seg('abLat'); const L=logger($('#abLog'));
+const out=$('#abOut'), bar=$('#abBar'), go=$('#abGo'), cancel=$('#abCancel');
+// 대체 함수: any/timeout이 없는 브라우저용
+const anySignal=AbortSignal.any?s=>AbortSignal.any(s):(sigs=>{const c=new AbortController();for(const s of sigs){if(s.aborted){c.abort(s.reason);break}s.addEventListener('abort',()=>c.abort(s.reason),{once:true})}return c.signal});
+const timeoutSignal=AbortSignal.timeout?ms=>AbortSignal.timeout(ms):(ms=>{const c=new AbortController();setTimeout(()=>c.abort(new DOMException('signal timed out','TimeoutError')),ms);return c.signal});
+L(`AbortSignal.any ${AbortSignal.any?'지원':'미지원 → 대체 함수 사용'} · timeout ${AbortSignal.timeout?'지원':'미지원 → 대체 함수 사용'}`);
+let user=null, page=new AbortController(), raf=0;
+function fakeFetch(ms,signal){
+  return new Promise((res,rej)=>{
+    if(signal.aborted)return rej(signal.reason);
+    const t=setTimeout(()=>res({status:'APPROVED',amount:'12,900원'}),ms);
+    signal.addEventListener('abort',()=>{clearTimeout(t);rej(signal.reason)},{once:true});
+  });
+}
+const chips={user:$('#cUser'),time:$('#cTime'),leave:$('#cLeave')};
+const resetChips=()=>Object.values(chips).forEach(c=>c.classList.remove('on'));
+const setOut=(cls,html)=>{out.className='ab-out '+cls;out.innerHTML=html};
+go.addEventListener('click',async()=>{
+  resetChips(); user=new AbortController(); if(page.signal.aborted)page=new AbortController();
+  const tSig=timeoutSignal(3000); tSig.addEventListener('abort',()=>chips.time.classList.add('on'),{once:true});
+  user.signal.addEventListener('abort',()=>chips.user.classList.add('on'),{once:true});
+  page.signal.addEventListener('abort',()=>chips.leave.classList.add('on'),{once:true});
+  const signal=anySignal([user.signal,page.signal,tSig]);
+  go.disabled=true; cancel.disabled=false; setOut('muted','조회 중…');
+  const t0=performance.now(); cancelAnimationFrame(raf);
+  const step=()=>{bar.style.width=Math.min(100,(performance.now()-t0)/30)+'%'; raf=requestAnimationFrame(step)}; step();
+  L(`조회 시작 (응답 ${lat()==='99999'?'없음':lat()/1000+'초'}, 제한 3초)`);
+  try{
+    const r=await fakeFetch(Number(lat()),signal);
+    setOut('ok',`<div class="h">결제 승인 확인</div>${r.amount} · 상태 ${r.status}`); L('성공');
+  }catch(err){
+    L(`끊김: err.name=${err.name} / reason="${err.message}"`);
+    if(err.name==='TimeoutError') setOut('warn','<div class="h">응답이 늦어요</div>결제가 실패한 건 아닐 수 있어요. 결과를 다시 확인할게요. <button class="btn sm" type="button" id="abRetry" style="margin-top:6px">다시 조회</button>');
+    else if(err.name==='AbortError' && page.signal.aborted) { setOut('muted','(화면을 떠나서 조용히 정리됨 — 실제 앱이면 이 문구도 안 보임)'); }
+    else if(err.name==='AbortError') setOut('muted','조회를 취소했어요.');
+    else setOut('warn','<div class="h">연결에 문제가 있어요</div>다시 시도해 주세요.');
+    const rb=$('#abRetry'); rb&&rb.addEventListener('click',()=>go.click());
+  }finally{ cancelAnimationFrame(raf); bar.style.width='0'; go.disabled=false; cancel.disabled=true; }
+});
+cancel.addEventListener('click',()=>user&&user.abort(new DOMException('사용자 취소','AbortError')));
+$('#abLeave').addEventListener('click',()=>{ page.abort(new DOMException('화면 떠남(unmount)','AbortError')); L('page.abort() — useEffect cleanup 흉내'); });
+})();
+})();
+</script>
+</body>
+</html>
