@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Design Inspiration Daily — 2026-12-10 (목)</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--surface-2:#f0f2f5;--text:#14181f;--muted:#5b6472;--border:#d9dee6;--brand:#4f46e5;--brand-ink:#fff;--brand-soft:#eef0fe;--ok:#15803d;--ok-soft:#e3f5e9;--warn:#92400e;--warn-soft:#fdf3e3;--bad:#b91c1c;--bad-soft:#fdecec;--info:#1d4ed8;--info-soft:#e6efff;--ring:#2563eb;--mark:#fde68a;--mark-ink:#1a1400;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06)}
+[data-theme="dark"]{--bg:#0b0e13;--surface:#141922;--surface-2:#1b212c;--text:#e7ebf2;--muted:#9aa4b2;--border:#2f3846;--brand:#8b8cf9;--brand-ink:#0b0e13;--brand-soft:#20233a;--ok:#34d399;--ok-soft:#123024;--warn:#fbbf24;--warn-soft:#2b2210;--bad:#f87171;--bad-soft:#2d1515;--info:#93c5fd;--info-soft:#15223a;--ring:#60a5fa;--mark:#a16207;--mark-ink:#fffbeb;--shadow:none}
+html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:26px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+header.top h1{font-size:1.4rem;margin:0 0 4px}.date{color:var(--muted);font-size:.92rem}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.toggle{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+nav.toc a{text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.86rem}
+nav.toc a:hover{border-color:var(--brand);color:var(--brand)}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin:0 0 26px}
+h2{font-size:1.16rem;margin:0 0 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:600;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:3px 9px}
+p.lead{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+.demo{margin-top:14px;padding:18px;border:1px dashed var(--border);border-radius:12px;background:var(--surface-2)}
+.cap{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+.note{margin-top:16px;font-size:.85rem;color:var(--muted);background:var(--surface-2);border-left:3px solid var(--brand);border-radius:6px;padding:10px 12px}
+.note a{color:var(--brand)}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow:auto;font-size:.82rem;line-height:1.5;margin:12px 0 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.btn{cursor:pointer;font-weight:600;border-radius:10px;padding:9px 16px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:40px}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.sm{padding:5px 10px;font-size:.82rem;min-height:32px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{cursor:pointer;border:0;background:transparent;padding:6px 12px;font-size:.84rem}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:34px}
+.ctl{display:flex;gap:8px;align-items:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap;margin-bottom:10px}
+.log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:10px;min-height:52px;max-height:150px;overflow:auto;color:var(--muted);white-space:pre-wrap}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.b-main{background:var(--brand-soft);color:var(--brand)}
+.b-warn{background:var(--warn-soft);color:var(--warn)}
+.b-bad{background:var(--bad-soft);color:var(--bad)}
+.b-info{background:var(--info-soft);color:var(--info)}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+select.sel,input.inp{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:5px 8px;min-height:34px}
+
+/* ---- 1. pagination ---- */
+.tx-list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.tx-list li{display:grid;grid-template-columns:3.2em 1fr auto;gap:10px;padding:7px 12px;font-size:.86rem;border-bottom:1px solid var(--border);align-items:center}
+.tx-list li:last-child{border-bottom:0}
+.tx-list .no{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.78rem}
+.tx-list .amt{font-variant-numeric:tabular-nums;font-weight:600}
+.tx-list li.anchor{background:var(--brand-soft);box-shadow:inset 3px 0 0 var(--brand)}
+.pg-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 8px}
+.pg-head h3{font-size:.95rem;margin:0}
+.range{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+nav.pager{margin-top:12px}
+nav.pager ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap;align-items:center;justify-content:center}
+nav.pager a,nav.pager .gap{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 10px;border-radius:10px;font-variant-numeric:tabular-nums;font-size:.9rem;text-decoration:none;color:var(--text)}
+nav.pager a[href]{border:1px solid var(--border);background:var(--surface)}
+nav.pager a[href]:hover{border-color:var(--brand);color:var(--brand)}
+nav.pager a[aria-current=page]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:800}
+nav.pager a[aria-disabled=true]{border:1px dashed var(--border);color:var(--muted);opacity:.7;cursor:not-allowed}
+nav.pager .gap{min-width:28px;color:var(--muted)}
+nav.pager .edge{font-weight:600}
+.jump{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:.9rem}
+.jump input{width:4.2em;text-align:center;font-variant-numeric:tabular-nums}
+.jump input[aria-invalid=true]{border-color:var(--bad);border-width:2px}
+.err{color:var(--bad);font-size:.82rem;font-weight:600;margin:6px 0 0;text-align:center}
+.urlbox{font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--muted);margin-top:8px;text-align:center}
+
+/* ---- 2. search results ---- */
+.sbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sbar input[type=search]{flex:1 1 260px;min-height:42px;border:1px solid var(--border);border-radius:10px;padding:8px 12px;background:var(--surface)}
+.res-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.res-item{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.res-item:hover{border-color:var(--brand)}
+.res-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.res-name{font-weight:700}
+.res-amt{font-variant-numeric:tabular-nums;font-weight:600}
+.res-meta{font-size:.8rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;margin-top:3px;font-variant-numeric:tabular-nums}
+.res-hit{font-size:.8rem;margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 1px;font-weight:700}
+.empty{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:10px}
+.empty h3{margin:0 0 4px;font-size:.95rem}
+.empty .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.count{font-size:.82rem;color:var(--muted);margin-top:10px;font-variant-numeric:tabular-nums}
+
+/* ---- 3. groupBy ---- */
+.gb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-top:6px}
+.gb-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.gb-box h4{margin:0 0 6px;font-size:.9rem}
+.grp{border-top:1px solid var(--border);padding:6px 0}
+.grp:first-of-type{border-top:0}
+.grp-h{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.86rem;font-variant-numeric:tabular-nums}
+.grp-items{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.keys{font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.warnbox{margin-top:10px;padding:9px 12px;border-radius:10px;font-size:.84rem;background:var(--warn-soft);color:var(--warn);border:1px solid currentColor}
+.okbox{margin-top:10px;padding:9px 12px;border-radius:10px;font-size:.84rem;background:var(--ok-soft);color:var(--ok);border:1px solid currentColor}
+
+/* embed */
+html.embed-mode body{background:transparent}
+html.embed-mode .wrap{max-width:none;padding:8px}
+html.embed-mode header.top,html.embed-mode nav.toc,html.embed-mode .footer{display:none}
+html.embed-mode section.card{display:none}
+html.embed-mode section.card.embed-show{display:block;box-shadow:none;border:0;padding:4px}
+html.embed-mode .embed-show p.lead,html.embed-mode .embed-show pre,html.embed-mode .embed-show .note,html.embed-mode .embed-show .cap.long{display:none}
+html.embed-mode .embed-show h2{font-size:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>🎨 Design Inspiration Daily</h1>
+    <div class="date">2026-12-10 (목) · 내비게이션·탭 / 카드·리스트 / 트렌드</div>
+  </div>
+  <button class="toggle" id="themeBtn" type="button" aria-pressed="false">다크 모드</button>
+</header>
+<nav class="toc" aria-label="오늘 항목">
+  <a href="#pager">🧭 페이지 번호 내비게이션</a>
+  <a href="#search">🃏 검색 결과 목록</a>
+  <a href="#groupby">🌀 Object.groupBy·Map.groupBy</a>
+</nav>
+
+<!-- ============ 1. Pagination ============ -->
+<section class="card" id="pager" aria-labelledby="h-pager">
+  <h2 id="h-pager">🧭 페이지 번호 내비게이션 — 버튼 칸 수는 고정해 흔들리지 않게, 지금 쪽은 aria-current, 끝에선 이전·다음을 숨기지 말고 비활성, 쪽 크기를 바꾸면 보던 줄이 있는 쪽으로 <span class="tag">내비게이션·탭</span></h2>
+  <p class="lead">정산·거래 목록 아래 붙는 "‹ 1 … 4 5 6 … 24 ›" 입니다. 흔한 사고는 세 가지예요. ① 쪽을 넘길 때마다 버튼 개수가 바뀌어 <b>누르려던 자리의 버튼이 옆으로 밀림</b> ② 10개씩→50개씩으로 바꾸면 <b>1쪽으로 튕겨 보던 데를 잃음</b> ③ 쪽을 바꿔도 포커스가 맨 아래 버튼에 남아 <b>키보드·낭독기 사용자는 새 목록이 뜬 줄 모름</b>. 아래에서 쪽을 넘기고, 쪽 크기를 바꿔 보세요.</p>
+
+  <div class="demo">
+    <div class="ctl">
+      변형:
+      <div class="seg" id="pgVar" role="group" aria-label="페이지네이션 변형">
+        <button type="button" data-v="full" aria-pressed="true">숫자형(데스크톱)</button>
+        <button type="button" data-v="compact" aria-pressed="false">간단형(모바일)</button>
+      </div>
+      크기 바꿀 때:
+      <div class="seg" id="pgKeep" role="group" aria-label="쪽 크기 변경 시 동작">
+        <button type="button" data-v="keep" aria-pressed="true">보던 줄 유지</button>
+        <button type="button" data-v="reset" aria-pressed="false">1쪽으로(흔한 구현)</button>
+      </div>
+    </div>
+    <div class="pg-head">
+      <h3 id="pgH" tabindex="-1">거래 내역</h3>
+      <span class="range" id="pgRange"></span>
+      <label class="range">한 쪽에
+        <select class="sel" id="pgSize">
+          <option value="10">10개</option><option value="20">20개</option><option value="50">50개</option>
+        </select>씩
+      </label>
+    </div>
+    <ol class="tx-list" id="pgList" aria-labelledby="pgH"></ol>
+    <nav class="pager" id="pgNav" aria-label="거래 내역 쪽 이동"></nav>
+    <div class="urlbox" id="pgUrl"></div>
+    <div id="pgLive" class="sr-only" role="status" aria-live="polite"></div>
+    <p class="cap long">✅ 숫자형은 쪽이 몇 개든 <b>항상 7칸</b>(1 · … · 앞 · 지금 · 뒤 · … · 끝)이라 같은 자리를 연달아 눌러도 버튼이 도망가지 않습니다. 쪽 링크는 진짜 <code>&lt;a href="?page=3"&gt;</code>라 Ctrl/⌘+클릭으로 새 탭에 열 수 있고, 이 페이지는 주소의 <code>page·size</code>를 읽어 같은 쪽을 엽니다. 쪽을 바꾸면 포커스를 목록 제목으로 옮기고 "3쪽, 21–30번째"를 한 번만 알립니다.</p>
+  </div>
+
+<pre><code>// 버튼 칸 수를 7로 고정하는 생략 규칙. 쪽이 7 이하면 전부 보인다.
+function pageItems(cur, last) {
+  if (last &lt;= 7) return Array.from({ length: last }, (_, i) =&gt; i + 1);
+  if (cur &lt;= 4)        return [1, 2, 3, 4, 5, '…', last];
+  if (cur &gt;= last - 3) return [1, '…', last - 4, last - 3, last - 2, last - 1, last];
+  return [1, '…', cur - 1, cur, cur + 1, '…', last];
+}
+
+// 쪽 크기를 바꿀 때: 지금 쪽의 '첫 줄'이 들어 있는 새 쪽으로 간다(0부터 세는 인덱스).
+function pageAfterResize(page, oldSize, newSize) {
+  const firstIndex = (page - 1) * oldSize;          // 예: 3쪽·10개씩 → 20 (21번째 줄)
+  return Math.floor(firstIndex / newSize) + 1;      // 20개씩이면 2쪽 (21~40번째)
+}
+
+// 주소에서 읽은 page가 범위를 벗어나면 끝 쪽으로 붙이고, 그 사실을 알린다.
+const clamp = (p, last) =&gt; Math.min(Math.max(1, Number.isInteger(p) ? p : 1), Math.max(1, last));
+
+// Next.js(App Router) 예: 링크는 Link로 — 쪽 이동은 push(뒤로가기로 이전 쪽 복귀)
+// &lt;Link href={{ query: { ...query, page: n } }} aria-current={n === cur ? 'page' : undefined} scroll={false}&gt;{n}&lt;/Link&gt;
+// 이동 후 useEffect에서 listHeadingRef.current?.focus()</code></pre>
+  <div class="note">무엇을 쓸지 자체(번호형·더보기·무한 스크롤)는 2026-08-20 "목록 더 불러오기 3형"에서, 커서 기반 서버 페이지네이션은 2026-10-02 정산 테이블에서 다뤘습니다. 오늘은 <b>번호형 컨트롤 자체의 행동</b>입니다. 이전·다음 비활성을 <code>&lt;a&gt;</code>에서 <code>href</code>를 빼는 방식으로 표현하면 포커스가 가지 않아 Tab 순서가 줄고, 보이는 모양은 남습니다(숨기면 레이아웃이 흔들림). 참고: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/nav">MDN &lt;nav&gt;</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current">MDN aria-current</a> · <a href="https://design-system.service.gov.uk/components/pagination/">GOV.UK Design System — Pagination</a></div>
+</section>
+
+<!-- ============ 2. Search results ============ -->
+<section class="card" id="search" aria-labelledby="h-search">
+  <h2 id="h-search">🃏 검색 결과 목록 — 일치한 글자는 mark로 감싸되 innerHTML은 쓰지 않고, 어느 칸에서 걸렸는지 이름을 붙이고, 번호는 하이픈을 무시하고 찾고, 0건이면 조건 하나씩 풀어 본 건수를 제안 <span class="tag">카드·리스트</span></h2>
+  <p class="lead">고객센터·가맹점 관리자 화면에서 "주문번호 아니면 전화번호로 찾기"는 매일 쓰는 기능입니다. 결과가 떴는데 <b>왜 이게 걸렸는지 모르면</b> 사용자는 하나씩 열어 봅니다. 그리고 "0건"만 덩그러니 나오면 검색어가 틀렸는지 필터가 좁은지 알 수 없어요. 아래에 <code>01023</code>, <code>4417</code>, <code>ORD-1208</code>, <code>카페</code>, <code>&lt;b&gt;</code> 를 넣어 보고, 상태를 "취소"로 바꿔 0건을 만들어 보세요.</p>
+
+  <div class="demo">
+    <div class="sbar">
+      <label for="sQ" class="sr-only">거래 검색</label>
+      <input type="search" id="sQ" placeholder="가맹점명·주문번호·승인번호·카드 끝 4자리·휴대폰" autocomplete="off" aria-describedby="sHint" />
+    </div>
+    <p class="cap" id="sHint" style="margin-top:6px">숫자만 넣으면 하이픈·공백을 무시하고 번호 칸들에서 찾습니다.</p>
+    <div class="ctl" style="margin-top:8px">
+      상태:
+      <div class="seg" id="sStatus" role="group" aria-label="상태 필터">
+        <button type="button" data-v="all" aria-pressed="true">전체</button>
+        <button type="button" data-v="승인" aria-pressed="false">승인</button>
+        <button type="button" data-v="취소" aria-pressed="false">취소</button>
+      </div>
+      기간:
+      <div class="seg" id="sPeriod" role="group" aria-label="기간 필터">
+        <button type="button" data-v="7" aria-pressed="true">최근 7일</button>
+        <button type="button" data-v="30" aria-pressed="false">최근 30일</button>
+        <button type="button" data-v="all" aria-pressed="false">전체</button>
+      </div>
+    </div>
+    <div class="count" id="sCount"></div>
+    <ul class="res-list" id="sList" aria-label="검색 결과"></ul>
+    <div class="empty" id="sEmpty" hidden>
+      <h3 id="sEmptyH" tabindex="-1"></h3>
+      <div id="sEmptyBody" class="cap" style="margin:0"></div>
+      <div class="acts" id="sEmptyActs"></div>
+    </div>
+    <div id="sLive" class="sr-only" role="status" aria-live="polite"></div>
+    <p class="cap long">✅ 가맹점명 <code>&lt;b&gt;굵게&lt;/b&gt; 상회</code>는 일부러 넣은 HTML 문자열입니다. 강조를 <code>innerHTML = name.replace(q, '&lt;mark&gt;…')</code>로 만들면 이 이름이 진짜 태그로 해석됩니다(가맹점명은 외부 입력이라 XSS 통로). 여기선 텍스트 노드와 <code>&lt;mark&gt;</code> 요소를 직접 만들어 글자 그대로 보입니다. 결과 건수 안내는 입력을 멈춘 뒤 한 번만 읽힙니다.</p>
+  </div>
+
+<pre><code>// 숫자 검색: 하이픈·공백을 지운 '숫자열'에서 찾고, 원래 문자열의 위치로 되돌린다.
+function findDigits(text, qDigits) {
+  const map = []; let digits = '';
+  for (let i = 0; i &lt; text.length; i++) if (/\d/.test(text[i])) { map.push(i); digits += text[i]; }
+  const ranges = []; let from = 0, at;
+  while (qDigits &amp;&amp; (at = digits.indexOf(qDigits, from)) !== -1) {
+    ranges.push([map[at], map[at + qDigits.length - 1] + 1]);  // [start, end)
+    from = at + qDigits.length;
+  }
+  return ranges;
+}
+
+// 강조: innerHTML 없이 텍스트 노드 + &lt;mark&gt; 로 조립 (가맹점명 같은 외부 문자열도 안전)
+function highlight(text, ranges) {
+  const frag = document.createDocumentFragment(); let pos = 0;
+  for (const [s, e] of ranges) {
+    if (s &gt; pos) frag.append(text.slice(pos, s));
+    const m = document.createElement('mark'); m.textContent = text.slice(s, e); frag.append(m);
+    pos = e;
+  }
+  frag.append(text.slice(pos));
+  return frag;
+}
+
+// React라면 문자열을 조각 배열로 쪼개 렌더 — dangerouslySetInnerHTML 금지
+// parts.map((p, i) =&gt; p.hit ? &lt;mark key={i}&gt;{p.text}&lt;/mark&gt; : &lt;Fragment key={i}&gt;{p.text}&lt;/Fragment&gt;)
+
+// 0건일 때: 필터를 하나씩 풀어 다시 세어 보고, 늘어나는 것만 버튼으로 제안
+const relax = [['status', 'all', '상태 필터 풀기'], ['period', 'all', '기간을 전체로']];
+const hints = relax
+  .map(([k, v, label]) =&gt; ({ label, n: search(q, { ...filters, [k]: v }).length }))
+  .filter(h =&gt; h.n &gt; 0);</code></pre>
+  <div class="note"><b>mark 요소</b>: "지금 맥락에서 관련 있어 표시한 글자"라는 뜻의 HTML 요소입니다. 단, 낭독기 대부분은 기본 설정에서 mark를 따로 알려주지 않는 것으로 알려져 있어(추정, 낭독기·설정마다 다름) 이 데모는 "주문번호에서 일치"처럼 <b>어느 칸에서 걸렸는지를 글자로</b> 따로 붙입니다. 한글 검색어는 <code>normalize('NFC')</code>로 맞춰야 macOS에서 복사해 온 NFD(자모가 풀린 형태) 문자열도 걸립니다. 참고: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/mark">MDN &lt;mark&gt;</a> · <a href="https://owasp.org/www-community/attacks/xss/">OWASP — XSS</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/normalize">MDN String.normalize</a></div>
+</section>
+
+<!-- ============ 3. Object.groupBy ============ -->
+<section class="card" id="groupby" aria-labelledby="h-groupby">
+  <h2 id="h-groupby">🌀 Object.groupBy·Map.groupBy — reduce 없이 날짜·상태별로 묶고, 순서가 중요하면 Map, 숫자처럼 생긴 키는 Object에서 순서가 뒤바뀐다 <span class="tag">트렌드·개념</span></h2>
+  <p class="lead">"거래를 날짜별로 묶어 일별 합계 보여주기"를 매번 <code>reduce((acc, x) =&gt; { (acc[k] ??= []).push(x); return acc }, {})</code>로 짜 왔다면, 이제 <code>Object.groupBy(items, x =&gt; key)</code> 한 줄입니다. 다만 두 가지 함정이 있어요. ① Object 결과는 <b>정수처럼 보이는 키("15", "1002")를 오름차순으로 먼저</b> 늘어놓아, 넣은 순서(예: 최근 거래 순)가 사라집니다. ② 결과 객체는 프로토타입이 없어 <code>groups.hasOwnProperty()</code>가 <b>TypeError</b>를 냅니다. 아래에서 키와 방식을 바꿔 보세요.</p>
+
+  <div class="demo">
+    <div class="ctl">
+      묶는 기준:
+      <div class="seg" id="gbKey" role="group" aria-label="묶는 기준">
+        <button type="button" data-v="date" aria-pressed="true">날짜(KST)</button>
+        <button type="button" data-v="mid" aria-pressed="false">가맹점 ID</button>
+        <button type="button" data-v="status" aria-pressed="false">상태</button>
+      </div>
+      <span id="gbSupport"></span>
+    </div>
+    <p class="cap" style="margin:0 0 6px">원본 14건은 <b>최근 거래가 먼저</b> 오도록 정렬돼 있습니다. 두 결과를 나란히 비교합니다.</p>
+    <div class="gb-grid">
+      <div class="gb-box" aria-labelledby="gbOH">
+        <h4 id="gbOH"><code>Object.groupBy</code> 결과</h4>
+        <div class="keys" id="gbOKeys"></div>
+        <div id="gbO"></div>
+      </div>
+      <div class="gb-box" aria-labelledby="gbMH">
+        <h4 id="gbMH"><code>Map.groupBy</code> 결과</h4>
+        <div class="keys" id="gbMKeys"></div>
+        <div id="gbM"></div>
+      </div>
+    </div>
+    <div id="gbWarn" role="status" aria-live="polite"></div>
+    <div class="ctl" style="margin-top:12px">
+      <button class="btn ghost sm" type="button" id="gbHop">groups.hasOwnProperty('취소') 실행</button>
+      <button class="btn ghost sm" type="button" id="gbHasOwn">Object.hasOwn(groups, '취소') 실행</button>
+      <button class="btn ghost sm" type="button" id="gbIso">toISOString()으로 날짜 키 만들기</button>
+    </div>
+    <div class="log" id="gbLog" aria-live="polite" aria-label="실행 결과"></div>
+    <p class="cap long">✅ 날짜 키는 <code>Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' })</code>로 만듭니다. 원본 중 UTC 2026-12-09 23:30(= KST 12-10 08:30) 거래가 있는데, <code>toISOString().slice(0,10)</code>으로 키를 만들면 이 거래가 전날로 들어갑니다(마지막 버튼).</p>
+  </div>
+
+<pre><code>// 1) 기본: 콜백이 돌려준 값이 키. 결과는 { 키: 배열 } (프로토타입 없는 객체)
+const byStatus = Object.groupBy(txs, t =&gt; t.status);   // { 승인: [...], 취소: [...] }
+Object.hasOwn(byStatus, '취소');                        // ✅  byStatus.hasOwnProperty → TypeError
+
+// 2) 날짜(KST)별 — 키는 Intl로. toISOString()은 UTC라 새벽 거래가 전날로 간다
+const kstDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
+const byDay = Map.groupBy(txs, t =&gt; kstDay.format(t.at)); // Map: 처음 나온 순서 유지(최근 날짜 먼저)
+for (const [day, list] of byDay) render(day, list, list.reduce((s, t) =&gt; s + t.amount, 0));
+
+// 3) 가맹점 ID처럼 '숫자 문자열' 키 → Object는 15, 300, 1002 순으로 재정렬. 순서가 의미 있으면 Map
+const byMerchant = Map.groupBy(txs, t =&gt; t.merchantId);
+
+// 4) 키가 객체여도 됨(Map만): 같은 참조끼리 묶인다
+const byCard = Map.groupBy(txs, t =&gt; t.card);           // t.card는 같은 카드 객체 참조
+
+// TypeScript: 타입 선언은 TS 5.4부터, tsconfig의 lib에 "ES2024"(또는 "ESNext") 필요
+// 구형 브라우저 대응이 필요하면 기능 감지 후 대체 함수
+const groupBy = Object.groupBy ?? ((xs, f) =&gt; xs.reduce((a, x, i) =&gt; ((a[f(x, i)] ??= []).push(x), a), Object.create(null)));</code></pre>
+  <div class="note"><b>Baseline</b>: 주요 브라우저(Chrome·Edge·Firefox·Safari) 최신 버전이 모두 지원하는 웹 기능이라는 표시입니다. Object.groupBy·Map.groupBy는 2024년에 Baseline이 되었고(Safari 17.4가 마지막), 2026년 하반기 기준 "Widely available"(Baseline 후 30개월)에는 아직 못 미쳤을 수 있습니다(추정) — 오래된 iOS 웹뷰까지 받는 결제 화면이라면 위의 대체 함수를 두세요. 키 순서 규칙은 groupBy만의 특성이 아니라 <b>JS 객체 키 순서 규칙</b>(정수 인덱스 키 오름차순 → 나머지 문자열 키 삽입 순) 그대로입니다. 참고: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy">MDN Object.groupBy</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/groupBy">MDN Map.groupBy</a> · <a href="https://web-platform-dx.github.io/web-features-explorer/features/array-group/">web-features — Array grouping</a></div>
+</section>
+
+<div class="footer">Design Inspiration Daily · 2026-12-10 (목) · self-contained · ?embed=pager|search|groupby · ?theme=dark</div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const root=document.documentElement, qs=new URLSearchParams(location.search);
+const setTheme=t=>{root.setAttribute('data-theme',t);const b=$('#themeBtn');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'라이트 모드':'다크 모드'};
+setTheme(qs.get('theme')==='dark'||(!qs.get('theme')&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+$('#themeBtn').addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+const emb=qs.get('embed');
+if(emb&&document.getElementById(emb)){root.classList.add('embed-mode');document.getElementById(emb).classList.add('embed-show')}
+function seg(id,cb){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb(b.dataset.v)});return{get:()=>g.querySelector('[aria-pressed=true]').dataset.v,set:v=>g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v))}}
+const kst=()=>new Date().toLocaleTimeString('en-GB',{hourCycle:'h23',timeZone:'Asia/Seoul'});
+const logger=el=>t=>{el.textContent=`[${kst()}] ${t}\n`+el.textContent};
+const won=n=>n.toLocaleString('ko-KR')+'원';
+let seed=20261210;const rnd=()=>(seed=(seed*1103515245+12345)%2147483648)/2147483648;
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const announcer=el=>{let t;return(msg,delay=0)=>{clearTimeout(t);t=setTimeout(()=>{el.textContent='';requestAnimationFrame(()=>{el.textContent=msg})},delay)}};
+
+/* ================= 1. Pagination ================= */
+{
+  const TOTAL=237;
+  const names=['블루보틀 성수','올리브영 강남','GS25 역삼','교보문고 광화문','스타벅스 판교','쿠팡이츠','무신사 스토어','이디야 합정','다이소 홍대','CU 서초'];
+  const rows=Array.from({length:TOTAL},(_,i)=>({no:i+1,name:pick(names),amt:Math.round((rnd()*180000+1200)/10)*10}));
+  const list=$('#pgList'),nav=$('#pgNav'),range=$('#pgRange'),size=$('#pgSize'),url=$('#pgUrl'),head=$('#pgH');
+  const say=announcer($('#pgLive'));
+  const st={page:1,size:10,variant:'full'};
+  const last=()=>Math.max(1,Math.ceil(TOTAL/st.size));
+  const clamp=(p,l)=>Math.min(Math.max(1,Number.isInteger(p)?p:1),l);
+  function pageItems(cur,l){if(l<=7)return Array.from({length:l},(_,i)=>i+1);if(cur<=4)return[1,2,3,4,5,'…',l];if(cur>=l-3)return[1,'…',l-4,l-3,l-2,l-1,l];return[1,'…',cur-1,cur,cur+1,'…',l]}
+  const href=p=>{const q=new URLSearchParams(location.search);q.set('page',p);q.set('size',st.size);return '?'+q.toString()};
+  let anchorNo=null;
+  function link(p,label,opts={}){
+    const a=document.createElement('a');a.textContent=label;
+    if(opts.disabled){a.setAttribute('aria-disabled','true');a.setAttribute('role','link');if(opts.sr)a.setAttribute('aria-label',opts.sr+' (없음)')}
+    else{a.href=href(p);a.dataset.p=p;if(opts.sr)a.setAttribute('aria-label',opts.sr);if(p===st.page)a.setAttribute('aria-current','page')}
+    if(opts.cls)a.className=opts.cls;return a}
+  function render(){
+    const l=last(),from=(st.page-1)*st.size,to=Math.min(TOTAL,from+st.size);
+    list.replaceChildren(...rows.slice(from,to).map(r=>{const li=document.createElement('li');if(r.no===anchorNo)li.className='anchor';
+      li.innerHTML=`<span class="no">#${r.no}</span><span></span><span class="amt">${won(r.amt)}</span>`;li.children[1].textContent=r.name;return li}));
+    list.start=from+1;
+    range.textContent=`${(from+1).toLocaleString()}–${to.toLocaleString()} / 총 ${TOTAL.toLocaleString()}건 · ${st.page}/${l}쪽`;
+    const ul=document.createElement('ul');const add=el=>{const li=document.createElement('li');li.append(el);ul.append(li);return li};
+    if(st.variant==='full'){
+      add(link(st.page-1,'‹ 이전',{disabled:st.page===1,sr:'이전 쪽',cls:'edge'}));
+      for(const it of pageItems(st.page,l)){
+        if(it==='…'){const s=document.createElement('span');s.className='gap';s.textContent='…';add(s).setAttribute('aria-hidden','true')}
+        else add(link(it,String(it),{sr:`${it}쪽`}));
+      }
+      add(link(st.page+1,'다음 ›',{disabled:st.page===l,sr:'다음 쪽',cls:'edge'}));
+      nav.replaceChildren(ul);
+    }else{
+      const wrap=document.createElement('div');wrap.className='jump';
+      wrap.append(link(st.page-1,'‹ 이전',{disabled:st.page===1,sr:'이전 쪽',cls:'edge'}));
+      const f=document.createElement('form');f.className='jump';f.noValidate=true;
+      f.innerHTML=`<label for="pgIn" class="sr-only">이동할 쪽 번호</label><input class="inp" id="pgIn" inputmode="numeric" enterkeyhint="go" autocomplete="off" aria-describedby="pgOf pgErr"><span id="pgOf">/ ${l}쪽</span><button class="btn ghost sm" type="submit">이동</button>`;
+      f.querySelector('input').value=st.page;
+      wrap.append(f);
+      wrap.append(link(st.page+1,'다음 ›',{disabled:st.page===l,sr:'다음 쪽',cls:'edge'}));
+      const err=document.createElement('p');err.className='err';err.id='pgErr';err.hidden=true;
+      f.addEventListener('submit',e=>{e.preventDefault();const inp=f.querySelector('input');const raw=inp.value.replace(/[^\d０-９]/g,'').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));const n=parseInt(raw,10);
+        if(!n||n<1||n>l){inp.setAttribute('aria-invalid','true');err.hidden=false;err.textContent=`1부터 ${l} 사이의 쪽 번호를 넣어 주세요.`;inp.focus();return}
+        inp.removeAttribute('aria-invalid');err.hidden=true;go(n)});
+      nav.replaceChildren(wrap,err);
+    }
+    url.textContent=`주소(데모): ${href(st.page)}`;
+  }
+  function go(p,{focus=true,msg}={}){
+    const l=last();st.page=clamp(p,l);anchorNo=null;render();
+    const from=(st.page-1)*st.size+1,to=Math.min(TOTAL,from+st.size-1);
+    if(focus)head.focus({preventScroll:false});
+    say(msg||`${st.page}쪽, ${from}–${to}번째 거래`);
+  }
+  nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;
+    if(a.getAttribute('aria-disabled')==='true'){e.preventDefault();return}
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.button===1)return; // 새 탭은 브라우저에 맡김
+    e.preventDefault();go(+a.dataset.p)});
+  const keep=seg('pgKeep');
+  size.addEventListener('change',()=>{
+    const old=st.size,ns=+size.value,firstIdx=(st.page-1)*old;
+    st.size=ns;
+    if(keep.get()==='keep'){
+      const np=Math.floor(firstIdx/ns)+1;st.page=clamp(np,last());anchorNo=firstIdx+1;render();
+      say(`${ns}개씩 보기. 보던 ${firstIdx+1}번째 거래가 있는 ${st.page}쪽입니다.`);
+    }else{st.page=1;anchorNo=null;render();say(`${ns}개씩 보기. 1쪽으로 이동했습니다.`)}
+  });
+  seg('pgVar',v=>{st.variant=v;render()});
+  // 주소에서 초기값 읽기 (Ctrl+클릭으로 새 탭을 열었을 때 같은 쪽)
+  const qSize=+qs.get('size');if([10,20,50].includes(qSize)){st.size=qSize;size.value=String(qSize)}
+  const qPage=parseInt(qs.get('page'),10);
+  if(qPage){const l=last();st.page=clamp(qPage,l);render();if(qPage!==st.page)say(`${qPage}쪽은 없어서 마지막 ${st.page}쪽을 보여 드려요.`)}else render();
+}
+
+/* ================= 2. Search results ================= */
+{
+  const merchants=['카페 온더플랜','성수 카페 로우','<b>굵게</b> 상회','올리브영 강남','교보문고 광화문','바른 정육점','카페드파리 판교','쿠팡이츠','모던 꽃집','한빛 약국','GS25 역삼','카페 노티드'];
+  const recs=Array.from({length:36},(_,i)=>{
+    const d=Math.floor(rnd()*rnd()*30);const day=new Date(Date.UTC(2026,11,10-d));
+    const ymd=day.toISOString().slice(2,10).replace(/-/g,'');
+    const p2=String(1000+Math.floor(rnd()*9000)),p3=String(1000+Math.floor(rnd()*9000));
+    return{id:i,name:merchants[i%merchants.length],order:`ORD-${ymd.slice(2)}-${String(100+Math.floor(rnd()*900)).padStart(5,'0')}`,
+      appr:String(10000000+Math.floor(rnd()*89999999)),card:`****-****-****-${String(1000+Math.floor(rnd()*9000))}`,
+      phone:`010-${p2}-${p3}`,status:rnd()<.8?'승인':'취소',days:d,amt:Math.round((rnd()*90000+1000)/10)*10}});
+  recs[2].card='****-****-****-4417';recs[7].phone='010-2345-4417';recs[5].order='ORD-1208-00417';recs[10].appr='30144170';
+  recs[2].days=1;recs[7].days=3;recs[10].days=2;recs[5].days=11;recs[3].status='취소';recs[3].days=12;
+  const FIELDS=[['name','가맹점명'],['order','주문번호'],['appr','승인번호'],['card','카드'],['phone','휴대폰']];
+  const DIGIT_FIELDS=['order','appr','card','phone'];
+  const q=$('#sQ'),listEl=$('#sList'),count=$('#sCount'),empty=$('#sEmpty');
+  const say=announcer($('#sLive'));
+  const status=seg('sStatus',()=>run(true)),period=seg('sPeriod',()=>run(true));
+  function findDigits(text,qd){const map=[];let digits='';for(let i=0;i<text.length;i++)if(/\d/.test(text[i])){map.push(i);digits+=text[i]}
+    const r=[];let from=0,at;while(qd&&(at=digits.indexOf(qd,from))!==-1){r.push([map[at],map[at+qd.length-1]+1]);from=at+qd.length}return r}
+  function findText(text,qt){const hay=text.normalize('NFC').toLowerCase();const r=[];let from=0,at;while(qt&&(at=hay.indexOf(qt,from))!==-1){r.push([at,at+qt.length]);from=at+qt.length}return r}
+  function highlight(text,ranges){const frag=document.createDocumentFragment();let pos=0;for(const[s,e]of ranges){if(s>pos)frag.append(text.slice(pos,s));const m=document.createElement('mark');m.textContent=text.slice(s,e);frag.append(m);pos=e}frag.append(text.slice(pos));return frag}
+  function parseQ(raw){const t=raw.normalize('NFC').trim();const digitsOnly=/^[\d\s\-–]+$/.test(t);const d=t.replace(/\D/g,'');
+    return{raw:t,digit:digitsOnly&&d.length>=3?d:null,text:t.toLowerCase()}}
+  function search(pq,f){
+    return recs.filter(r=>(f.status==='all'||r.status===f.status)&&(f.period==='all'||r.days<=+f.period)).map(r=>{
+      if(!pq.raw)return{r,hits:{}};
+      const hits={};
+      if(pq.digit){for(const k of DIGIT_FIELDS){const h=findDigits(r[k],pq.digit);if(h.length)hits[k]=h}}
+      else{for(const[k]of FIELDS){const h=findText(r[k],pq.text);if(h.length)hits[k]=h}}
+      return Object.keys(hits).length?{r,hits}:null}).filter(Boolean)}
+  const filters=()=>({status:status.get(),period:period.get()});
+  function item({r,hits}){
+    const li=document.createElement('li');const a=document.createElement('a');a.className='res-item';a.href='#search';
+    a.addEventListener('click',e=>{e.preventDefault();say(`${r.name} 거래 상세(데모)`)});
+    const top=document.createElement('div');top.className='res-top';
+    const nm=document.createElement('span');nm.className='res-name';nm.append(highlight(r.name,hits.name||[]));
+    const am=document.createElement('span');am.className='res-amt';am.textContent=won(r.amt);
+    top.append(nm,am);
+    const meta=document.createElement('div');meta.className='res-meta';
+    const b=document.createElement('span');b.className='badge '+(r.status==='승인'?'b-ok':'b-bad');b.textContent=(r.status==='승인'?'✓ ':'✕ ')+r.status;
+    const dd=document.createElement('span');dd.textContent=r.days===0?'오늘':`${r.days}일 전`;
+    const od=document.createElement('span');od.textContent=r.order;
+    meta.append(b,dd,od);
+    a.append(top,meta);
+    for(const[k,label]of FIELDS){if(k==='name'||!hits[k])continue;
+      const h=document.createElement('div');h.className='res-hit';
+      const bd=document.createElement('span');bd.className='badge b-info';bd.textContent=`${label}에서 일치`;
+      const v=document.createElement('span');v.style.fontVariantNumeric='tabular-nums';v.append(highlight(r[k],hits[k]));
+      h.append(bd,v);a.append(h)}
+    li.append(a);return li}
+  const LIMIT=8;
+  function run(fromFilter){
+    const pq=parseQ(q.value),f=filters(),res=search(pq,f);
+    listEl.replaceChildren(...res.slice(0,LIMIT).map(item));
+    if(res.length){
+      empty.hidden=true;count.hidden=false;
+      count.textContent=pq.raw?`“${pq.raw}” 검색 결과 ${res.length}건${res.length>LIMIT?` · 앞 ${LIMIT}건 표시`:''}`:`전체 ${res.length}건${res.length>LIMIT?` · 앞 ${LIMIT}건 표시`:''}`;
+      say(`검색 결과 ${res.length}건`,fromFilter?0:450);
+    }else{
+      count.hidden=true;empty.hidden=false;
+      $('#sEmptyH').textContent=pq.raw?`“${pq.raw}”에 맞는 거래가 없어요`:'조건에 맞는 거래가 없어요';
+      const relax=[['status','all','상태 필터 풀기'],['period','all','기간을 전체로'],['both',null,'필터 모두 풀기']];
+      const sugg=relax.map(([k,v,label])=>{const ff=k==='both'?{status:'all',period:'all'}:{...f,[k]:v};
+        const same=ff.status===f.status&&ff.period===f.period;return same?null:{label,ff,n:search(pq,ff).length}}).filter(x=>x&&x.n>0);
+      const uniq=[];for(const s of sugg)if(!uniq.some(u=>u.n===s.n&&u.ff.status===s.ff.status&&u.ff.period===s.ff.period))uniq.push(s);
+      const body=$('#sEmptyBody');body.textContent='';
+      const cur=`지금 조건: 상태 ${f.status==='all'?'전체':f.status} · 기간 ${f.period==='all'?'전체':'최근 '+f.period+'일'}.`;
+      body.append(cur+' ');
+      if(uniq.length)body.append('아래처럼 조건을 풀면 결과가 있어요.');
+      else body.append(pq.digit?'번호는 끝 4자리처럼 일부만 넣어도 됩니다.':'검색어를 짧게 줄이거나, 주문번호·승인번호·카드 끝 4자리로 찾아보세요.');
+      $('#sEmptyActs').replaceChildren(...uniq.map(s=>{const bt=document.createElement('button');bt.type='button';bt.className='btn ghost sm';bt.textContent=`${s.label} → ${s.n}건`;
+        bt.addEventListener('click',()=>{status.set(s.ff.status);period.set(s.ff.period);run(true);q.focus()});return bt}));
+      say(`결과 없음. ${uniq.length?uniq.map(s=>`${s.label} 시 ${s.n}건`).join(', '):''}`,fromFilter?0:450);
+    }
+  }
+  q.addEventListener('input',()=>run(false));
+  run(false);
+}
+
+/* ================= 3. groupBy ================= */
+{
+  const nativeO=typeof Object.groupBy==='function',nativeM=typeof Map.groupBy==='function';
+  const polyO=(xs,f)=>{const o=Object.create(null);let i=0;for(const x of xs){const k=String(f(x,i++));(o[k]??=[]).push(x)}return o};
+  const polyM=(xs,f)=>{const m=new Map();let i=0;for(const x of xs){const k=f(x,i++);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}return m};
+  const groupO=nativeO?Object.groupBy.bind(Object):polyO,groupM=nativeM?Map.groupBy.bind(Map):polyM;
+  $('#gbSupport').innerHTML=nativeO&&nativeM?'<span class="badge b-ok">✓ 이 브라우저는 기본 지원</span>':'<span class="badge b-warn">! 미지원 — 대체 함수로 실행 중</span>';
+  const U=(y,mo,d,h,mi)=>new Date(Date.UTC(y,mo-1,d,h,mi));
+  // 최근 순. at은 UTC 기준 Date. 첫 건은 UTC 12-09 23:30 = KST 12-10 08:30
+  const txs=[
+    {at:U(2026,12,9,23,30),mid:'1002',status:'승인',amount:4500},
+    {at:U(2026,12,9,14,10),mid:'15',status:'승인',amount:32000},
+    {at:U(2026,12,9,9,5),mid:'300',status:'취소',amount:12800},
+    {at:U(2026,12,9,3,40),mid:'1002',status:'승인',amount:6100},
+    {at:U(2026,12,8,22,15),mid:'가맹-A',status:'승인',amount:21000},
+    {at:U(2026,12,8,11,0),mid:'77',status:'승인',amount:8900},
+    {at:U(2026,12,8,6,20),mid:'15',status:'부분취소',amount:15000},
+    {at:U(2026,12,7,16,45),mid:'300',status:'승인',amount:47000},
+    {at:U(2026,12,7,10,30),mid:'1002',status:'승인',amount:3300},
+    {at:U(2026,12,7,1,5),mid:'77',status:'취소',amount:9900},
+    {at:U(2026,12,6,13,50),mid:'가맹-A',status:'승인',amount:18000},
+    {at:U(2026,12,6,8,10),mid:'15',status:'승인',amount:26000},
+    {at:U(2026,12,5,20,0),mid:'300',status:'승인',amount:5400},
+    {at:U(2026,12,5,2,25),mid:'77',status:'승인',amount:12000}];
+  const kstDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
+  const kstHM=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const keyFns={date:t=>kstDay.format(t.at),mid:t=>t.mid,status:t=>t.status};
+  const keyLabel={date:'날짜',mid:'가맹점',status:'상태'};
+  const log=logger($('#gbLog'));
+  let lastObj=null;
+  function box(el,keysEl,entries){
+    keysEl.textContent='키 순서: ['+entries.map(([k])=>JSON.stringify(k)).join(', ')+']';
+    el.replaceChildren(...entries.map(([k,list])=>{const g=document.createElement('div');g.className='grp';
+      const h=document.createElement('div');h.className='grp-h';const a=document.createElement('span');a.textContent=`${keyLabel[cur]} ${k} · ${list.length}건`;
+      const b=document.createElement('span');b.textContent=won(list.reduce((s,t)=>s+t.amount,0));h.append(a,b);
+      const it=document.createElement('div');it.className='grp-items';it.textContent=list.map(t=>`${kstHM.format(t.at)} ${won(t.amount)}`).join(' · ');
+      g.append(h,it);return g}));
+  }
+  let cur='date';
+  function render(){
+    const f=keyFns[cur];
+    const o=groupO(txs,f);lastObj=o;const m=groupM(txs,f);
+    const oe=Object.entries(o),me=[...m.entries()];
+    box($('#gbO'),$('#gbOKeys'),oe);box($('#gbM'),$('#gbMKeys'),me);
+    const same=oe.map(x=>x[0]).join()===me.map(x=>String(x[0])).join();
+    const w=$('#gbWarn');
+    if(same){w.className='okbox';w.textContent=`두 결과의 키 순서가 같습니다 — "${keyLabel[cur]}" 키는 정수처럼 생기지 않았으니 Object도 넣은 순서(최근 먼저)를 지킵니다.`}
+    else{w.className='warnbox';w.textContent=`⚠ 키 순서가 다릅니다. Object는 정수처럼 보이는 키(${oe.filter(([k])=>/^(0|[1-9]\d*)$/.test(k)).map(([k])=>k).join(', ')})를 작은 수부터 먼저 놓고, '가맹-A' 같은 일반 문자열은 그 뒤에 둡니다. "최근 거래가 있는 가맹점 순"을 지키려면 Map.groupBy를 쓰세요.`}
+  }
+  seg('gbKey',v=>{cur=v;render()});
+  $('#gbHop').addEventListener('click',()=>{const o=groupO(txs,keyFns.status);
+    try{const r=o.hasOwnProperty('취소');log(`groups.hasOwnProperty('취소') → ${r}  (대체 함수가 일반 객체를 만든 경우)`)}
+    catch(e){log(`✕ ${e.name}: ${e.message}\n   → groupBy 결과는 Object.create(null) 객체라 hasOwnProperty가 없습니다.`)}});
+  $('#gbHasOwn').addEventListener('click',()=>{const o=groupO(txs,keyFns.status);log(`✓ Object.hasOwn(groups, '취소') → ${Object.hasOwn(o,'취소')} · '취소' 키에 ${o['취소']?.length??0}건`)});
+  $('#gbIso').addEventListener('click',()=>{const t=txs[0];
+    log(`첫 거래 at = ${t.at.toISOString()}\n   toISOString().slice(0,10) → "${t.at.toISOString().slice(0,10)}" ✕ (전날로 묶임)\n   Intl KST 키 → "${kstDay.format(t.at)}" ✓ (KST ${kstHM.format(t.at)})`)});
+  render();
+}
+})();
+</script>
+</body>
+</html>
