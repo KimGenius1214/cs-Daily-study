@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Design Inspiration Daily — 2026-12-14 (월)</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--surface-2:#f0f2f5;--text:#14181f;--muted:#5b6472;--border:#d9dee6;--brand:#4f46e5;--brand-ink:#fff;--brand-soft:#eef0fe;--ok:#15803d;--ok-soft:#e3f5e9;--warn:#92400e;--warn-soft:#fdf3e3;--bad:#b91c1c;--bad-soft:#fdecec;--info:#1d4ed8;--info-soft:#e6efff;--ring:#2563eb;--bar:#6366f1;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06)}
+[data-theme="dark"]{--bg:#0b0e13;--surface:#141922;--surface-2:#1b212c;--text:#e7ebf2;--muted:#9aa4b2;--border:#2f3846;--brand:#8b8cf9;--brand-ink:#0b0e13;--brand-soft:#20233a;--ok:#34d399;--ok-soft:#123024;--warn:#fbbf24;--warn-soft:#2b2210;--bad:#f87171;--bad-soft:#2d1515;--info:#93c5fd;--info-soft:#15223a;--ring:#60a5fa;--bar:#8b8cf9;--shadow:none}
+html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:26px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+header.top h1{font-size:1.4rem;margin:0 0 4px}.date{color:var(--muted);font-size:.92rem}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.toggle{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+nav.toc a{text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.86rem}
+nav.toc a:hover{border-color:var(--brand);color:var(--brand)}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin:0 0 26px}
+h2{font-size:1.16rem;margin:0 0 6px;line-height:1.45}
+h3{font-size:.95rem;margin:0 0 8px}
+p.lead{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+.demo{margin-top:14px;padding:18px;border:1px dashed var(--border);border-radius:12px;background:var(--surface-2)}
+.cap{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+.note{margin-top:16px;font-size:.85rem;color:var(--muted);background:var(--surface-2);border-left:3px solid var(--brand);border-radius:6px;padding:10px 12px}
+.note a{color:var(--brand)}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow:auto;font-size:.82rem;line-height:1.5;margin:12px 0 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.btn{cursor:pointer;font-weight:600;border-radius:10px;padding:9px 16px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:40px}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.sm{padding:5px 10px;font-size:.82rem;min-height:32px}
+.btn[aria-disabled=true],.btn:disabled{opacity:.5;cursor:not-allowed}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{cursor:pointer;border:0;background:transparent;padding:6px 12px;font-size:.82rem}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:34px}
+.ctl{display:flex;gap:8px;align-items:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap;margin-bottom:10px}
+.log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:10px;min-height:52px;max-height:160px;overflow:auto;color:var(--muted);white-space:pre-wrap}
+.warnbox,.okbox,.badbox,.infobox{margin-top:10px;padding:9px 12px;border-radius:10px;font-size:.84rem;border:1px solid currentColor}
+.warnbox{background:var(--warn-soft);color:var(--warn)}.okbox{background:var(--ok-soft);color:var(--ok)}.badbox{background:var(--bad-soft);color:var(--bad)}.infobox{background:var(--info-soft);color:var(--info)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.sr-say{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--info);background:var(--info-soft);border-radius:8px;padding:6px 9px;margin-top:8px}
+.sr-say::before{content:"🔊 ";}
+table.dt{border-collapse:collapse;width:100%;font-size:.82rem;margin-top:8px}
+table.dt th,table.dt td{border-bottom:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+
+/* ---- 1. segmented ---- */
+fieldset.sg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;margin:0;padding:3px;border:1px solid var(--border);border-radius:11px;background:var(--surface-2);min-inline-size:0}
+.sg label{position:relative;cursor:pointer;text-align:center;border-radius:8px;padding:6px 14px;font-size:.86rem;white-space:nowrap;color:var(--muted);min-height:34px;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s}
+.sg label:hover{color:var(--text)}
+.sg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sg label:has(input:checked){background:var(--surface);color:var(--text);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.sg label:has(input:focus-visible){outline:3px solid var(--ring);outline-offset:1px}
+.sg label:has(input:disabled){opacity:.45;cursor:not-allowed}
+.sgwrap{container-type:inline-size;resize:horizontal;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;max-width:100%}
+.sg-select{display:none;min-height:38px;border:1px solid var(--border);border-radius:9px;background:var(--surface);padding:0 10px}
+@container (max-width: 330px){.sgwrap fieldset.sg{display:none}.sgwrap .sg-select{display:block}}
+.bars{display:flex;align-items:flex-end;gap:4px;height:70px;margin-top:12px}
+.bars span{flex:1;background:var(--bar);border-radius:3px 3px 0 0;min-height:2px;transition:height .25s}
+.tg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.tg button{cursor:pointer;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:.84rem;min-height:34px;display:inline-flex;align-items:center;gap:5px}
+.tg button .ck{width:1em;display:inline-block;text-align:center}
+.tg button[aria-pressed=true]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand);font-weight:700}
+.fake{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.fake div{padding:6px 14px;font-size:.86rem;cursor:pointer;user-select:none}
+.fake div.on{background:#9ca3af;color:#fff}
+
+/* ---- 2. refund account ---- */
+.acct{display:grid;gap:12px;max-width:460px}
+.acct label.f{display:grid;gap:4px;font-size:.84rem;font-weight:600}
+.acct select,.acct input[type=text]{border:1px solid var(--border);border-radius:9px;background:var(--surface);padding:8px 10px;min-height:42px;font-weight:400;font-size:.95rem}
+.acct input[aria-invalid=true]{border-color:var(--bad)}
+.acct .hint{font-size:.78rem;color:var(--muted);font-weight:400}
+.acct .err{font-size:.8rem;color:var(--bad);font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vbadge{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 9px}
+.v-ok{background:var(--ok-soft);color:var(--ok)}.v-need{background:var(--warn-soft);color:var(--warn)}
+.spin{width:1em;height:1em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .8s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.saved{font-variant-numeric:tabular-nums}
+
+/* ---- 3. field-sizing ---- */
+.fs-on .fs{field-sizing:content}
+.fs-area{width:100%;min-block-size:3lh;max-block-size:8lh;border:1px solid var(--border);border-radius:9px;background:var(--surface);padding:8px 10px;resize:none;line-height:1.5}
+.fs-in{min-inline-size:3ch;max-inline-size:14ch;border:0;border-bottom:2px solid var(--brand);background:transparent;padding:0 2px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.fs-sel{min-inline-size:6ch;max-inline-size:100%;border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:3px 6px}
+.fs-ph{min-inline-size:8ch;max-inline-size:100%;border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:5px 8px}
+.sentence{font-size:1rem;line-height:2.2}
+.meter{font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--muted)}
+
+/* embed */
+html.embed-mode body{background:transparent}
+html.embed-mode .wrap{max-width:none;padding:8px}
+html.embed-mode header.top,html.embed-mode nav.toc,html.embed-mode .footer{display:none}
+html.embed-mode section.card{display:none}
+html.embed-mode section.card.embed-show{display:block;box-shadow:none;border:0;padding:4px}
+html.embed-mode .embed-show p.lead,html.embed-mode .embed-show pre,html.embed-mode .embed-show .note,html.embed-mode .embed-show .long{display:none}
+html.embed-mode .embed-show h2{font-size:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>🎨 Design Inspiration Daily</h1>
+    <div class="date">2026-12-14 (월) · 버튼·액션 / 입력·폼 / 트렌드</div>
+  </div>
+  <button class="toggle" id="themeBtn" type="button" aria-pressed="false">다크 모드</button>
+</header>
+<nav class="toc" aria-label="오늘 항목">
+  <a href="#segment">🔘 세그먼트 컨트롤</a>
+  <a href="#refund">⌨️ 환불 계좌 입력</a>
+  <a href="#fieldsizing">🌀 field-sizing</a>
+</nav>
+
+<!-- ============ 1. Segmented control ============ -->
+<section class="card" id="segment" aria-labelledby="h-seg">
+  <h2 id="h-seg">🔘 세그먼트 컨트롤 — 모양은 같아도 뜻이 다르다: 하나만 고르면 라디오, 여러 개를 켜고 끄면 aria-pressed, 아래 화면이 통째로 바뀌면 탭, 좁아지면 select로</h2>
+  <p class="lead">"일 · 주 · 월"처럼 붙어 있는 버튼 묶음(세그먼트 컨트롤)은 디자인 시안에선 다 똑같이 생겼지만, 마크업은 <b>무엇을 하느냐</b>로 고른다. 진짜 라디오를 쓰면 화살표 키 이동·"3개 중 2번째"·폼 전송이 공짜로 따라온다.</p>
+
+  <div class="demo">
+    <div class="grid2">
+      <div>
+        <h3>A. 하나만 고르기 → 진짜 라디오 (<code>fieldset</code> + <code>input type=radio</code>)</h3>
+        <div class="sgwrap" id="sgWrap" style="width:100%">
+          <fieldset class="sg" id="sgUnit">
+            <legend class="sr-only">조회 단위</legend>
+            <label><input type="radio" name="unit" value="day"> 일</label>
+            <label><input type="radio" name="unit" value="week" checked> 주</label>
+            <label><input type="radio" name="unit" value="month"> 월</label>
+            <label><input type="radio" name="unit" value="year" disabled> 연 (준비 중)</label>
+          </fieldset>
+          <label class="sr-only" for="sgSelect">조회 단위</label>
+          <select class="sg-select" id="sgSelect">
+            <option value="day">일</option><option value="week" selected>주</option><option value="month">월</option><option value="year" disabled>연 (준비 중)</option>
+          </select>
+          <div class="bars" id="sgBars" aria-hidden="true"></div>
+          <div class="cap" id="sgSum" aria-live="polite"></div>
+        </div>
+        <p class="cap">↔ 오른쪽 아래 모서리를 끌어 좁혀 보세요. 330px 밑에선 컨테이너 쿼리로 <code>select</code>로 바뀐다(둘 중 하나는 <code>display:none</code>이라 낭독기엔 하나만).</p>
+        <div class="sr-say" id="sgSay"></div>
+      </div>
+      <div>
+        <h3>B. 여러 개 켜고 끄기 → 토글 버튼 (<code>aria-pressed</code>)</h3>
+        <div class="panel">
+          <div class="tg" role="group" aria-label="결제수단 필터" id="tgPay">
+            <button type="button" aria-pressed="true" data-v="카드"><span class="ck" aria-hidden="true">✓</span>카드</button>
+            <button type="button" aria-pressed="true" data-v="계좌이체"><span class="ck" aria-hidden="true">✓</span>계좌이체</button>
+            <button type="button" aria-pressed="false" data-v="간편결제"><span class="ck" aria-hidden="true"></span>간편결제</button>
+            <button type="button" aria-pressed="false" data-v="가상계좌"><span class="ck" aria-hidden="true"></span>가상계좌</button>
+          </div>
+          <div class="cap" id="tgMsg" role="status"></div>
+        </div>
+        <p class="cap">켜진 상태를 색만이 아니라 ✓로도 보여준다. 마지막 하나를 끄면 "아무것도 안 보임"이 아니라 <b>전체 보기</b>로 해석하고 그렇게 말해 준다.</p>
+        <div class="sr-say" id="tgSay"></div>
+
+        <h3 style="margin-top:16px">C. ✕ div에 onclick만 단 가짜</h3>
+        <div class="fake" id="fake"><div data-v="일">일</div><div class="on" data-v="주">주</div><div data-v="월">월</div></div>
+        <p class="cap">Tab으로 닿지 않고, 선택 상태도, 몇 개 중 몇 번째인지도 전달되지 않는다. 선택 표시도 회색 배경 하나뿐.</p>
+        <div class="sr-say">"주" — 그냥 글자 (Tab 이동 불가)</div>
+      </div>
+    </div>
+    <table class="dt long" aria-label="무엇을 쓸지 고르는 표">
+      <thead><tr><th>하는 일</th><th>마크업</th><th>키보드</th></tr></thead>
+      <tbody>
+        <tr><td>여럿 중 하나 고르기, 같은 화면의 내용이 바뀜 (차트 단위·정렬 방향)</td><td><code>fieldset</code> + radio</td><td>Tab으로 그룹 진입, ←→로 이동하며 바로 선택</td></tr>
+        <tr><td>각각 따로 켜고 끄기 (필터 칩)</td><td><code>button[aria-pressed]</code> 묶음 또는 checkbox</td><td>Tab으로 하나씩, Space/Enter로 토글</td></tr>
+        <tr><td>아래 패널 전체가 다른 화면으로 바뀜</td><td><code>role=tablist</code> (탭)</td><td>←→ 이동, 패널은 <code>aria-controls</code></td></tr>
+        <tr><td>누르는 즉시 서버에 저장되는 켜기/끄기</td><td><code>role=switch</code> (12/7 참고)</td><td>Space</td></tr>
+      </tbody>
+    </table>
+  </div>
+<pre><code>&lt;!-- 하나만 고르기: 진짜 라디오를 숨기지 말고 '투명하게' 덮는다 --&gt;
+&lt;fieldset class="sg"&gt;
+  &lt;legend class="sr-only"&gt;조회 단위&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="radio" name="unit" value="day"&gt; 일&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="unit" value="week" checked&gt; 주&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="unit" value="month"&gt; 월&lt;/label&gt;
+&lt;/fieldset&gt;
+
+.sg { display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; }
+.sg input { position:absolute; inset:0; opacity:0; }          /* display:none 금지 — 포커스가 사라짐 */
+.sg label:has(input:checked)       { background:var(--surface); font-weight:700; }
+.sg label:has(input:focus-visible) { outline:3px solid var(--ring); }
+
+/* 좁아지면 select로: 컨테이너 쿼리 */
+.sgwrap { container-type:inline-size; }
+@container (max-width:330px){ .sg{display:none} .sg-select{display:block} }
+
+&lt;!-- 여러 개 켜고 끄기: 토글 버튼 --&gt;
+&lt;div role="group" aria-label="결제수단 필터"&gt;
+  &lt;button type="button" aria-pressed="true"&gt;카드&lt;/button&gt;
+  &lt;button type="button" aria-pressed="false"&gt;간편결제&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+  <div class="note"><code>:has()</code>는 "안에 이런 자식이 있는 부모"를 고르는 선택자(11/16 참고). 낭독기 문구(🔊)는 NVDA·VoiceOver 등에서 대략 이렇게 들린다는 <b>추정</b>이며 실제 문장은 낭독기·브라우저마다 다르다. 라디오 그룹에서 ←→가 '이동 + 즉시 선택'이므로, 선택할 때마다 무거운 API를 부르면 화살표로 지나가는 칸마다 요청이 나간다 — 디바운스(입력이 멈출 때까지 잠깐 기다렸다 한 번만 실행)를 건다.</div>
+</section>
+
+<!-- ============ 2. Refund account ============ -->
+<section class="card" id="refund" aria-labelledby="h-ref">
+  <h2 id="h-ref">⌨️ 환불 계좌 입력 — 은행 먼저, 번호는 숫자만 조용히 정리, 예금주 조회로 확인하고, 은행·번호를 고치면 확인은 다시, 실패는 이유별로</h2>
+  <p class="lead">가상계좌 결제 취소처럼 "돈을 돌려줄 계좌"를 받을 땐, 형식이 맞는지보다 <b>그 계좌가 실제로 있고 주인이 맞는지</b>가 중요하다. 형식 검사는 오타 거르기일 뿐이고, 확정은 예금주 조회(계좌 실명 조회)로 한다.</p>
+
+  <div class="demo">
+    <div class="ctl">다음 조회 결과(시뮬레이션):
+      <div class="seg" id="refMock">
+        <button type="button" data-v="ok" aria-pressed="true">일치</button>
+        <button type="button" data-v="diff" aria-pressed="false">이름 다름</button>
+        <button type="button" data-v="none" aria-pressed="false">없는 계좌</button>
+        <button type="button" data-v="maint" aria-pressed="false">은행 점검</button>
+        <button type="button" data-v="timeout" aria-pressed="false">시간 초과</button>
+      </div>
+    </div>
+    <div class="grid2">
+      <form class="acct" id="refForm" novalidate>
+        <div class="infobox long" style="margin:0">주문자: <b>김민진</b> · 환불 금액 <b>48,000원</b> (예시)</div>
+        <label class="f">은행
+          <select id="refBank" autocomplete="off" required>
+            <option value="">은행 선택</option>
+            <option>KB국민</option><option>신한</option><option>우리</option><option>하나</option><option>NH농협</option><option>IBK기업</option><option>카카오뱅크</option><option>토스뱅크</option><option>케이뱅크</option>
+          </select>
+        </label>
+        <label class="f">계좌번호
+          <input type="text" id="refNo" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="refHint refErr" placeholder="숫자만 입력" maxlength="24">
+          <span class="hint" id="refHint">하이픈(-)·띄어쓰기는 빼고 받아요. "국민 123-45-678901"처럼 붙여넣으면 은행도 골라 드려요.</span>
+          <span class="err" id="refErr" aria-live="polite"></span>
+        </label>
+        <div class="row">
+          <button type="button" class="btn ghost" id="refCheck">예금주 확인</button>
+          <span id="refBadge"></span>
+        </div>
+        <div id="refStatus" role="status" aria-live="polite"></div>
+        <button type="submit" class="btn" id="refSave" aria-disabled="true" aria-describedby="refSaveWhy">이 계좌로 환불 받기</button>
+        <span class="hint" id="refSaveWhy">예금주 확인이 끝나야 저장할 수 있어요.</span>
+      </form>
+      <div>
+        <div class="panel"><h3>저장된 환불 계좌</h3><div class="saved" id="refSaved">아직 없음</div></div>
+        <div class="log" id="refLog" aria-label="동작 기록"></div>
+      </div>
+    </div>
+  </div>
+<pre><code>// 1) 숫자만 조용히 정리 — 글자가 섞였을 때만 말하기
+function normalizeAccount(raw) {
+  const s = raw.normalize('NFKC');               // 전각 숫자 '１２３' → '123'
+  const digits = s.replace(/[\s.\-]/g, '');      // 구분자는 말없이 제거
+  if (/\D/.test(digits)) return { error: '숫자만 입력해 주세요.' };
+  if (digits.length &lt; 10 || digits.length &gt; 16) // 은행마다 다름 — 넓게(추정 범위)
+    return { digits, error: digits.length &lt; 10 ? null : '자릿수가 너무 길어요.' };
+  return { digits };
+}
+
+// 2) 확인은 '무엇을 확인했는지'와 묶어서 기억 → 은행·번호가 바뀌면 자동 무효
+let verified = null;            // { bank, digits, holderMasked, at }
+const isVerified = () =&gt; verified &amp;&amp; verified.bank === bank.value &amp;&amp; verified.digits === current.digits;
+
+// 3) 조회 중에 입력이 바뀌면 옛 요청은 버린다
+let ctrl;
+async function verify() {
+  ctrl?.abort(); ctrl = new AbortController();
+  const signal = AbortSignal.any([ctrl.signal, AbortSignal.timeout(8000)]);
+  const res = await fetch('/api/refund-account/verify', { method:'POST', signal,
+    body: JSON.stringify({ bank: bank.value, account: current.digits }) });
+  // 결과 코드별로 다른 문장: MATCH / NAME_MISMATCH / NOT_FOUND / BANK_MAINTENANCE
+}</code></pre>
+  <div class="note"><b>예금주 조회</b>: 은행·번호를 보내 실제 예금주 이름을 받아오는 기능. 보통 PG사·펌뱅킹(은행과 회사를 직접 잇는 자동 이체·조회 서비스) API로 제공되며, 엔드포인트·응답 코드·점검 시간은 제공사마다 달라 여기 값은 <b>예시(추정)</b>다. 화면엔 이름을 가려(<code>김*진</code>) 보여 주고, 원문은 서버에만 둔다. "주문자 본인 계좌만 허용"은 회사 정책이므로 정책이 다르면 이름 다름을 경고+확인으로 바꿀 수 있다.</div>
+</section>
+
+<!-- ============ 3. field-sizing ============ -->
+<section class="card" id="fieldsizing" aria-labelledby="h-fs">
+  <h2 id="h-fs">🌀 field-sizing: content — textarea가 글만큼 자라고, input·select가 내용만큼 줄고 늘게 CSS 한 줄로, 단 최소·최대는 꼭 함께</h2>
+  <p class="lead">입력창은 원래 고정 크기라 "요청사항"이 길어지면 스크롤이 생기고, 문장 속 작은 칸은 쓸데없이 넓었다. <code>field-sizing: content</code>는 입력 내용(비었으면 placeholder)에 맞춰 크기를 정한다. 2026년 6월 Firefox 152가 합류하며 Chrome 123·Safari 26.2와 함께 Baseline(주요 브라우저 모두 지원)이 됐다.</p>
+
+  <div class="demo">
+    <div class="ctl">
+      <div class="seg" id="fsMode">
+        <button type="button" data-v="fixed" aria-pressed="false">fixed (기본값)</button>
+        <button type="button" data-v="content" aria-pressed="true">content</button>
+        <button type="button" data-v="js" aria-pressed="false">JS 폴백 강제</button>
+      </div>
+      <span id="fsSupport"></span>
+    </div>
+    <div class="fs-on" id="fsRoot">
+      <div class="grid2">
+        <div>
+          <label for="fsArea" style="font-weight:600;font-size:.86rem">배송·결제 요청사항</label>
+          <textarea id="fsArea" class="fs fs-area" rows="2" aria-describedby="fsAreaMeter">문 앞에 놓아 주세요.</textarea>
+          <div class="meter" id="fsAreaMeter">높이: -</div>
+          <p class="cap">최소 3줄(<code>min-block-size:3lh</code>), 최대 8줄. 8줄을 넘으면 그때부터 스크롤 — 끝없이 자라 버튼을 밀어내지 않게.</p>
+        </div>
+        <div>
+          <p class="sentence">매월 <input class="fs fs-in" id="fsDay" type="text" inputmode="numeric" value="15" aria-label="정산일(일)"> 일에
+            <select class="fs fs-sel" id="fsBank" aria-label="입금 은행"><option>국민</option><option>카카오뱅크</option><option selected>IBK기업은행 법인계좌</option></select> 로 정산 받기</p>
+          <p class="cap">문장 속 칸이 내용만큼만. <code>min-inline-size:3ch</code>로 비워도 칸이 사라지지 않게, <code>max-inline-size</code>로 줄을 넘지 않게.</p>
+          <label for="fsPh" style="font-weight:600;font-size:.86rem">검색</label><br>
+          <input id="fsPh" class="fs fs-ph" type="text" placeholder="가맹점명">
+          <button type="button" class="btn ghost sm" id="fsPhBtn">긴 placeholder로 바꾸기</button>
+          <p class="cap">함정: 비어 있으면 <b>placeholder 길이</b>가 크기가 된다. 긴 안내문을 넣으면 칸이 확 넓어진다.</p>
+        </div>
+      </div>
+      <div class="log" id="fsLog" aria-label="동작 기록"></div>
+    </div>
+  </div>
+<pre><code>/* 점진적 향상: 지원하지 않으면 그냥 고정 크기로 동작한다 */
+textarea.memo {
+  field-sizing: content;
+  min-block-size: 3lh;     /* lh = 현재 줄 높이 1개 */
+  max-block-size: 8lh;     /* 넘으면 스크롤 */
+  resize: none;            /* 자동으로 자라니 손잡이는 혼란만 */
+}
+input.inline-num { field-sizing: content; min-inline-size: 3ch; max-inline-size: 14ch; }
+select.inline    { field-sizing: content; max-inline-size: 100%; }
+
+// 꼭 필요할 때만 JS 폴백 (예: 사내 구형 브라우저 지원)
+if (!CSS.supports('field-sizing', 'content')) {
+  const grow = el =&gt; { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; };
+  document.querySelectorAll('textarea.memo').forEach(el =&gt; {
+    el.addEventListener('input', () =&gt; grow(el)); grow(el);
+  });
+}</code></pre>
+  <div class="note">지원 버전 출처: <a href="https://web.dev/blog/web-platform-06-2026">web.dev — New to the web platform in June 2026</a>, <a href="https://developer.chrome.com/docs/css-ui/css-field-sizing">Chrome for Developers — CSS field-sizing</a>. <code>ch</code>는 숫자 '0' 한 글자 너비, <code>lh</code>는 한 줄 높이. 숫자칸은 <code>font-variant-numeric: tabular-nums</code>(숫자 폭 고정)를 같이 주면 타이핑할 때 칸이 덜 흔들린다. React에서 높이를 계산하던 <code>useAutosize</code> 훅·<code>react-textarea-autosize</code> 같은 의존성은 지원 범위가 맞으면 걷어낼 수 있다.</div>
+</section>
+
+<div class="footer">Design Inspiration Daily · 2026-12-14 (월) · self-contained · ?embed=segment|refund|fieldsizing · ?theme=dark</div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const root=document.documentElement, qs=new URLSearchParams(location.search);
+const setTheme=t=>{root.setAttribute('data-theme',t);const b=$('#themeBtn');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'라이트 모드':'다크 모드'};
+setTheme(qs.get('theme')==='dark'||(!qs.get('theme')&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+$('#themeBtn').addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+const emb=qs.get('embed');
+if(emb&&document.getElementById(emb)){root.classList.add('embed-mode');document.getElementById(emb).classList.add('embed-show')}
+function seg(id,cb){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb(b.dataset.v)});return{get:()=>g.querySelector('[aria-pressed=true]').dataset.v}}
+const kst=()=>new Date().toLocaleTimeString('en-GB',{hourCycle:'h23',timeZone:'Asia/Seoul'});
+const logger=el=>t=>{el.textContent=`[${kst()}] ${t}\n`+el.textContent};
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const h=(tag,props={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else e.setAttribute(k,v)}e.append(...kids);return e};
+
+/* ================= 1. Segmented ================= */
+{
+  const DATA={day:[12,18,9,22,30,14,26],week:[120,150,98,170,210,160,190,175],month:[620,710,680,820,760,900]};
+  const LBL={day:'일',week:'주',month:'월',year:'연'};
+  const radios=[...document.querySelectorAll('#sgUnit input')], sel=$('#sgSelect');
+  let t;
+  function draw(v,from){
+    const d=DATA[v],max=Math.max(...d);
+    $('#sgBars').replaceChildren(...d.map(x=>{const s=h('span');s.style.height=(x/max*100)+'%';return s}));
+    radios.forEach(r=>r.checked=r.value===v);sel.value=v;
+    const enabled=radios.filter(r=>!r.disabled),idx=enabled.findIndex(r=>r.value===v)+1;
+    $('#sgSay').textContent=`조회 단위, 그룹 · ${LBL[v]}, 라디오 버튼, 선택됨, ${radios.length}개 중 ${radios.findIndex(r=>r.value===v)+1}번째 (추정)`;
+    clearTimeout(t);t=setTimeout(()=>{$('#sgSum').textContent=`${LBL[v]} 단위 · 합계 ${won(d.reduce((a,b)=>a+b,0)*10000)} (화살표가 멈춘 뒤 400ms에 한 번만 갱신)`},400);
+  }
+  radios.forEach(r=>r.addEventListener('change',()=>draw(r.value)));
+  sel.addEventListener('change',()=>draw(sel.value));
+  draw('week');
+
+  const g=$('#tgPay');
+  function sayTg(){const on=[...g.querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.v);
+    $('#tgSay').textContent=`결제수단 필터, 그룹 · ${on.length?on.join(', ')+' 눌림':'모두 해제'} (추정)`;return on}
+  g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('.ck').textContent=on?'✓':'';
+    const list=sayTg();$('#tgMsg').textContent=list.length?`${list.join(', ')} 결제만 보는 중`:'선택한 수단이 없어 전체 결제를 보여 드려요'});
+  sayTg();$('#tgMsg').textContent='카드, 계좌이체 결제만 보는 중';
+
+  $('#fake').addEventListener('click',e=>{const d=e.target.closest('div[data-v]');if(!d)return;$('#fake').querySelectorAll('div').forEach(x=>x.classList.toggle('on',x===d))});
+}
+
+/* ================= 2. Refund account ================= */
+{
+  const log=logger($('#refLog'));
+  const mock=seg('refMock',v=>log(`다음 조회 결과를 '${v}'로 설정`));
+  const bank=$('#refBank'),no=$('#refNo'),err=$('#refErr'),st=$('#refStatus'),badge=$('#refBadge'),save=$('#refSave'),chk=$('#refCheck');
+  const ALIAS=[['카카오','카카오뱅크'],['토스','토스뱅크'],['케이뱅크','케이뱅크'],['국민','KB국민'],['KB','KB국민'],['신한','신한'],['우리','우리'],['하나','하나'],['농협','NH농협'],['NH','NH농협'],['기업','IBK기업'],['IBK','IBK기업']];
+  let cur={digits:''},verified=null,ctrl=null,busy=false;
+  const norm=raw=>{const s=raw.normalize('NFKC'),d=s.replace(/[\s.\-]/g,'');
+    if(/\D/.test(d))return{digits:d.replace(/\D/g,''),error:'숫자만 입력해 주세요. (영문·기호는 뺐어요)'};
+    if(d.length>16)return{digits:d,error:'자릿수가 너무 길어요. 다시 확인해 주세요.'};return{digits:d}};
+  const isV=()=>verified&&verified.bank===bank.value&&verified.digits===cur.digits;
+  const box=(cls,text,...extra)=>st.replaceChildren(h('div',{class:cls,text}),...extra);
+  function sync(changed){
+    if(changed&&verified&&!isV()){log('은행·번호가 바뀌어 이전 확인을 무효로 함');verified=null;box('warnbox','계좌 정보가 바뀌어 예금주를 다시 확인해야 해요.')}
+    if(changed&&ctrl){ctrl.abort();ctrl=null;log('조회 중 입력 변경 → 옛 요청 취소(AbortController)')}
+    badge.replaceChildren(isV()?h('span',{class:'vbadge v-ok',text:'✓ 확인됨'}):cur.digits&&bank.value?h('span',{class:'vbadge v-need',text:'확인 필요'}):'');
+    save.setAttribute('aria-disabled',String(!isV()));
+    $('#refSaveWhy').textContent=isV()?`예금주 ${verified.holder} 님 계좌로 환불돼요.`:'예금주 확인이 끝나야 저장할 수 있어요.';
+  }
+  no.addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData).getData('text');const hit=ALIAS.find(([k])=>t.includes(k));
+    if(hit){e.preventDefault();bank.value=hit[1];const r=norm(t.replace(/[^\d０-９\s.\-]/g,''));no.value=r.digits;cur=r;err.textContent='';log(`붙여넣기 "${t}" → 은행 ${hit[1]}, 번호 ${r.digits}`);sync(true)}});
+  no.addEventListener('input',()=>{const r=norm(no.value);if(no.value!==r.digits){const pos=r.digits.length;no.value=r.digits;no.setSelectionRange(pos,pos)}
+    cur=r;err.textContent=r.error||'';no.setAttribute('aria-invalid',String(!!r.error));sync(true)});
+  bank.addEventListener('change',()=>{log(`은행 선택: ${bank.value||'(없음)'}`);sync(true)});
+  function fakeApi(signal){const mode=mock.get();return new Promise((res,rej)=>{
+    const ms=mode==='timeout'?9000:900+Math.random()*500;
+    const id=setTimeout(()=>res(mode),ms);
+    signal.addEventListener('abort',()=>{clearTimeout(id);rej(signal.reason)},{once:true})})}
+  chk.addEventListener('click',async()=>{
+    if(busy){log('이미 조회 중 — 중복 클릭 무시');return}
+    if(!bank.value){box('badbox','은행을 먼저 골라 주세요.');bank.focus();return}
+    if(cur.digits.length<10){err.textContent=cur.digits?'계좌번호가 너무 짧아요. 10자리 이상인지 확인해 주세요.':'계좌번호를 입력해 주세요.';no.setAttribute('aria-invalid','true');no.focus();return}
+    busy=true;ctrl=new AbortController();const mine=ctrl;
+    const signal=AbortSignal.any?AbortSignal.any([mine.signal,AbortSignal.timeout(3000)]):mine.signal;
+    chk.setAttribute('aria-disabled','true');chk.replaceChildren(h('span',{class:'spin','aria-hidden':'true'}),' 확인 중…');
+    st.replaceChildren(h('div',{class:'infobox',text:`${bank.value} ${cur.digits} 예금주를 확인하고 있어요.`}));
+    log(`조회 요청: ${bank.value} ${cur.digits}`);
+    try{
+      const r=await fakeApi(signal);
+      if(r==='ok'){verified={bank:bank.value,digits:cur.digits,holder:'김*진',at:kst()};box('okbox',`예금주 김*진 님 — 주문자와 같아요. 이 계좌로 환불할 수 있어요.`);log('MATCH')}
+      else if(r==='diff'){box('badbox','예금주가 이*수 님이라 주문자(김민진 님)와 달라요. 환불은 주문자 본인 명의 계좌로만 받을 수 있어요(정책 예시).');log('NAME_MISMATCH → 저장 막음');no.focus()}
+      else if(r==='none'){box('badbox',`${bank.value}에서 이 번호의 계좌를 찾지 못했어요. 은행과 번호를 다시 확인해 주세요.`);log('NOT_FOUND');no.focus()}
+      else if(r==='maint'){box('warnbox',`${bank.value} 점검 시간이라 지금은 확인할 수 없어요(예: 매일 23:30~00:30 KST, 은행마다 다름). 다른 은행 계좌를 쓰거나 잠시 뒤 다시 시도해 주세요.`);log('BANK_MAINTENANCE')}
+    }catch(e){
+      if(mine.signal.aborted){/* 입력 변경으로 취소: 조용히 */}
+      else{const retry=h('button',{type:'button',class:'btn ghost sm',text:'다시 확인'});retry.addEventListener('click',()=>chk.click());
+        box('warnbox','응답이 늦어 확인하지 못했어요. 입력한 계좌는 그대로 있어요.',retry);log(`${e&&e.name||'Timeout'} — 실패로 단정하지 않고 재시도 버튼`)}
+    }finally{if(ctrl===mine)ctrl=null;busy=false;chk.removeAttribute('aria-disabled');chk.textContent='예금주 확인';sync(false)}
+  });
+  $('#refForm').addEventListener('submit',e=>{e.preventDefault();
+    if(!isV()){log('저장 시도 — 확인 전이라 막고 확인 버튼으로 포커스');box('warnbox','먼저 예금주 확인을 눌러 주세요.');chk.focus();return}
+    $('#refSaved').textContent=`${verified.bank} ****${verified.digits.slice(-4)} · 예금주 ${verified.holder} · 확인 ${verified.at} KST`;
+    box('okbox','환불 계좌를 저장했어요. 48,000원이 영업일 기준 1~3일 안에 들어와요(예시).');log('저장 — 화면엔 끝 4자리만')});
+  sync(false);
+}
+
+/* ================= 3. field-sizing ================= */
+{
+  const log=logger($('#fsLog'));
+  const native=window.CSS&&CSS.supports('field-sizing','content');
+  $('#fsSupport').textContent=native?'✓ 이 브라우저는 field-sizing 지원':'✕ 미지원 — content 모드는 JS 폴백으로 동작';
+  const area=$('#fsArea'),fsRoot=$('#fsRoot');let useJs=!native;
+  const grow=()=>{if(!useJs)return;area.style.height='auto';area.style.height=area.scrollHeight+2+'px'};
+  const meter=()=>{$('#fsAreaMeter').textContent=`높이: ${Math.round(area.getBoundingClientRect().height)}px · ${area.scrollHeight>area.clientHeight+1?'스크롤 생김(최대 도달)':'스크롤 없음'}`};
+  function mode(v){
+    fsRoot.classList.toggle('fs-on',v==='content'&&native);
+    useJs=(v==='js')||(v==='content'&&!native);
+    area.style.height='';if(useJs)grow();
+    if(v==='fixed')area.style.height='';
+    log(v==='fixed'?'fixed: rows=2 고정 — 길어지면 바로 스크롤':v==='js'?'JS 폴백: input마다 scrollHeight로 높이 재설정(리플로우 발생)':'content: CSS가 내용에 맞춰 크기 결정');
+    requestAnimationFrame(meter)}
+  seg('fsMode',mode);
+  area.addEventListener('input',()=>{grow();meter()});
+  $('#fsDay').addEventListener('input',e=>{const el=e.target,d=el.value.normalize('NFKC').replace(/\D/g,'').slice(0,2);if(el.value!==d)el.value=d;
+    const n=+d;if(d&&(n<1||n>28))log(`${d}일은 없을 수도 있는 날짜 — 1~28일만 (예시 규칙)`)});
+  $('#fsBank').addEventListener('change',e=>log(`select 너비가 '${e.target.value}' 길이에 맞게 바뀜`));
+  let longPh=false;$('#fsPhBtn').addEventListener('click',()=>{longPh=!longPh;const el=$('#fsPh');
+    el.placeholder=longPh?'가맹점명, 사업자번호, 대표자명으로 검색할 수 있어요':'가맹점명';
+    $('#fsPhBtn').textContent=longPh?'짧은 placeholder로 되돌리기':'긴 placeholder로 바꾸기';
+    log(longPh?'비어 있으면 placeholder가 내용 취급 → 칸이 넓어짐. 안내는 placeholder 말고 hint로':'짧은 placeholder 복구')});
+  mode('content');
+}
+})();
+</script>
+</body>
+</html>
