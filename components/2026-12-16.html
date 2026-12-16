@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Design Inspiration Daily — 2026-12-16 (수)</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--surface-2:#f0f2f5;--text:#14181f;--muted:#5b6472;--border:#d9dee6;--brand:#4f46e5;--brand-ink:#fff;--brand-soft:#eef0fe;--ok:#15803d;--ok-soft:#e3f5e9;--warn:#92400e;--warn-soft:#fdf3e3;--bad:#b91c1c;--bad-soft:#fdecec;--info:#1d4ed8;--info-soft:#e6efff;--ring:#2563eb;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06);--mark:#fde68a;--mark-ink:#111}
+[data-theme="dark"]{--bg:#0b0e13;--surface:#141922;--surface-2:#1b212c;--text:#e7ebf2;--muted:#9aa4b2;--border:#2f3846;--brand:#8b8cf9;--brand-ink:#0b0e13;--brand-soft:#20233a;--ok:#34d399;--ok-soft:#123024;--warn:#fbbf24;--warn-soft:#2b2210;--bad:#f87171;--bad-soft:#2d1515;--info:#93c5fd;--info-soft:#15223a;--ring:#60a5fa;--shadow:none;--mark:#a16207;--mark-ink:#fff}
+html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all}
+.wrap{max-width:980px;margin:0 auto;padding:26px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+header.top h1{font-size:1.4rem;margin:0 0 4px}.date{color:var(--muted);font-size:.92rem}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.toggle{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+nav.toc a{text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.86rem}
+nav.toc a:hover{border-color:var(--brand);color:var(--brand)}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin:0 0 26px}
+h2{font-size:1.16rem;margin:0 0 6px;line-height:1.45;text-wrap:balance}
+h3{font-size:.95rem;margin:0 0 8px}
+p.lead{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+.demo{margin-top:14px;padding:18px;border:1px dashed var(--border);border-radius:12px;background:var(--surface-2)}
+.cap{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+.note{margin-top:16px;font-size:.85rem;color:var(--muted);background:var(--surface-2);border-left:3px solid var(--brand);border-radius:6px;padding:10px 12px}
+.note a{color:var(--brand)}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow:auto;font-size:.82rem;line-height:1.5;margin:12px 0 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.btn{cursor:pointer;font-weight:600;border-radius:10px;padding:9px 16px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:40px}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.ghost:hover{border-color:var(--brand)}
+.btn.sm{padding:5px 10px;font-size:.82rem;min-height:32px}
+.btn.icon{padding:4px 8px;min-height:32px;min-width:32px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{cursor:pointer;border:0;background:transparent;padding:6px 12px;font-size:.82rem;min-height:34px}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:34px}
+.ctl{display:flex;gap:8px;align-items:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap;margin-bottom:10px}
+.log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:10px;min-height:44px;max-height:140px;overflow:auto;color:var(--muted);white-space:pre-wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:6px;vertical-align:middle}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.ok{background:var(--ok-soft);color:var(--ok)}.tag.warn{background:var(--warn-soft);color:var(--warn)}.tag.info{background:var(--info-soft);color:var(--info)}
+input.f,select.f,textarea.f{width:100%;border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:7px 9px;min-height:36px}
+input.f:hover,textarea.f:hover{border-color:var(--muted)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ---------- 1. invoice ---------- */
+.inv{width:100%;border-collapse:collapse;font-size:.88rem}
+.inv th{font-size:.76rem;color:var(--muted);text-align:left;font-weight:600;padding:6px 6px;border-bottom:1px solid var(--border)}
+.inv td{padding:6px 6px;border-bottom:1px solid var(--border);vertical-align:middle}
+.inv td.amt{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.inv .c-name{width:30%}.inv .c-qty{width:10%}.inv .c-price{width:17%}.inv .c-tax{width:16%}
+.inv select.f{min-width:76px}
+.inv tr.free td.amt::after{content:" 면세";font-size:.7rem;color:var(--info);font-weight:700}
+.undo{display:flex;gap:10px;align-items:center;background:var(--toast-bg,#1f2430);color:#f3f5f9;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:.86rem}
+[data-theme=dark] .undo{background:#e9ecf3;color:#12161d}
+.undo button{cursor:pointer;background:transparent;border:1px solid currentColor;color:inherit;border-radius:8px;padding:3px 10px;font-weight:700}
+.sum dl{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:0;font-size:.9rem}
+.sum dt{color:var(--muted)}.sum dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.sum .total dt,.sum .total dd{font-weight:800;color:var(--text);font-size:1.05rem;border-top:1px solid var(--border);padding-top:6px;margin-top:2px}
+.diff{margin-top:10px;font-size:.84rem;border-radius:10px;padding:8px 10px}
+.diff.bad{background:var(--bad-soft);color:var(--bad)}.diff.ok{background:var(--ok-soft);color:var(--ok)}
+.payload{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#0d1117;color:#e6edf3;border-radius:10px;padding:10px 12px;margin-top:10px;white-space:pre}
+.row-new{animation:rowin .6s ease}
+@keyframes rowin{from{background:var(--brand-soft)}to{background:transparent}}
+@media (max-width:640px){.inv thead{display:none}.inv,.inv tbody,.inv tr,.inv td{display:block;width:100%}.inv tr{border:1px solid var(--border);border-radius:10px;padding:6px;margin-bottom:8px}.inv td{border:0}.inv td.amt{text-align:left}}
+
+/* ---------- 2. counter ---------- */
+.cnt-wrap{position:relative}
+.cnt{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:.82rem;margin-top:6px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cnt.near{color:var(--warn)}.cnt.over{color:var(--bad);font-weight:700}
+textarea.over{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.meter{height:4px;background:var(--border);border-radius:9px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:0;background:var(--brand);transition:width .15s}
+.meter.near i{background:var(--warn)}.meter.over i{background:var(--bad)}
+.err{color:var(--bad);font-size:.84rem;font-weight:600;margin:6px 0 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.preview{margin-top:10px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;font-size:.86rem;white-space:pre-wrap;min-height:40px}
+.bubble{background:var(--brand-soft);border-radius:14px 14px 14px 4px;padding:8px 10px;display:inline-block;max-width:100%}
+
+/* ---------- 3. escape ---------- */
+.ml{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
+.ml li{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:6px 10px;font-size:.88rem}
+.ml li.dim{opacity:.38}
+mark{background:var(--mark);color:var(--mark-ink);border-radius:3px;padding:0 1px}
+.pat{font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:6px 10px;margin-top:8px;overflow:auto;white-space:pre}
+.status{font-size:.84rem;margin-top:8px;border-radius:9px;padding:6px 10px}
+.status.bad{background:var(--bad-soft);color:var(--bad)}.status.ok{background:var(--ok-soft);color:var(--ok)}.status.warn{background:var(--warn-soft);color:var(--warn)}
+table.mini{border-collapse:collapse;font-size:.82rem;width:100%}
+table.mini th,table.mini td{border-bottom:1px solid var(--border);padding:4px 6px;text-align:left}
+table.mini code{word-break:break-all}
+
+/* embed */
+html.embed-mode body{background:transparent}
+html.embed-mode .wrap{max-width:none;padding:8px}
+html.embed-mode header.top,html.embed-mode nav.toc,html.embed-mode .footer{display:none}
+html.embed-mode section.card{display:none}
+html.embed-mode section.card.embed-show{display:block;box-shadow:none;border:0;padding:4px}
+html.embed-mode .embed-show p.lead,html.embed-mode .embed-show pre,html.embed-mode .embed-show .note,html.embed-mode .embed-show .long{display:none}
+html.embed-mode .embed-show h2{font-size:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>🎨 Design Inspiration Daily</h1>
+    <div class="date">2026-12-16 (수) · 결제·체크아웃 / 입력·폼 / 트렌드</div>
+  </div>
+  <button class="toggle" id="themeBtn" type="button" aria-pressed="false">다크 모드</button>
+</header>
+<nav class="toc" aria-label="오늘 항목">
+  <a href="#invoice">💳 결제 요청서 품목·부가세</a>
+  <a href="#counter">⌨️ 글자·바이트 카운터</a>
+  <a href="#escape">🌀 RegExp.escape</a>
+</nav>
+
+<!-- ============ 1. Invoice ============ -->
+<section class="card" id="invoice" aria-labelledby="h-inv">
+  <h2 id="h-inv">💳 결제 요청서 품목 입력 — 부가세 포함·별도는 보여주는 방식일 뿐 계산 규칙은 하나, 면세 품목은 따로 모으고, 반올림은 합계에서 한 번만, 지운 줄은 되돌릴 수 있게</h2>
+  <p class="lead">가맹점이 품목을 적어 결제 링크를 보내는 화면이다. 공급가액(부가세를 뺀 금액)·부가세·면세 금액이 PG(결제대행사)로 넘어가 영수증과 세금 신고에 쓰이므로, 화면 합계와 보내는 값이 1원도 어긋나면 안 된다. 단가 1,500원짜리 과세 품목 셋이 들어 있다. '포함' 상태에서 아래 비교 박스를 보면 줄마다 반올림한 부가세와 합계에서 한 번 반올림한 부가세가 1원 다르다.</p>
+  <div class="demo">
+    <div class="ctl">
+      <span id="modeLbl">단가 입력 기준</span>
+      <div class="seg" id="vatMode" role="group" aria-labelledby="modeLbl">
+        <button type="button" data-v="incl" aria-pressed="true">부가세 포함가</button>
+        <button type="button" data-v="excl" aria-pressed="false">부가세 별도가</button>
+      </div>
+    </div>
+    <div class="grid2" style="grid-template-columns:1.6fr 1fr">
+      <div class="panel">
+        <table class="inv" aria-describedby="invCap">
+          <caption class="sr-only">결제 요청 품목</caption>
+          <thead><tr><th class="c-name" scope="col">품목</th><th class="c-qty" scope="col">수량</th><th class="c-price" scope="col" id="thPrice">단가(포함)</th><th class="c-tax" scope="col">과세</th><th scope="col" class="num" id="thAmt">금액</th><th scope="col"><span class="sr-only">삭제</span></th></tr></thead>
+          <tbody id="invBody"></tbody>
+        </table>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <button class="btn ghost sm" type="button" id="addRow">+ 품목 추가</button>
+          <button class="btn ghost sm" type="button" id="oddRow">단가 1,234원 줄 넣기</button>
+        </div>
+        <div id="undoBar" class="undo" hidden><span id="undoMsg"></span><button type="button" id="undoBtn">되돌리기</button></div>
+        <p class="cap" id="invCap">단가는 입력하는 동안엔 숫자만 정리하고, 칸을 벗어날 때 콤마를 붙인다(커서가 튀지 않게). 수량은 1~999로 맞춘다.</p>
+      </div>
+      <div class="panel sum">
+        <h3>합계 <span class="sr-only">(바뀌면 잠시 뒤 읽어 줍니다)</span></h3>
+        <dl>
+          <dt>과세 공급가액</dt><dd id="sSupply">–</dd>
+          <dt>부가세</dt><dd id="sVat">–</dd>
+          <dt>면세 금액</dt><dd id="sFree">–</dd>
+          <div class="total" style="display:contents"><dt>결제 금액</dt><dd id="sTotal">–</dd></div>
+        </dl>
+        <div id="diffBox" class="diff"></div>
+        <div class="payload" id="payload" aria-label="PG로 보내는 값 예시"></div>
+        <p class="cap">필드 이름은 PG마다 다르다(예시). 세 값은 화면과 같은 함수에서 나와야 한다.</p>
+      </div>
+    </div>
+    <div class="sr-only" aria-live="polite" id="invLive"></div>
+  </div>
+  <pre><code>// 원 단위 정수만 다룬다. 반올림은 '과세 합계'에서 한 번.
+// 절사·반올림 중 무엇을 쓸지는 회사·PG 정책 — 서버와 같은 함수 하나를 공유한다.
+function calcInvoice(rows, mode /* 'incl' | 'excl' */) {
+  const sum = (tax) => rows.filter(r => r.tax === tax)
+                           .reduce((a, r) => a + r.qty * r.price, 0);
+  const taxable = sum('taxable'), free = sum('free');
+  let supply, vat;
+  if (mode === 'incl') { vat = Math.round(taxable / 11); supply = taxable - vat; }
+  else                 { supply = taxable; vat = Math.round(taxable / 10); }
+  return { supply, vat, free, total: supply + vat + free };
+}
+// ❌ rows.map(r => Math.round(r.qty * r.price / 11)) 를 더하면 줄 수만큼 오차가 쌓인다</code></pre>
+  <div class="note">면세(부가세가 붙지 않는 품목, 예: 도서·미가공 농산물)는 과세와 섞지 않고 따로 더한다. 공급가액 + 부가세 + 면세 = 결제 금액 이 등식이 화면에서도, 보내는 값에서도 늘 맞는지가 이 화면의 핵심이다.</div>
+</section>
+
+<!-- ============ 2. Counter ============ -->
+<section class="card" id="counter" aria-labelledby="h-cnt">
+  <h2 id="h-cnt">⌨️ 글자·바이트 카운터 — 한도를 넘어도 자르지 말고 보여주고, 남은 수는 화면엔 바로·낭독기엔 입력을 멈춘 뒤에, 문자 안내는 바이트로 세고 90바이트를 넘으면 LMS가 된다고 미리</h2>
+  <p class="lead">결제 링크와 함께 보낼 안내 문구 입력창이다. <code>maxlength</code>는 한도를 넘는 글자를 조용히 잘라 버린다. 긴 글을 붙여넣으면 뒷부분이 사라진 줄도 모른다. 아래 두 칸에 같은 문구를 붙여넣어 비교해 본다.</p>
+  <div class="demo">
+    <div class="chips" role="group" aria-label="예시 문구 넣기">
+      <button class="btn ghost sm" type="button" data-fill="short">짧은 안내</button>
+      <button class="btn ghost sm" type="button" data-fill="long">긴 안내(붙여넣기)</button>
+      <button class="btn ghost sm" type="button" data-fill="emoji">이모지 섞인 안내</button>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h3><span class="tag bad">나쁜 예</span>maxlength="40"</h3>
+        <label for="taBad" class="cap" style="display:block;margin:0 0 4px">안내 문구 (최대 40자)</label>
+        <textarea id="taBad" class="f" rows="5" maxlength="40"></textarea>
+        <div class="cnt"><span id="badCnt">0 / 40</span></div>
+        <p class="cap">넘는 부분은 경고 없이 잘린다. 낭독기 사용자는 잘렸는지 알 길이 없다.</p>
+      </div>
+      <div class="panel">
+        <h3><span class="tag ok">좋은 예</span>넘어도 받고, 숫자로 알리기</h3>
+        <div class="ctl" style="margin:0 0 6px">
+          <span id="unitLbl">세는 기준</span>
+          <div class="seg" id="unitSeg" role="group" aria-labelledby="unitLbl">
+            <button type="button" data-v="char" aria-pressed="false">글자 40자</button>
+            <button type="button" data-v="byte" aria-pressed="true">문자 바이트</button>
+          </div>
+        </div>
+        <label for="taGood" class="cap" style="display:block;margin:0 0 4px" id="taGoodLbl">안내 문구</label>
+        <textarea id="taGood" class="f" rows="5" aria-describedby="goodHint goodCnt goodErr"></textarea>
+        <div class="meter" id="goodMeter" aria-hidden="true"><i></i></div>
+        <div class="cnt" id="goodCntRow"><span id="goodCnt" aria-hidden="true"></span><span id="goodType"></span></div>
+        <p class="cap" id="goodHint">한글·전각 문자는 2바이트, 영문·숫자는 1바이트로 센다(발송사 기준과 다를 수 있는 근사치).</p>
+        <p class="err" id="goodErr" hidden></p>
+        <div class="sr-only" aria-live="polite" id="goodLive"></div>
+        <div style="margin-top:8px"><button class="btn sm" type="button" id="goodSubmit">저장</button></div>
+      </div>
+    </div>
+    <div class="preview" aria-label="받는 사람 화면 미리보기"><span class="bubble" id="bubble">(미리보기)</span></div>
+    <div class="log" id="cLog" aria-label="낭독기 안내 기록"></div>
+    <p class="cap">기록 칸은 낭독기에 실제로 전달된 문장이다. 한 글자마다가 아니라, 입력을 0.8초 멈췄을 때만 남은 수를 한 번 말한다.</p>
+  </div>
+  <pre><code>// 문자(SMS) 바이트 근사: ASCII 1, 그 외 2. 이모지는 EUC-KR에 없어 깨질 수 있음 → 따로 경고
+const smsBytes = (s) => [...s].reduce((n, ch) => n + (ch.codePointAt(0) &lt;= 0x7f ? 1 : 2), 0);
+const hasEmoji = (s) => /\p{Extended_Pictographic}/u.test(s);
+
+let t;
+textarea.addEventListener('input', () => {
+  renderCounter();                 // 눈에 보이는 숫자·막대는 즉시
+  clearTimeout(t);
+  t = setTimeout(() => live.textContent = remainingText(), 800); // 낭독기는 멈춘 뒤 한 번
+});
+// maxlength 대신: 넘으면 빨간 숫자 + 저장할 때 에러. 입력 자체는 막지 않는다.</code></pre>
+  <div class="note">글자 수는 <code>Intl.Segmenter</code>로 '보이는 글자' 단위로 센다(11/11 항목). 카운터 숫자 자체는 <code>aria-hidden</code>으로 두고, 낭독기용 문장은 따로 지연해서 넣는다. 매 글자 읽히면 타이핑 소리를 덮어 버리기 때문이다.</div>
+</section>
+
+<!-- ============ 3. RegExp.escape ============ -->
+<section class="card" id="escape" aria-labelledby="h-esc">
+  <h2 id="h-esc">🌀 RegExp.escape — 사용자가 친 글자로 정규식을 만들 땐 이스케이프를 직접 짜지 말고, 하이라이트는 mark를 DOM으로, g 플래그 정규식을 test()에 다시 쓰면 lastIndex가 남는다</h2>
+  <p class="lead">검색어 "카페(본점)"로 <code>new RegExp(q)</code>를 만들면 괄호가 그룹 문법으로 읽혀 에러가 나거나 엉뚱한 줄이 걸린다. <code>RegExp.escape(q)</code>는 정규식에서 특별한 뜻을 가진 글자를 모두 글자 그대로 바꿔 준다. MDN 기준 Baseline 2025(Chrome 136·Firefox 134·Safari 18.2)이다. 아래 칩을 눌러 세 방식을 비교해 본다.</p>
+  <div class="demo">
+    <div class="ctl">
+      <span id="escLbl">정규식 만드는 방식</span>
+      <div class="seg" id="escMode" role="group" aria-labelledby="escLbl">
+        <button type="button" data-v="raw" aria-pressed="false">그대로 new RegExp</button>
+        <button type="button" data-v="half" aria-pressed="false">직접 이스케이프(빠뜨림)</button>
+        <button type="button" data-v="escape" aria-pressed="true">RegExp.escape</button>
+      </div>
+    </div>
+    <label for="escQ" class="cap" style="display:block;margin:0 0 4px">가맹점 검색</label>
+    <input id="escQ" class="f" type="search" value="(본점)" autocomplete="off" aria-describedby="escStatus" />
+    <div class="chips" role="group" aria-label="검색어 예시">
+      <button class="btn ghost sm" type="button" data-q="(본점)">(본점)</button>
+      <button class="btn ghost sm" type="button" data-q="1.5L">1.5L</button>
+      <button class="btn ghost sm" type="button" data-q="C++">C++</button>
+      <button class="btn ghost sm" type="button" data-q="[이벤트]">[이벤트]</button>
+      <button class="btn ghost sm" type="button" data-q="$5">$5</button>
+      <button class="btn ghost sm" type="button" data-q=".">.</button>
+    </div>
+    <div class="pat" id="escPat" aria-label="만들어진 정규식"></div>
+    <div class="status" id="escStatus" role="status"></div>
+    <ul class="ml" id="escList" aria-label="가맹점 목록"></ul>
+    <div class="grid2 long" style="margin-top:14px">
+      <div class="panel">
+        <h3>RegExp.escape 실제 출력</h3>
+        <table class="mini"><thead><tr><th scope="col">입력</th><th scope="col">출력</th></tr></thead><tbody id="escTable"></tbody></table>
+        <p class="cap">첫 글자가 영문·숫자면 <code>\x31</code>처럼 바뀐다. 앞에 <code>\1</code> 같은 걸 이어 붙여도 '\11'로 합쳐 읽히지 않게 하려는 것이다.</p>
+      </div>
+      <div class="panel">
+        <h3>lastIndex 함정</h3>
+        <p class="cap" style="margin-top:0">같은 <code>/카드/g</code> 객체로 "카드 결제"를 세 번 test() 한다.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost sm" type="button" id="liBad">g 붙인 채 3번</button><button class="btn ghost sm" type="button" id="liGood">g 없이 3번</button></div>
+        <div class="log" id="liLog" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <pre><code>// 지원 안 되는 브라우저용 폴백까지 한 줄로
+const escapeRe = RegExp.escape ?? ((s) => s.replace(/[\\^$.*+?()[\]{}|/-]/g, '\\$&amp;'));
+
+function highlight(el, text, q) {
+  el.replaceChildren();                       // innerHTML 금지: 가맹점명에 &lt;b&gt; 가 들어올 수도
+  if (!q) return el.append(text);
+  const re = new RegExp(escapeRe(q), 'gi');   // matchAll 용으로만 g 사용
+  let last = 0;
+  for (const m of text.matchAll(re)) {
+    el.append(text.slice(last, m.index), Object.assign(document.createElement('mark'), { textContent: m[0] }));
+    last = m.index + m[0].length;
+  }
+  el.append(text.slice(last));
+}
+// 걸러내기는 g 없는 정규식으로: const hit = new RegExp(escapeRe(q), 'i'); list.filter(s =&gt; hit.test(s))</code></pre>
+  <div class="note">폴백 정규식은 하이픈(<code>-</code>)과 슬래시(<code>/</code>)까지 넣어 둔다. 하이픈은 <code>[...]</code> 안에 끼워 넣을 때 범위로 읽히고, 슬래시는 정규식 문자열을 소스 코드로 출력할 때 문제가 된다. 네이티브 <code>RegExp.escape</code>는 공백·쉼표 같은 글자까지 더 넓게 이스케이프하므로 결과 문자열이 폴백과 똑같지는 않지만, 만들어진 정규식이 찾는 대상은 같다.</div>
+</section>
+
+<div class="footer">Design Inspiration Daily · 2026-12-16 (수) · self-contained · ?embed=invoice|counter|escape · ?theme=dark</div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const root=document.documentElement, qs=new URLSearchParams(location.search);
+const setTheme=t=>{root.setAttribute('data-theme',t);const b=$('#themeBtn');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'라이트 모드':'다크 모드'};
+setTheme(qs.get('theme')==='dark'||(!qs.get('theme')&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+$('#themeBtn').addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+const emb=qs.get('embed');
+if(emb&&document.getElementById(emb)){root.classList.add('embed-mode');document.getElementById(emb).classList.add('embed-show')}
+function seg(id,cb){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb(b.dataset.v)});return{get:()=>g.querySelector('[aria-pressed=true]').dataset.v}}
+const kst=()=>new Date().toLocaleTimeString('en-GB',{hourCycle:'h23',timeZone:'Asia/Seoul'});
+const logger=el=>t=>{el.textContent=`[${kst()}] ${t}\n`+el.textContent};
+const won=n=>new Intl.NumberFormat('ko-KR').format(n)+'원';
+const h=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+
+/* ===== 1. invoice ===== */
+let uid=0;
+let rows=[
+  {id:++uid,name:'드립백 에티오피아',qty:1,price:1500,tax:'taxable'},
+  {id:++uid,name:'드립백 콜롬비아',qty:1,price:1500,tax:'taxable'},
+  {id:++uid,name:'드립백 케냐',qty:1,price:1500,tax:'taxable'},
+  {id:++uid,name:'원두 핸드북(도서)',qty:1,price:15000,tax:'free'},
+];
+let mode='incl', removed=null, undoTimer=null, liveTimer=null;
+const body=$('#invBody');
+function calc(){
+  const sum=t=>rows.filter(r=>r.tax===t).reduce((a,r)=>a+r.qty*r.price,0);
+  const taxable=sum('taxable'),free=sum('free');
+  let supply,vat;
+  if(mode==='incl'){vat=Math.round(taxable/11);supply=taxable-vat}else{supply=taxable;vat=Math.round(taxable/10)}
+  const perLine=rows.filter(r=>r.tax==='taxable').reduce((a,r)=>a+Math.round(r.qty*r.price/(mode==='incl'?11:10)),0);
+  return {supply,vat,free,total:supply+vat+free,perLine};
+}
+function renderSum(announce=true){
+  const c=calc();
+  $('#sSupply').textContent=won(c.supply);$('#sVat').textContent=won(c.vat);$('#sFree').textContent=won(c.free);$('#sTotal').textContent=won(c.total);
+  const d=$('#diffBox');
+  if(c.perLine!==c.vat){d.className='diff bad';d.textContent=`줄마다 반올림하면 부가세 ${won(c.perLine)} — 합계 기준 ${won(c.vat)}과 ${Math.abs(c.perLine-c.vat)}원 차이. 영수증과 정산이 어긋난다.`}
+  else{d.className='diff ok';d.textContent=`지금은 줄마다 반올림해도 ${won(c.vat)}로 같다. 단가가 11(별도면 10)로 나눠떨어지지 않는 줄을 넣어 보면 달라진다.`}
+  $('#payload').textContent=JSON.stringify({amount:c.total,taxFreeAmount:c.free,vat:c.vat,suppliedAmount:c.supply},null,2);
+  $('#thPrice').textContent=mode==='incl'?'단가(포함)':'단가(별도)';
+  $('#thAmt').textContent=mode==='incl'?'금액(포함)':'공급가액';
+  if(announce){clearTimeout(liveTimer);liveTimer=setTimeout(()=>{$('#invLive').textContent=`결제 금액 ${won(c.total)}, 부가세 ${won(c.vat)}`},700)}
+}
+function rowEl(r,i){
+  const tr=h('tr',{className:r.tax==='free'?'free':''});tr.dataset.id=r.id;
+  const n=i+1;
+  const name=h('input',{className:'f',value:r.name,type:'text'});name.setAttribute('aria-label',`${n}번째 줄 품목명`);
+  name.addEventListener('input',()=>{r.name=name.value;del.setAttribute('aria-label',`${r.name||n+'번째 줄'} 삭제`)});
+  const qty=h('input',{className:'f num',value:String(r.qty),type:'text',inputMode:'numeric',autocomplete:'off'});qty.setAttribute('aria-label',`${n}번째 줄 수량`);
+  qty.addEventListener('input',()=>{qty.value=qty.value.replace(/\D/g,'').slice(0,3);r.qty=Math.max(0,+qty.value||0);amt.textContent=won(r.qty*r.price);renderSum()});
+  qty.addEventListener('blur',()=>{r.qty=Math.min(999,Math.max(1,+qty.value||1));qty.value=String(r.qty);amt.textContent=won(r.qty*r.price);renderSum()});
+  const price=h('input',{className:'f num',value:r.price.toLocaleString('ko-KR'),type:'text',inputMode:'numeric',autocomplete:'off'});price.setAttribute('aria-label',`${n}번째 줄 단가, 원`);
+  price.addEventListener('focus',()=>{price.value=String(r.price||'')});
+  price.addEventListener('input',()=>{price.value=price.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,9);r.price=+price.value||0;amt.textContent=won(r.qty*r.price);renderSum()});
+  price.addEventListener('blur',()=>{price.value=r.price.toLocaleString('ko-KR')});
+  const tax=h('select',{className:'f'},h('option',{value:'taxable',textContent:'과세'}),h('option',{value:'free',textContent:'면세'}));tax.value=r.tax;tax.setAttribute('aria-label',`${n}번째 줄 과세 구분`);
+  tax.addEventListener('change',()=>{r.tax=tax.value;tr.className=r.tax==='free'?'free':'';renderSum()});
+  const amt=h('td',{className:'amt',textContent:won(r.qty*r.price)});
+  const del=h('button',{className:'btn ghost icon',type:'button',textContent:'✕'});del.setAttribute('aria-label',`${r.name} 삭제`);
+  del.addEventListener('click',()=>removeRow(r.id));
+  tr.append(h('td',{},name),h('td',{},qty),h('td',{},price),h('td',{},tax),amt,h('td',{},del));
+  return tr;
+}
+function renderRows(){body.replaceChildren(...rows.map(rowEl));renderSum(false)}
+function removeRow(id){
+  const idx=rows.findIndex(r=>r.id===id);const [r]=rows.splice(idx,1);
+  removed={r,idx};renderRows();renderSum();
+  $('#undoMsg').textContent=`'${r.name||'이름 없는 품목'}' 줄을 지웠어요.`;$('#undoBar').hidden=false;
+  const next=body.querySelectorAll('tr')[Math.min(idx,rows.length-1)];
+  (next?next.querySelector('button'):$('#addRow')).focus();
+  $('#invLive').textContent=`${r.name} 삭제됨. 되돌리기 버튼이 있습니다.`;
+  clearTimeout(undoTimer);undoTimer=setTimeout(()=>{if(!$('#undoBar').contains(document.activeElement)){$('#undoBar').hidden=true;removed=null}},8000);
+}
+$('#undoBtn').addEventListener('click',()=>{if(!removed)return;rows.splice(removed.idx,0,removed.r);const id=removed.r.id;removed=null;$('#undoBar').hidden=true;renderRows();renderSum();const tr=body.querySelector(`tr[data-id="${id}"]`);tr.classList.add('row-new');tr.querySelector('input').focus();$('#invLive').textContent='되돌렸어요.'});
+function addRow(r){rows.push(r);renderRows();renderSum();const tr=body.lastElementChild;tr.classList.add('row-new');tr.querySelector('input').focus()}
+$('#addRow').addEventListener('click',()=>addRow({id:++uid,name:'',qty:1,price:0,tax:'taxable'}));
+$('#oddRow').addEventListener('click',()=>addRow({id:++uid,name:'샘플 1,234원',qty:1,price:1234,tax:'taxable'}));
+seg('vatMode',v=>{mode=v;renderRows();renderSum()});
+renderRows();
+
+/* ===== 2. counter ===== */
+const texts={
+  short:'홍길동님, 12월 이용료 결제 링크입니다.',
+  long:'홍길동님 안녕하세요. 페이서블 상점입니다. 12월 정기 이용료 33,000원 결제 링크를 보내드립니다. 링크는 12월 23일 23:59까지 유효하며, 기한이 지나면 새 링크를 요청해 주세요. 문의는 02-000-0000.',
+  emoji:'홍길동님 🎄 12월 이용료 결제 링크예요! 기한: 12/23 ✅'
+};
+const taBad=$('#taBad'),taGood=$('#taGood'),clog=logger($('#cLog'));
+const seger=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter('ko',{granularity:'grapheme'}):null;
+const chars=s=>seger?[...seger.segment(s)].length:[...s].length;
+const smsBytes=s=>[...s].reduce((n,ch)=>n+(ch.codePointAt(0)<=0x7f?1:2),0);
+const hasEmoji=s=>/\p{Extended_Pictographic}/u.test(s);
+let unit='byte',liveT=null;
+const unitSeg=seg('unitSeg',v=>{unit=v;renderGood(true)});
+function info(){
+  const s=taGood.value;
+  if(unit==='char'){const n=chars(s),max=40;return{n,max,label:'자',type:''}}
+  const n=smsBytes(s);
+  if(n<=90)return{n,max:90,label:'바이트',type:'SMS'};
+  return{n,max:2000,label:'바이트',type:'LMS',switched:true};
+}
+function remainText(i){
+  const left=i.max-i.n;
+  if(left<0)return `${-left}${i.label} 넘었습니다.`;
+  return `${left}${i.label} 남았습니다.`+(i.switched?' 90바이트를 넘어 LMS로 발송됩니다.':'');
+}
+function renderGood(announceNow){
+  const i=info();const left=i.max-i.n;const ratio=i.n/i.max;
+  const row=$('#goodCntRow'),m=$('#goodMeter');
+  const cls=left<0?'over':ratio>=.8?'near':'';
+  row.className='cnt '+cls;m.className='meter '+cls;m.firstElementChild.style.width=Math.min(100,ratio*100)+'%';
+  $('#goodCnt').textContent=left<0?`${-left}${i.label} 초과 (${i.n.toLocaleString()} / ${i.max.toLocaleString()})`:`${i.n.toLocaleString()} / ${i.max.toLocaleString()}${i.label}`;
+  const t=$('#goodType');t.replaceChildren();
+  if(i.type){t.append(h('span',{className:'tag '+(i.switched?'warn':'info'),textContent:i.type}))}
+  if(i.switched)t.append('90바이트 초과 → 장문으로 발송(요금 다를 수 있음)');
+  if(unit==='byte'&&hasEmoji(taGood.value))t.append(h('span',{className:'tag bad',textContent:'이모지'}),'문자에서 깨질 수 있음');
+  taGood.classList.toggle('over',left<0);
+  if(left>=0&&!$('#goodErr').hidden){$('#goodErr').hidden=true;taGood.removeAttribute('aria-invalid')}
+  $('#bubble').textContent=taGood.value||'(미리보기)';
+  clearTimeout(liveT);
+  const say=()=>{const msg=remainText(info());$('#goodLive').textContent=msg;clog('낭독: '+msg)};
+  if(announceNow)say();else liveT=setTimeout(say,800);
+}
+taGood.addEventListener('input',()=>renderGood(false));
+taBad.addEventListener('input',()=>{$('#badCnt').textContent=`${taBad.value.length} / 40`});
+document.querySelectorAll('[data-fill]').forEach(b=>b.addEventListener('click',()=>{
+  const s=texts[b.dataset.fill];
+  taBad.value=s.slice(0,40);$('#badCnt').textContent=`${taBad.value.length} / 40`+(s.length>40?` — 원문 ${s.length}자 중 ${s.length-40}자 사라짐`:'');
+  taGood.value=s;renderGood(true);
+}));
+$('#goodSubmit').addEventListener('click',()=>{
+  const i=info();const e=$('#goodErr');
+  if(i.n>i.max){e.textContent=`안내 문구가 ${i.n-i.max}${i.label} 깁니다. 줄여 주세요.`;e.hidden=false;taGood.setAttribute('aria-invalid','true');taGood.focus();clog('저장 막힘: '+e.textContent)}
+  else{e.hidden=true;taGood.removeAttribute('aria-invalid');clog(`저장됨 (${i.n}${i.label}${i.type?', '+i.type:''})`)}
+});
+taGood.value=texts.short;renderGood(false);
+
+/* ===== 3. escape ===== */
+const merchants=['카페(본점)','카페 본점','A+B 마트','1.5L 생수 도매','1-5L 소분 상회','C++ 스터디카페','[이벤트] 연말 할인','이벤트 홀','$5 샵','5달러 샵','가맹점*특가','a.b 커피'];
+const nativeEsc=typeof RegExp.escape==='function';
+const fallbackEsc=s=>s.replace(/[\\^$.*+?()[\]{}|/-]/g,'\\$&');
+const escapeRe=nativeEsc?RegExp.escape:fallbackEsc;
+const halfEsc=s=>s.replace(/[.*+?]/g,'\\$&'); // + ( ) [ ] $ 를 빠뜨린 흔한 실수
+let emode='escape';
+const escSeg=seg('escMode',v=>{emode=v;renderEsc()});
+function build(q){
+  const src=emode==='raw'?q:emode==='half'?halfEsc(q):escapeRe(q);
+  return {src,re:new RegExp(src,'gi')};
+}
+function hl(el,text,re){
+  el.replaceChildren();let last=0;
+  for(const m of text.matchAll(re)){if(m[0]==='')break;el.append(text.slice(last,m.index),h('mark',{textContent:m[0]}));last=m.index+m[0].length}
+  el.append(text.slice(last));
+}
+function renderEsc(){
+  const q=$('#escQ').value;const list=$('#escList');const st=$('#escStatus');
+  list.replaceChildren();
+  if(!q){$('#escPat').textContent='(검색어 없음)';st.className='status';st.textContent=`전체 ${merchants.length}곳`;merchants.forEach(m=>list.append(h('li',{textContent:m})));return}
+  let b;
+  try{b=build(q)}catch(err){
+    $('#escPat').textContent='new RegExp('+JSON.stringify(emode==='half'?halfEsc(q):q)+', "gi")';
+    st.className='status bad';st.textContent='SyntaxError: '+err.message.replace(/^Invalid regular expression: /,'')+' — 검색창이 통째로 멈춘다.';
+    merchants.forEach(m=>list.append(h('li',{textContent:m,className:'dim'})));return;
+  }
+  $('#escPat').textContent='/'+b.src+'/gi';
+  const exact=merchants.filter(m=>m.toLowerCase().includes(q.toLowerCase()));
+  let n=0;const hits=[];
+  merchants.forEach(m=>{const li=h('li');const hit=new RegExp(b.src,'i').test(m);if(hit){n++;hits.push(m);hl(li,m,b.re)}else{li.textContent=m;li.className='dim'}list.append(li)});
+  const wrong=hits.filter(x=>!exact.includes(x)),miss=exact.filter(x=>!hits.includes(x));
+  if(!wrong.length&&!miss.length){st.className='status ok';st.textContent=`${n}곳 일치 — 글자 그대로 찾았다.`+(emode==='escape'&&!nativeEsc?' (이 브라우저는 폴백 사용)':'')}
+  else{st.className='status warn';st.textContent=`${n}곳 일치 — 하지만 `+(wrong.length?`엉뚱하게 걸림: ${wrong.join(', ')}`:'')+(wrong.length&&miss.length?' / ':'')+(miss.length?`놓침: ${miss.join(', ')}`:'')}
+}
+$('#escQ').addEventListener('input',renderEsc);
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{$('#escQ').value=b.dataset.q;renderEsc()}));
+renderEsc();
+const tb=$('#escTable');
+['카페(본점)','1.5L','a-b','$5 샵'].forEach(s=>{tb.append(h('tr',{},h('td',{},h('code',{textContent:s})),h('td',{},h('code',{textContent:nativeEsc?RegExp.escape(s):fallbackEsc(s)+'  (폴백)'}))))});
+const lil=logger($('#liLog'));
+$('#liBad').addEventListener('click',()=>{const re=/카드/g;const r=[1,2,3].map(()=>{const v=re.test('카드 결제');return `${v}(lastIndex=${re.lastIndex})`});lil('g 있음: '+r.join(', ')+' ← 두 번째가 false')});
+$('#liGood').addEventListener('click',()=>{const re=/카드/;const r=[1,2,3].map(()=>re.test('카드 결제'));lil('g 없음: '+r.join(', '))});
+})();
+</script>
+</body>
+</html>
