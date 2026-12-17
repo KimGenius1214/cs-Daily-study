@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Design Inspiration Daily — 2026-12-17 (목)</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--surface-2:#f0f2f5;--text:#14181f;--muted:#5b6472;--border:#d9dee6;--brand:#4f46e5;--brand-ink:#fff;--brand-soft:#eef0fe;--ok:#15803d;--ok-soft:#e3f5e9;--warn:#92400e;--warn-soft:#fdf3e3;--bad:#b91c1c;--bad-soft:#fdecec;--info:#1d4ed8;--info-soft:#e6efff;--ring:#2563eb;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06)}
+[data-theme="dark"]{--bg:#0b0e13;--surface:#141922;--surface-2:#1b212c;--text:#e7ebf2;--muted:#9aa4b2;--border:#2f3846;--brand:#8b8cf9;--brand-ink:#0b0e13;--brand-soft:#20233a;--ok:#34d399;--ok-soft:#123024;--warn:#fbbf24;--warn-soft:#2b2210;--bad:#f87171;--bad-soft:#2d1515;--info:#93c5fd;--info-soft:#15223a;--ring:#60a5fa;--shadow:none}
+html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+header.top h1{font-size:1.4rem;margin:0 0 4px}.date{color:var(--muted);font-size:.92rem}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.toggle{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+nav.toc a{text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.86rem}
+nav.toc a:hover{border-color:var(--brand);color:var(--brand)}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin:0 0 26px}
+h2{font-size:1.16rem;margin:0 0 6px;line-height:1.45;text-wrap:balance}
+h3{font-size:.95rem;margin:0 0 8px}
+p.lead{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+.demo{margin-top:14px;padding:18px;border:1px dashed var(--border);border-radius:12px;background:var(--surface-2)}
+.cap{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+.note{margin-top:16px;font-size:.85rem;color:var(--muted);background:var(--surface-2);border-left:3px solid var(--brand);border-radius:6px;padding:10px 12px}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow:auto;font-size:.82rem;line-height:1.5;margin:12px 0 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.btn{cursor:pointer;font-weight:600;border-radius:10px;padding:9px 16px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:40px}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.ghost:hover{border-color:var(--brand)}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.sm{padding:5px 10px;font-size:.82rem;min-height:32px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{cursor:pointer;border:0;background:transparent;padding:6px 12px;font-size:.82rem;min-height:34px}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:34px}
+.ctl{display:flex;gap:8px;align-items:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap;margin-bottom:10px}
+.log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:10px;min-height:44px;max-height:150px;overflow:auto;color:var(--muted);white-space:pre-wrap}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+@media (max-width:780px){.grid2{grid-template-columns:1fr}}
+.badge{display:inline-block;font-size:.7rem;font-weight:700;border-radius:999px;padding:1px 8px;line-height:1.6;white-space:nowrap}
+.badge.live{background:var(--ok-soft);color:var(--ok)}
+.badge.test{background:var(--warn-soft);color:var(--warn)}
+
+/* ---------- 1. switcher ---------- */
+.app{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:visible;position:relative}
+.app .bar{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--border);position:relative}
+.app .logo{font-weight:800;font-size:.9rem;color:var(--brand)}
+.app.testenv .bar{background:repeating-linear-gradient(135deg,var(--warn-soft) 0 12px,var(--surface) 12px 24px)}
+.testflag{font-size:.75rem;font-weight:700;color:var(--warn);margin-left:auto}
+.sw-btn{cursor:pointer;display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);border-radius:10px;padding:5px 10px;min-height:40px;max-width:100%;text-align:left}
+.sw-btn:hover{border-color:var(--brand)}
+.sw-btn .nm{font-weight:700;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+.sw-btn .sub{display:block;font-size:.72rem;color:var(--muted);font-weight:400}
+.avatar{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:.78rem;font-weight:800;color:#fff}
+.sw-pop{position:absolute;top:calc(100% + 4px);left:8px;z-index:20;width:min(340px,calc(100% - 16px));background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:10px}
+.sw-pop input[type=search]{width:100%;border:1px solid var(--border);border-radius:9px;padding:8px 10px;background:var(--surface-2)}
+.sw-pop .grp{font-size:.72rem;color:var(--muted);font-weight:700;margin:10px 4px 4px}
+.sw-pop ul{list-style:none;margin:0;padding:0;max-height:220px;overflow:auto}
+.sw-pop li button{cursor:pointer;width:100%;display:flex;gap:8px;align-items:center;border:0;background:transparent;border-radius:8px;padding:6px 8px;text-align:left;min-height:40px}
+.sw-pop li button:hover,.sw-pop li button:focus-visible{background:var(--brand-soft)}
+.sw-pop li button[aria-current=true]{font-weight:700}
+.sw-pop li .chk{margin-left:auto;font-size:.75rem;color:var(--brand);font-weight:700}
+.sw-pop .meta{font-size:.72rem;color:var(--muted);display:block;font-weight:400}
+.sw-pop .confirm{background:var(--warn-soft);color:var(--warn);border-radius:9px;padding:10px;font-size:.85rem}
+.sw-pop .confirm .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.sw-empty{font-size:.84rem;color:var(--muted);padding:8px}
+.url{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--surface-2);border-bottom:1px solid var(--border);padding:5px 10px;color:var(--muted);overflow:auto;white-space:nowrap}
+.page{padding:12px 14px;min-height:150px}
+.page h3{margin:0 0 8px;font-size:1rem}
+.page h3:focus{outline:none}.page h3:focus-visible{outline:3px solid var(--ring)}
+.page table{width:100%;border-collapse:collapse;font-size:.84rem}
+.page td{border-bottom:1px solid var(--border);padding:4px 6px}
+.page td.n{text-align:right;font-variant-numeric:tabular-nums}
+.page label{display:block;font-size:.82rem;color:var(--muted);margin-top:6px}
+.page input[type=text]{width:100%;border:1px solid var(--border);border-radius:8px;padding:7px 9px;background:var(--surface)}
+.dirty{font-size:.76rem;color:var(--warn);font-weight:700}
+.tabb{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.tabb .tt{font-size:.75rem;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--border);display:flex;gap:6px;align-items:center}
+.tabb .body{padding:10px 12px;font-size:.86rem}
+.tabb .body.blocked{opacity:.45}
+.alert{border-radius:9px;padding:8px 10px;font-size:.83rem;margin:8px 12px 0}
+.alert.info{background:var(--info-soft);color:var(--info)}
+.alert.bad{background:var(--bad-soft);color:var(--bad)}
+.alert .btn{margin-top:6px}
+.toast{position:absolute;right:10px;bottom:10px;background:#1f2430;color:#f3f5f9;border-radius:10px;padding:7px 12px;font-size:.82rem;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+[data-theme=dark] .toast{background:#e9ecf3;color:#12161d}
+
+/* ---------- 2. audit ---------- */
+.aud{list-style:none;margin:0;padding:0}
+.aud .day{font-size:.78rem;font-weight:800;color:var(--muted);margin:14px 0 6px;padding-left:2px}
+.aud .day:first-child{margin-top:0}
+.ev{display:grid;grid-template-columns:34px 1fr;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.ev .who{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:800;color:#fff}
+.who.person{background:#6366f1}.who.system{background:#64748b;border-radius:8px}.who.api{background:#0e7490;border-radius:8px}
+.ev .line{font-size:.88rem}
+.ev .line b{font-weight:700}
+.kind{font-size:.68rem;font-weight:700;border:1px solid var(--border);border-radius:999px;padding:0 7px;color:var(--muted);margin-left:4px;white-space:nowrap}
+.ev time{display:block;font-size:.76rem;color:var(--muted);font-variant-numeric:tabular-nums}
+dl.chg{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:8px 0 0;font-size:.84rem}
+dl.chg dt{color:var(--muted)}
+dl.chg dd{margin:0;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+del,ins{text-decoration:none;border-radius:6px;padding:0 6px;font-variant-numeric:tabular-nums}
+del{background:var(--bad-soft);color:var(--bad)}
+ins{background:var(--ok-soft);color:var(--ok)}
+del .lbl,ins .lbl{font-size:.68rem;font-weight:700;opacity:.8;margin-right:3px}
+.arrow{color:var(--muted)}
+.reason{font-size:.8rem;color:var(--muted);margin-top:4px}
+.mask-note{font-size:.72rem;color:var(--muted)}
+.grp-h{cursor:pointer;width:100%;text-align:left;border:0;background:transparent;padding:0;display:block}
+.grp-h .chev{display:inline-block;transition:transform .15s;color:var(--muted);margin-right:4px}
+.grp-h[aria-expanded=true] .chev{transform:rotate(90deg)}
+.fchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.fchips span{font-size:.72rem;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:0 8px}
+.sub-evs{margin-top:8px;border-left:2px solid var(--border);padding-left:10px}
+.sub-evs .si{padding:6px 0;border-bottom:1px dashed var(--border)}
+.sub-evs .si:last-child{border-bottom:0}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:.88rem;background:var(--surface);border:1px dashed var(--border);border-radius:12px}
+
+/* ---------- 3. bycopy ---------- */
+.bc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.bc-grid{grid-template-columns:1fr}}
+.bc-panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.bc-panel h3{font-size:.86rem;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.bc-panel h3 small{font-weight:400;color:var(--muted)}
+table.bt{width:100%;border-collapse:collapse;font-size:.84rem}
+table.bt th,table.bt td{border-bottom:1px solid var(--border);padding:4px 6px;text-align:left}
+table.bt td.n{text-align:right;font-variant-numeric:tabular-nums}
+table.bt tr.chg td{background:var(--warn-soft)}
+.stale{margin-top:10px;border-radius:10px;padding:8px 10px;font-size:.85rem}
+.stale.bad{background:var(--bad-soft);color:var(--bad)}.stale.ok{background:var(--ok-soft);color:var(--ok)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.rc{font-variant-numeric:tabular-nums;font-weight:700}
+.support{font-size:.78rem;color:var(--muted);margin-top:6px}
+
+/* embed */
+html.embed-mode body{background:transparent}
+html.embed-mode .wrap{max-width:none;padding:8px}
+html.embed-mode header.top,html.embed-mode nav.toc,html.embed-mode .footer{display:none}
+html.embed-mode section.card{display:none}
+html.embed-mode section.card.embed-show{display:block;box-shadow:none;border:0;padding:4px}
+html.embed-mode .embed-show p.lead,html.embed-mode .embed-show pre,html.embed-mode .embed-show .note,html.embed-mode .embed-show .long{display:none}
+html.embed-mode .embed-show h2{font-size:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>🎨 Design Inspiration Daily</h1>
+    <div class="date">2026-12-17 (목) · 내비게이션 / 카드·리스트 / 트렌드</div>
+  </div>
+  <button class="toggle" id="themeBtn" type="button" aria-pressed="false">다크 모드</button>
+</header>
+<nav class="toc" aria-label="오늘 항목">
+  <a href="#switcher">🧭 가맹점 전환 메뉴</a>
+  <a href="#audit">🃏 변경 이력 목록</a>
+  <a href="#bycopy">🌀 toSorted·with·toSpliced</a>
+</nav>
+
+<!-- ============ 1. Switcher ============ -->
+<section class="card" id="switcher" aria-labelledby="h-sw">
+  <h2 id="h-sw">🧭 가맹점 전환 메뉴 — 지금 가맹점은 늘 보이게, 상세 화면에서 바꾸면 목록으로, 쓰던 입력이 있으면 먼저 묻고, 다른 탭이 엉뚱한 가맹점으로 요청하지 않게</h2>
+  <p class="lead">가맹점(또는 워크스페이스)을 여러 개 가진 사용자의 상단 전환 메뉴. 메뉴 모양보다 <b>바꾼 직후 무슨 일이 일어나는지</b>가 핵심이다 — 어느 화면으로 보낼지, 이전 가맹점의 캐시와 입력은 어떻게 할지, 다른 탭은 어떻게 할지.</p>
+  <div class="demo">
+    <div class="ctl">지금 보는 화면
+      <div class="seg" id="swRoute" role="group" aria-label="지금 보는 화면">
+        <button type="button" data-v="list" aria-pressed="true">거래 목록</button>
+        <button type="button" data-v="detail" aria-pressed="false">거래 상세</button>
+        <button type="button" data-v="settings" aria-pressed="false">정산 계좌 설정</button>
+      </div>
+    </div>
+    <div class="ctl">가맹점을 어디에 기억하나
+      <div class="seg" id="swMode" role="group" aria-label="가맹점을 기억하는 위치">
+        <button type="button" data-v="url" aria-pressed="true">주소 /m/:id</button>
+        <button type="button" data-v="cookie" aria-pressed="false">세션 쿠키</button>
+      </div>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="cap" style="margin:0 0 4px">탭 A — 여기서 전환</div>
+        <div class="app" id="appA">
+          <div class="bar">
+            <span class="logo" aria-hidden="true">paysable</span>
+            <button type="button" class="sw-btn" id="swBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="swPop"></button>
+            <span class="testflag" id="testFlag" hidden>⚠ 테스트 가맹점 — 실제 돈이 오가지 않음</span>
+            <div class="sw-pop" id="swPop" role="dialog" aria-label="가맹점 전환" hidden></div>
+          </div>
+          <div class="url" id="urlA" aria-label="주소"></div>
+          <div class="page" id="pageA"></div>
+          <div class="toast" id="toastA" role="status" hidden></div>
+        </div>
+      </div>
+      <div>
+        <div class="cap" style="margin:0 0 4px">탭 B — 같은 브라우저의 다른 탭 (BroadcastChannel로 실제 메시지를 받음)</div>
+        <div class="tabb" id="tabB">
+          <div class="tt"><span aria-hidden="true">🗂</span><span id="urlB"></span></div>
+          <div id="alertB"></div>
+          <div class="body" id="bodyB"></div>
+        </div>
+      </div>
+    </div>
+    <div class="log" id="swLog" aria-label="동작 기록"></div>
+    <p class="cap">메뉴 열기 → 검색창에서 ↓로 목록, ↑↓로 이동, Enter로 전환, Esc로 닫고 버튼으로 복귀. 정산 계좌 설정에서 글자를 고친 뒤 전환하면 확인을 먼저 묻는다.</p>
+  </div>
+  <pre><code>// 전환 직후 할 일 — 순서가 중요하다
+async function switchMerchant(next: Merchant, from: Route) {
+  if (form.isDirty &amp;&amp; !(await confirmDiscard())) return;   // ① 쓰던 입력 먼저 묻기
+  queryClient.clear();                                     // ② 이전 가맹점 캐시를 통째로 비우기
+  const to = from.kind === 'detail'                       // ③ 상세는 그 가맹점 것 → 같은 종류의 목록으로
+    ? { kind: 'list', path: from.listPath }
+    : { kind: from.kind, path: from.path, query: dropPaging(from.query) };
+  router.push(`/m/${next.id}${to.path}${qs(to.query)}`);   // ④ 가맹점은 주소에 → 탭마다 독립
+  channel.postMessage({ type: 'merchant-switched', id: next.id }); // ⑤ 다른 탭에 알리기
+  announce(`${next.name}(으)로 바뀌었습니다.`);               // ⑥ 낭독기 안내 + 새 화면 제목으로 포커스
+}
+
+// 서버가 세션으로 가맹점을 정하는 구조라면: 요청마다 "화면이 믿는 가맹점"을 같이 보내 서버가 대조
+fetch('/api/refunds', { method: 'POST', headers: { 'X-Merchant-Id': screenMerchantId } });
+// 서버: header !== session.merchantId → 409 Conflict (엉뚱한 가맹점에 환불 방지)</code></pre>
+  <div class="note"><b>BroadcastChannel</b> — 같은 출처(origin)의 탭·창·iframe끼리 메시지를 주고받는 브라우저 API(<code>new BroadcastChannel('이름')</code>, Baseline 폭넓게 사용 가능). <b>가맹점을 주소에 넣으면</b> 탭마다 가맹점이 독립이라 다른 탭은 알림만 받으면 된다. <b>세션 쿠키에만 두면</b> 한 탭에서 바꾸는 순간 다른 탭의 요청도 새 가맹점으로 가는데 화면은 옛 가맹점이다 — 그 탭은 막고 새로고침을 받아야 한다. 테스트 가맹점은 바 전체에 줄무늬를 깔아 "지금 실제 돈이 아니다"를 놓치지 않게 한다.</div>
+</section>
+
+<!-- ============ 2. Audit log ============ -->
+<section class="card" id="audit" aria-labelledby="h-au">
+  <h2 id="h-au">🃏 변경 이력 목록 — 누가·무엇을 한 줄로, 바뀐 값은 이전→이후로 나란히, 시각은 절대와 상대를 함께, 같은 사람의 연속 변경은 묶고, 계좌번호는 이력에서도 가리기</h2>
+  <p class="lead">정산 계좌·수수료·권한처럼 돈과 책임이 걸린 설정의 "누가 언제 바꿨지?"에 답하는 목록. 분쟁이 나면 이 화면이 근거가 된다. 사람·시스템·API 키를 구분하고, 값은 색만이 아니라 "이전/이후" 글자로도 구분한다.</p>
+  <div class="demo">
+    <div class="ctl">누가 바꿨나
+      <div class="seg" id="auActor" role="group" aria-label="행위자 거르기">
+        <button type="button" data-v="all" aria-pressed="true">전체</button>
+        <button type="button" data-v="person" aria-pressed="false">사람</button>
+        <button type="button" data-v="system" aria-pressed="false">시스템</button>
+        <button type="button" data-v="api" aria-pressed="false">API 키</button>
+      </div>
+      <button type="button" class="btn ghost sm" id="auGroup" aria-pressed="true">연속 변경 묶기: 켬</button>
+    </div>
+    <div id="auCount" class="sr-only" role="status"></div>
+    <ol class="aud" id="auList" aria-label="변경 이력, 최신순"></ol>
+    <p class="cap">15분 안에 같은 사람이 한 변경은 한 묶음으로 접힌다(▸ 눌러 펼치기). 시각은 KST 절대 시각을 먼저, "몇 분 전"은 보조로. 상대 시각은 30초마다 조용히 갱신(낭독기엔 알리지 않음).</p>
+  </div>
+  <pre><code>&lt;li class="ev"&gt;
+  &lt;span class="who person" aria-hidden="true"&gt;유&lt;/span&gt;
+  &lt;div&gt;
+    &lt;p&gt;&lt;b&gt;김유진&lt;/b&gt; &lt;span class="kind"&gt;사람&lt;/span&gt; 님이 &lt;b&gt;정산 계좌&lt;/b&gt;를 변경&lt;/p&gt;
+    &lt;time datetime="2026-12-17T14:32:00+09:00"&gt;14:32 · 2분 전&lt;/time&gt;
+    &lt;dl class="chg"&gt;
+      &lt;dt&gt;계좌번호&lt;/dt&gt;
+      &lt;dd&gt;&lt;del&gt;&lt;span class="sr-only"&gt;이전 값 &lt;/span&gt;국민 ****1234&lt;/del&gt;
+          &lt;span aria-hidden="true"&gt;→&lt;/span&gt;
+          &lt;ins&gt;&lt;span class="sr-only"&gt;새 값 &lt;/span&gt;신한 ****5678&lt;/ins&gt;&lt;/dd&gt;
+    &lt;/dl&gt;
+  &lt;/div&gt;
+&lt;/li&gt;
+
+// 묶기: 최신순 배열을 한 번 훑으며 "같은 행위자 + 15분 이내"면 같은 묶음에
+function groupRuns(events, gapMs = 15 * 60_000) {
+  const out = [];
+  for (const ev of events) {
+    const last = out.at(-1);
+    if (last &amp;&amp; last.actor.id === ev.actor.id &amp;&amp; last.items.at(-1).at - ev.at &lt;= gapMs) last.items.push(ev);
+    else out.push({ actor: ev.actor, items: [ev] });
+  }
+  return out;
+}</code></pre>
+  <div class="note"><b>&lt;del&gt;·&lt;ins&gt;</b>는 "지워진/더해진 내용"이라는 의미를 가진 HTML 요소지만, 낭독기가 이를 따로 읽어주지 않는 경우가 많다(추정 — 낭독기·브라우저 조합마다 다름). 그래서 <code>sr-only</code> 글자로 "이전 값/새 값"을 직접 넣는다. 계좌번호·카드번호는 <b>이력에 원문을 저장하지 않는 것</b>이 먼저이고(서버에서 끝 4자리만 남김), 화면 마스킹은 그 다음이다. 시스템 변경엔 사유를, API 키 변경엔 키 이름과 끝자리를 붙여야 "누가"가 추적된다.</div>
+</section>
+
+<!-- ============ 3. Array by copy ============ -->
+<section class="card" id="bycopy" aria-labelledby="h-bc">
+  <h2 id="h-bc">🌀 toSorted·toReversed·toSpliced·with — 원본을 바꾸지 않는 배열 메서드로 props와 상태를 몰래 정렬하는 버그 막기, 단 얕은 복사라 안의 객체는 그대로 같이 쓴다</h2>
+  <p class="lead"><code>sort()</code>·<code>reverse()</code>·<code>splice()</code>와 <code>arr[i] = v</code>는 <b>원본을 그 자리에서 바꾼다</b>. React 상태에 그대로 쓰면 같은 배열(같은 참조)이라 React는 "안 바뀌었다"고 보고 다시 그리지 않고, 자식에서 props를 정렬하면 부모 데이터 순서까지 바뀐다. ES2023의 네 메서드는 <b>바뀐 새 배열</b>을 돌려준다.</p>
+  <div class="demo">
+    <div class="ctl">방식
+      <div class="seg" id="bcMode" role="group" aria-label="배열 변경 방식">
+        <button type="button" data-v="mut" aria-pressed="true">제자리 변경 (sort·splice·arr[i]=)</button>
+        <button type="button" data-v="copy" aria-pressed="false">복사 반환 (toSorted·toSpliced·with)</button>
+      </div>
+    </div>
+    <div class="acts">
+      <button type="button" class="btn sm" data-act="sort">금액순 정렬</button>
+      <button type="button" class="btn sm" data-act="reverse">순서 뒤집기</button>
+      <button type="button" class="btn sm" data-act="with">B를 '취소'로</button>
+      <button type="button" class="btn sm" data-act="splice">C 삭제</button>
+      <button type="button" class="btn ghost sm" data-act="shallow">얕은 복사 함정</button>
+      <button type="button" class="btn ghost sm" data-act="reset">처음으로</button>
+    </div>
+    <div class="bc-grid">
+      <div class="bc-panel">
+        <h3>화면 (마지막으로 그린 것) <small>렌더 <span class="rc" id="bcRenders">1</span>회</small></h3>
+        <table class="bt" id="bcScreen"><thead><tr><th scope="col">ID</th><th scope="col">금액</th><th scope="col">상태</th><th scope="col">메모</th></tr></thead><tbody></tbody></table>
+      </div>
+      <div class="bc-panel">
+        <h3>실제 메모리 (상태 배열) <small id="bcSame"></small></h3>
+        <table class="bt" id="bcMem"><thead><tr><th scope="col">ID</th><th scope="col">금액</th><th scope="col">상태</th><th scope="col">메모</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+    <div class="stale ok" id="bcStale" role="status">화면과 메모리가 같습니다.</div>
+    <div class="log" id="bcLog" aria-label="동작 기록"></div>
+    <div class="support" id="bcSupport"></div>
+    <p class="cap">"화면"은 작은 useState 흉내다: <code>Object.is(이전, 다음)</code>이 참이면 다시 그리지 않는다. 제자리 변경으로 눌러 보면 메모리는 바뀌는데 화면은 그대로다.</p>
+  </div>
+  <pre><code>// ❌ 제자리 변경 — 같은 참조라 React가 다시 그리지 않고, props라면 부모 데이터까지 바뀐다
+setRows(prev =&gt; prev.sort((a, b) =&gt; a.amount - b.amount));
+const sorted = props.rows.sort(byAmount);          // 자식에서 부모 배열을 정렬해 버림
+
+// ✅ 복사 반환 — 새 배열이라 렌더되고 원본은 그대로
+setRows(prev =&gt; prev.toSorted((a, b) =&gt; a.amount - b.amount));
+const sorted = useMemo(() =&gt; props.rows.toSorted(byAmount), [props.rows]);
+setRows(prev =&gt; prev.with(i, { ...prev[i], status: 'CANCELED' }));  // 한 칸 교체
+setRows(prev =&gt; prev.toSpliced(i, 1));                              // 한 칸 삭제
+setRows(prev =&gt; prev.toReversed());
+
+// ⚠️ 얕은 복사: 배열만 새것, 안의 객체는 같은 것
+const copy = rows.toSorted(byAmount);
+copy[0].memo = '확인';            // rows 안의 같은 객체도 바뀜 → 이것도 제자리 변경
+const ok = copy.with(0, { ...copy[0], memo: '확인' });   // 객체도 새로 만들어 교체
+
+// with()는 범위를 벗어나면 RangeError (arr[i] = v처럼 배열을 늘리지 않음), 음수 인덱스는 뒤에서부터
+// TypeScript: tsconfig "lib"에 "ES2023"(또는 ESNext)이 있어야 타입이 잡힌다</code></pre>
+  <div class="note"><b>참조(reference)</b> — 객체·배열 변수에 담긴 "메모리 위치". 내용을 바꿔도 위치가 같으면 <code>Object.is(a, b)</code>는 참이다. React의 <code>setState</code>·<code>useMemo</code>·<code>React.memo</code>는 이 참조 비교로 "바뀌었나"를 판단한다. 네 메서드는 Baseline 2023(Chrome·Edge 110, Firefox 115, Safari 16대 — Safari 정확한 부 버전은 자료마다 16.0~16.4로 달라 추정)이고, web-features 기준 2026-01부터 "폭넓게 사용 가능"이다. 더 오래된 브라우저를 받쳐야 하면 <code>[...arr].sort()</code>·<code>arr.slice().reverse()</code>로 같은 효과를 낸다. <code>toSorted</code>도 비교 함수를 안 주면 <code>sort</code>처럼 <b>문자열 순</b>이라 <code>[10, 9]</code>가 그대로다.</div>
+</section>
+
+<div class="footer">Design Inspiration Daily · 2026-12-17 (목) · self-contained · ?embed=switcher|audit|bycopy · ?theme=dark</div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const root=document.documentElement, qs=new URLSearchParams(location.search);
+const setTheme=t=>{root.setAttribute('data-theme',t);const b=$('#themeBtn');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'라이트 모드':'다크 모드'};
+setTheme(qs.get('theme')==='dark'||(!qs.get('theme')&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+$('#themeBtn').addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+const emb=qs.get('embed');
+if(emb&&document.getElementById(emb)){root.classList.add('embed-mode');document.getElementById(emb).classList.add('embed-show')}
+function seg(id,cb){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb(b.dataset.v)});return{get:()=>g.querySelector('[aria-pressed=true]').dataset.v}}
+const kstTime=d=>d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:'Asia/Seoul'});
+const nowStamp=()=>new Date().toLocaleTimeString('en-GB',{hourCycle:'h23',timeZone:'Asia/Seoul'});
+const logger=el=>t=>{el.textContent=`[${nowStamp()}] ${t}\n`+el.textContent};
+const won=n=>new Intl.NumberFormat('ko-KR').format(n)+'원';
+const h=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null&&k!==false));return e};
+
+/* ===== 1. switcher ===== */
+const M=[
+ {id:'m1',name:'카페 온도 강남점',biz:'2148612345',env:'live',color:'#4f46e5'},
+ {id:'m2',name:'카페 온도 성수점',biz:'2148655501',env:'live',color:'#0e7490'},
+ {id:'m3',name:'온도 로스터리 온라인몰',biz:'1208790012',env:'live',color:'#b45309'},
+ {id:'m4',name:'온도 테스트 상점',biz:'0000000000',env:'test',color:'#92400e'},
+ {id:'m5',name:'브루잉랩 판교',biz:'1448123987',env:'live',color:'#15803d'},
+ {id:'m6',name:'모닝베이커리 본점',biz:'3018845670',env:'live',color:'#be123c'},
+ {id:'m7',name:'모닝베이커리 제2공장',biz:'3018845671',env:'live',color:'#7c3aed'},
+];
+const byId=id=>M.find(m=>m.id===id);
+const swLog=logger($('#swLog'));
+const S={cur:'m1',recent:['m2','m4'],route:'list',dirty:false,acct:'110-123-456789',pendingTarget:null};
+const B={cur:'m1',blocked:false,notice:null};
+const routeSeg=seg('swRoute',v=>{S.route=v;S.dirty=false;S.acct='110-123-456789';renderA();swLog(`탭 A 화면: ${labelRoute(v)}`)});
+const modeSeg=seg('swMode',v=>{B.cur=S.cur;B.blocked=false;B.notice=null;renderA();renderB();swLog(v==='url'?'모드: 가맹점은 주소에(/m/:id) — 탭마다 독립':'모드: 가맹점은 서버 세션 쿠키에 — 모든 탭이 하나를 공유')});
+const labelRoute=r=>({list:'거래 목록',detail:'거래 상세',settings:'정산 계좌 설정'}[r]);
+const paths={list:'/transactions?status=approved',detail:'/transactions/T-20261217-0042',settings:'/settings/settlement'};
+const urlFor=(mid,r)=>(modeSeg.get()==='url'?`/m/${mid}`:'')+paths[r];
+const ini=m=>m.name.replace(/^(카페 |온도 |모닝)/,'').slice(0,1);
+const avatar=m=>h('span',{className:'avatar',ariaHidden:'true',style:`background:${m.color}`,textContent:ini(m)});
+const envBadge=m=>h('span',{className:'badge '+(m.env==='test'?'test':'live'),textContent:m.env==='test'?'테스트':'운영'});
+const bizTail=m=>'…'+m.biz.slice(-4);
+
+function renderA(){
+  const m=byId(S.cur);
+  const btn=$('#swBtn');btn.replaceChildren(avatar(m),h('span',{},h('span',{className:'nm',textContent:m.name}),h('span',{className:'sub',textContent:`사업자 ${bizTail(m)} · `},envBadge(m))),h('span',{ariaHidden:'true',textContent:'▾'}));
+  btn.setAttribute('aria-label',`가맹점: ${m.name}, ${m.env==='test'?'테스트':'운영'}. 바꾸기`);
+  $('#appA').classList.toggle('testenv',m.env==='test');$('#testFlag').hidden=m.env!=='test';
+  $('#urlA').textContent='https://app.paysable.example'+urlFor(S.cur,S.route);
+  const pg=$('#pageA');pg.replaceChildren();
+  const title=h('h3',{tabIndex:-1,id:'pageTitleA'});pg.append(title);
+  if(S.route==='list'){
+    title.textContent=`거래 목록 — ${m.name}`;
+    const seed=[...m.id].reduce((a,c)=>a+c.charCodeAt(0),0);
+    const tb=h('tbody');for(let i=0;i<3;i++){tb.append(h('tr',{},h('td',{textContent:`T-1217-${String((seed*7+i*13)%900+100)}`}),h('td',{textContent:'승인'}),h('td',{className:'n',textContent:won(((seed*31+i*977)%40+3)*500)})))}
+    pg.append(h('table',{},tb),h('p',{className:'cap',textContent:'필터(status=approved)는 유지, 페이지 번호는 1로'}));
+  }else if(S.route==='detail'){
+    title.textContent='거래 상세 T-20261217-0042';
+    pg.append(h('p',{style:'margin:0;font-size:.86rem',textContent:`${m.name}의 승인 거래 · 18,500원`}),h('p',{className:'cap',textContent:'이 거래는 지금 가맹점의 것. 다른 가맹점으로 바꾸면 이 상세는 열 수 없다.'}));
+  }else{
+    title.textContent=`정산 계좌 설정 — ${m.name}`;
+    const inp=h('input',{type:'text',id:'acctA',value:S.acct,autocomplete:'off'});
+    inp.addEventListener('input',()=>{S.acct=inp.value;const was=S.dirty;S.dirty=inp.value!=='110-123-456789';if(was!==S.dirty)$('#dirtyA').hidden=!S.dirty});
+    pg.append(h('label',{htmlFor:'acctA',textContent:'정산 계좌번호 (글자를 고쳐 보세요)'}),inp,h('p',{className:'dirty',id:'dirtyA',hidden:!S.dirty,textContent:'● 저장하지 않은 변경 있음'}));
+  }
+}
+function toastA(t){const el=$('#toastA');el.textContent=t;el.hidden=false;clearTimeout(toastA.t);toastA.t=setTimeout(()=>el.hidden=true,3500)}
+
+const pop=$('#swPop');let query='';
+function openPop(){pop.hidden=false;$('#swBtn').setAttribute('aria-expanded','true');S.pendingTarget=null;query='';renderPop();pop.querySelector('input').focus()}
+function closePop(ret=true){if(pop.hidden)return;pop.hidden=true;$('#swBtn').setAttribute('aria-expanded','false');if(ret)$('#swBtn').focus()}
+function itemBtn(m){
+  const cur=m.id===S.cur;
+  const b=h('button',{type:'button'},avatar(m),h('span',{},m.name,h('span',{className:'meta',textContent:`사업자 ${bizTail(m)}`})),envBadge(m),cur?h('span',{className:'chk',textContent:'✓ 지금'}):null);
+  b.dataset.id=m.id;if(cur)b.setAttribute('aria-current','true');
+  b.addEventListener('click',()=>choose(m.id));return h('li',{},b);
+}
+function renderPop(){
+  pop.replaceChildren();
+  if(S.pendingTarget){
+    const t=byId(S.pendingTarget);
+    const c=h('div',{className:'confirm',role:'alertdialog'});
+    const msgId='swConfMsg';
+    c.setAttribute('aria-labelledby',msgId);
+    const keep=h('button',{type:'button',className:'btn ghost sm',textContent:'돌아가서 저장하기'});
+    const go=h('button',{type:'button',className:'btn danger sm',textContent:`입력 버리고 ${t.name}(으)로`});
+    keep.addEventListener('click',()=>{closePop(false);$('#acctA')?.focus();swLog('전환 취소 — 입력 유지')});
+    go.addEventListener('click',()=>{S.dirty=false;doSwitch(t.id)});
+    c.append(h('p',{id:msgId,style:'margin:0',textContent:`정산 계좌 설정에 저장하지 않은 입력이 있습니다. ${t.name}(으)로 바꾸면 이 입력은 사라집니다.`}),h('div',{className:'acts'},keep,go));
+    pop.append(c);keep.focus();return;
+  }
+  const inp=h('input',{type:'search',placeholder:'가맹점 이름 또는 사업자번호',value:query,ariaLabel:'가맹점 검색'});
+  inp.setAttribute('aria-controls','swList');
+  inp.addEventListener('input',()=>{query=inp.value;renderList()});
+  pop.append(inp,h('div',{id:'swList'}));renderList();
+}
+function renderList(){
+  const box=$('#swList');box.replaceChildren();
+  const q=query.trim().toLowerCase().replace(/-/g,'');
+  const match=m=>!q||m.name.toLowerCase().includes(q)||m.biz.includes(q);
+  if(!q){
+    const rec=S.recent.filter(id=>id!==S.cur).slice(0,3).map(byId);
+    box.append(h('div',{className:'grp',id:'gCur',textContent:'지금'}),h('ul',{ariaLabelledBy:'gCur'},itemBtn(byId(S.cur))));
+    if(rec.length)box.append(h('div',{className:'grp',id:'gRec',textContent:'최근'}),h('ul',{},...rec.map(itemBtn)));
+    const rest=M.filter(m=>m.id!==S.cur&&!rec.includes(m));
+    box.append(h('div',{className:'grp',textContent:`전체 ${M.length}곳`}),h('ul',{},...rest.map(itemBtn)));
+  }else{
+    const hits=M.filter(match);
+    box.append(hits.length?h('ul',{},...hits.map(itemBtn)):h('div',{className:'sw-empty',textContent:`"${query}"와 맞는 가맹점이 없습니다.`}));
+  }
+  box.querySelectorAll('ul').forEach(u=>{const g=u.previousElementSibling;if(g&&g.classList.contains('grp')){g.id=g.id||'g'+Math.random().toString(36).slice(2,7);u.setAttribute('aria-labelledby',g.id)}});
+}
+pop.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();closePop();return}
+  const btns=[...pop.querySelectorAll('#swList button')];
+  if(!btns.length)return;
+  const i=btns.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'){e.preventDefault();btns[Math.min(i+1,btns.length-1)].focus()}
+  else if(e.key==='ArrowUp'){e.preventDefault();if(i<=0)pop.querySelector('input').focus();else btns[i-1].focus()}
+  else if(e.key==='Home'&&i>=0){e.preventDefault();btns[0].focus()}
+  else if(e.key==='End'&&i>=0){e.preventDefault();btns.at(-1).focus()}
+});
+$('#swBtn').addEventListener('click',()=>pop.hidden?openPop():closePop());
+document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&e.target.closest('#swBtn')==null)closePop(false)});
+function choose(id){
+  if(id===S.cur){closePop();toastA('이미 이 가맹점입니다');return}
+  if(S.route==='settings'&&S.dirty){S.pendingTarget=id;renderPop();swLog('저장 안 한 입력 발견 → 전환 전에 확인');return}
+  doSwitch(id);
+}
+let bcA=null,bcB=null;
+try{if('BroadcastChannel' in window){bcA=new BroadcastChannel('csdaily-merchant');bcB=new BroadcastChannel('csdaily-merchant');bcB.onmessage=e=>onTabBMessage(e.data)}}catch(e){}
+function doSwitch(id){
+  const prev=byId(S.cur),next=byId(id);const from=S.route;
+  S.cur=id;S.recent=[prev.id,...S.recent.filter(x=>x!==prev.id&&x!==id)].slice(0,5);
+  if(from==='detail')S.route='list';
+  if(from==='settings'){S.acct='110-123-456789';S.dirty=false}
+  routeSeg&&document.querySelectorAll('#swRoute button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.route));
+  closePop(false);renderA();
+  swLog(`queryClient.clear() — ${prev.name} 캐시 비움`);
+  swLog(from==='detail'?`상세(T-…0042)는 ${prev.name} 것 → ${next.name}의 거래 목록으로 이동`:`같은 종류 화면 유지: ${labelRoute(S.route)}`);
+  if(next.env!==prev.env)swLog(next.env==='test'?'⚠ 테스트 가맹점으로 — 상단 바 줄무늬 표시':'운영 가맹점으로 복귀');
+  toastA(`${next.name}(으)로 바뀌었습니다`);
+  $('#pageTitleA').focus();
+  const msg={type:'merchant-switched',id,mode:modeSeg.get()};
+  if(bcA){bcA.postMessage(msg);swLog('BroadcastChannel로 다른 탭에 알림 보냄')}else onTabBMessage(msg);
+}
+function onTabBMessage(d){
+  if(d.type!=='merchant-switched')return;
+  const nm=byId(d.id).name;
+  if(d.mode==='url'){B.notice={kind:'info',text:`다른 탭에서 ${nm}(으)로 바꿨어요. 이 탭은 주소에 ${byId(B.cur).name}이(가) 있어 그대로입니다.`};B.blocked=false}
+  else{B.notice={kind:'bad',text:`다른 탭에서 가맹점이 ${nm}(으)로 바뀌었습니다. 이 화면은 ${byId(B.cur).name} 기준이라 작업을 멈췄습니다.`,to:d.id};B.blocked=true}
+  renderB();swLog(`탭 B 수신: ${d.mode==='url'?'안내만 표시':'화면 잠금 + 새로고침 요청'}`);
+}
+function renderB(){
+  const m=byId(B.cur);
+  $('#urlB').textContent=urlFor(B.cur,'list').replace('?status=approved','');
+  const al=$('#alertB');al.replaceChildren();
+  if(B.notice){
+    const a=h('div',{className:'alert '+B.notice.kind,role:B.notice.kind==='bad'?'alert':'status'},B.notice.text);
+    if(B.notice.kind==='bad'){const r=h('button',{type:'button',className:'btn sm',textContent:`${byId(B.notice.to).name}(으)로 새로고침`});r.addEventListener('click',()=>{B.cur=B.notice.to;B.blocked=false;B.notice=null;renderB();swLog('탭 B: 새 가맹점 기준으로 다시 불러옴')});a.append(h('br'),r)}
+    else{const x=h('button',{type:'button',className:'btn ghost sm',textContent:'확인'});x.addEventListener('click',()=>{B.notice=null;renderB()});a.append(h('br'),x)}
+    al.append(a);
+  }
+  const body=$('#bodyB');body.replaceChildren();body.classList.toggle('blocked',B.blocked);body.inert=B.blocked;
+  const ref=h('button',{type:'button',className:'btn danger sm',textContent:'환불 1건 실행 (18,500원)'});
+  ref.addEventListener('click',()=>{
+    const mode=modeSeg.get();
+    if(mode==='url')swLog(`탭 B: POST /m/${B.cur}/refunds → ${m.name}에 실행 (주소가 정하므로 안전)`);
+    else{const sess=byId(S.cur);if(sess.id===B.cur)swLog(`탭 B: POST /refunds (쿠키=${sess.name}) → 화면과 같음, 실행`);else swLog(`탭 B: X-Merchant-Id=${B.cur} ≠ 세션 ${sess.id} → 서버가 409로 거절`)}
+  });
+  body.append(h('div',{style:'display:flex;gap:8px;align-items:center;margin-bottom:8px'},avatar(m),h('b',{textContent:m.name}),envBadge(m)),h('p',{style:'margin:0 0 8px;color:var(--muted);font-size:.8rem',textContent:'환불 대기 1건 — 이 탭이 믿는 가맹점 기준'}),ref);
+}
+renderA();renderB();
+
+/* ===== 2. audit ===== */
+const now=Date.now(),MIN=60000;
+const A={yj:{id:'u1',type:'person',name:'김유진',ini:'유'},jh:{id:'u2',type:'person',name:'박준호',ini:'준'},sys:{id:'sys',type:'system',name:'시스템',ini:'⚙'},api:{id:'k1',type:'api',name:'API 키 pos-sync (…a9f3)',ini:'🔑'}};
+const kstDayKey=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
+const todayKey=kstDayKey(now);
+const yest=new Date(new Date(todayKey+'T12:00:00+09:00').getTime()-864e5);
+const at=(dayOffset,hh,mm)=>{const base=new Date(new Date(todayKey+'T00:00:00+09:00').getTime()-dayOffset*864e5);return base.getTime()+(hh*60+mm)*MIN};
+const EV=[
+ {at:now-2*MIN,actor:A.yj,target:'정산 계좌',chg:[['은행','KB국민','신한'],['계좌번호','****1234','****5678']],mask:true},
+ {at:now-4*MIN,actor:A.yj,target:'정산 주기',chg:[['주기','D+2','D+1']]},
+ {at:now-7*MIN,actor:A.yj,target:'알림 받을 이메일',chg:[['추가',null,'finance@ondo.example']]},
+ {at:now-26*MIN,actor:A.sys,target:'정산 보류',chg:[['상태','보류','정상']],reason:'사유: 사업자 서류 심사 완료(자동 해제)'},
+ {at:now-70*MIN,actor:A.api,target:'상품 가격',chg:[['아메리카노','4,500원','4,800원']]},
+ {at:now-74*MIN,actor:A.api,target:'상품 가격',chg:[['카페라테','5,000원','5,300원']]},
+ {at:now-190*MIN,actor:A.jh,target:'직원 권한',chg:[['이서연','조회만','조회 + 환불']]},
+ {at:at(1,18,20),actor:A.jh,target:'1회 환불 한도',chg:[['한도','1,000,000원','3,000,000원']]},
+ {at:at(2,9,5),actor:A.sys,target:'카드 수수료율',chg:[['신용카드','2.10%','1.95%']],reason:'사유: 영세 가맹점 구간 반영(카드사 통보)'},
+].sort((a,b)=>b.at-a.at);
+const rtf=new Intl.RelativeTimeFormat('ko',{numeric:'auto'});
+function rel(t){const d=(t-Date.now())/1000;const a=Math.abs(d);if(a<45)return'방금';if(a<3600)return rtf.format(Math.round(d/60),'minute');if(a<86400)return rtf.format(Math.round(d/3600),'hour');return rtf.format(Math.round(d/86400),'day')}
+function dayLabel(k){if(k===todayKey)return'오늘';if(k===kstDayKey(yest))return'어제';return new Date(k+'T12:00:00+09:00').toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short',timeZone:'Asia/Seoul'})}
+const isoKST=t=>{const d=new Date(t+9*3600e3);return d.toISOString().slice(0,19)+'+09:00'};
+function timeEl(t){const e=h('time',{dateTime:isoKST(t)});e.dataset.t=t;fillTime(e);return e}
+function fillTime(e){const t=+e.dataset.t;const sameDay=kstDayKey(t)===todayKey;e.textContent=kstTime(new Date(t))+(sameDay?' · '+rel(t):'')}
+const kindTxt={person:'사람',system:'시스템',api:'API 키'};
+function chgList(ev){
+  const dl=h('dl',{className:'chg'});
+  ev.chg.forEach(([f,b,a])=>{dl.append(h('dt',{textContent:f}),h('dd',{},b==null?h('span',{className:'mask-note',textContent:'(없음)'}):h('del',{},h('span',{className:'lbl',ariaHidden:'true',textContent:'이전'}),h('span',{className:'sr-only',textContent:'이전 값 '}),b),h('span',{className:'arrow',ariaHidden:'true',textContent:'→'}),h('ins',{},h('span',{className:'lbl',ariaHidden:'true',textContent:'이후'}),h('span',{className:'sr-only',textContent:'새 값 '}),a)))});
+  const out=[dl];
+  if(ev.mask)out.push(h('div',{className:'mask-note',textContent:'🔒 계좌번호는 끝 4자리만 이력에 남깁니다'}));
+  if(ev.reason)out.push(h('div',{className:'reason',textContent:ev.reason}));
+  return out;
+}
+const whoEl=a=>h('span',{className:'who '+a.type,ariaHidden:'true',textContent:a.ini});
+const actorLine=(a,rest)=>h('div',{className:'line'},h('b',{textContent:a.name}),h('span',{className:'kind',textContent:kindTxt[a.type]}),' ',rest);
+const actorSeg=seg('auActor',()=>renderAudit());
+let grouping=true;
+$('#auGroup').addEventListener('click',e=>{grouping=!grouping;e.currentTarget.setAttribute('aria-pressed',grouping);e.currentTarget.textContent='연속 변경 묶기: '+(grouping?'켬':'끔');renderAudit()});
+const expanded=new Set();
+function groupRuns(list,gap=15*MIN){const out=[];for(const ev of list){const l=out.at(-1);if(grouping&&l&&l.actor.id===ev.actor.id&&kstDayKey(l.items.at(-1).at)===kstDayKey(ev.at)&&l.items.at(-1).at-ev.at<=gap)l.items.push(ev);else out.push({actor:ev.actor,items:[ev]})}return out}
+function renderAudit(){
+  const f=actorSeg.get();const list=EV.filter(e=>f==='all'||e.actor.type===f);
+  const ol=$('#auList');ol.replaceChildren();
+  if(!list.length){ol.append(h('li',{className:'empty',textContent:'이 조건으로 바뀐 기록이 없습니다.'}));$('#auCount').textContent='기록 0건';return}
+  let lastDay=null;
+  groupRuns(list).forEach((g,gi)=>{
+    const dk=kstDayKey(g.items[0].at);
+    if(dk!==lastDay){ol.append(h('li',{className:'day',role:'presentation',textContent:dayLabel(dk)}));lastDay=dk}
+    const li=h('li',{className:'ev'},whoEl(g.actor));
+    const body=h('div');
+    if(g.items.length===1){const ev=g.items[0];body.append(actorLine(g.actor,`${g.actor.type==='person'?'님이':'이(가)'} `),);body.firstChild.append(h('b',{textContent:ev.target}),'을(를) 변경');body.append(timeEl(ev.at),...chgList(ev))}
+    else{
+      const key=g.actor.id+g.items[0].at;const open=expanded.has(key);
+      const pid='grp'+gi;
+      const hb=h('button',{type:'button',className:'grp-h'});hb.setAttribute('aria-expanded',open);hb.setAttribute('aria-controls',pid);
+      const first=g.items[0].at,last=g.items.at(-1).at;
+      hb.append(h('div',{className:'line'},h('span',{className:'chev',ariaHidden:'true',textContent:'▸'}),h('b',{textContent:g.actor.name}),h('span',{className:'kind',textContent:kindTxt[g.actor.type]}),` ${g.actor.type==='person'?'님이':'이(가)'} 설정 ${g.items.length}건을 연달아 변경`));
+      const tm=h('time',{dateTime:isoKST(last)});tm.textContent=`${kstTime(new Date(last))}–${kstTime(new Date(first))}`+(kstDayKey(first)===todayKey?' · '+rel(first):'');
+      hb.append(tm,h('div',{className:'fchips'},...[...new Set(g.items.map(i=>i.target))].map(t=>h('span',{textContent:t}))));
+      hb.addEventListener('click',()=>{open?expanded.delete(key):expanded.add(key);renderAudit();document.querySelector(`#auList [aria-controls="${pid}"]`).focus()});
+      const sub=h('div',{className:'sub-evs',id:pid,hidden:!open},...g.items.map(ev=>h('div',{className:'si'},h('div',{className:'line'},h('b',{textContent:ev.target}),' 변경'),timeEl(ev.at),...chgList(ev))));
+      body.append(hb,sub);
+    }
+    li.append(body);ol.append(li);
+  });
+  $('#auCount').textContent=`기록 ${list.length}건`;
+}
+renderAudit();
+setInterval(()=>document.querySelectorAll('#auList time[data-t]').forEach(fillTime),30000);
+
+/* ===== 3. array by copy ===== */
+const has=!!Array.prototype.toSorted;
+const cp={
+  toSorted:(a,f)=>has?a.toSorted(f):[...a].sort(f),
+  toReversed:a=>has?a.toReversed():[...a].reverse(),
+  toSpliced:(a,...r)=>{if(has)return a.toSpliced(...r);const c=[...a];c.splice(...r);return c},
+  with:(a,i,v)=>{if(has)return a.with(i,v);const c=[...a];c[i<0?c.length+i:i]=v;return c},
+};
+$('#bcSupport').textContent=has?'이 브라우저: toSorted·toReversed·toSpliced·with 지원 ✓ (네이티브 사용)':'이 브라우저: 미지원 → [...arr] 복사 후 변경으로 대신함';
+const bcLog=logger($('#bcLog'));
+const init=()=>[{id:'A',amount:12000,status:'승인',memo:''},{id:'B',amount:4500,status:'승인',memo:''},{id:'C',amount:31000,status:'승인',memo:''},{id:'D',amount:8000,status:'승인',memo:''}];
+let state,snap,renders,prevRef;
+const bcMode=seg('bcMode',v=>bcLog(v==='mut'?'방식: 제자리 변경':'방식: 복사 반환'));
+function setState(next,label){
+  if(Object.is(next,state)){bcLog(`${label} → Object.is(prev, next) === true → 렌더 건너뜀`);paint();return}
+  prevRef=state;state=next;renders++;snap=JSON.parse(JSON.stringify(state));bcLog(`${label} → 새 배열 → 렌더 #${renders}`);paint();
+}
+function rowsTo(tb,arr,cmp){tb.replaceChildren(...arr.map((r,i)=>{const tr=h('tr',{},h('td',{textContent:r.id}),h('td',{className:'n',textContent:won(r.amount)}),h('td',{textContent:r.status}),h('td',{textContent:r.memo||'—'}));if(cmp&&JSON.stringify(cmp[i])!==JSON.stringify(r))tr.className='chg';return tr}))}
+function paint(){
+  rowsTo($('#bcScreen tbody'),snap);rowsTo($('#bcMem tbody'),state,snap);
+  $('#bcRenders').textContent=renders;
+  const same=JSON.stringify(snap)===JSON.stringify(state);
+  const st=$('#bcStale');st.className='stale '+(same?'ok':'bad');
+  st.textContent=same?'화면과 메모리가 같습니다.':'⚠ 화면과 메모리가 다릅니다 — 배열을 제자리에서 바꿔 참조가 같으니 React가 다시 그리지 않았습니다. (노란 줄이 어긋난 곳)';
+}
+function reset(){state=init();snap=JSON.parse(JSON.stringify(state));renders=1;paint()}
+reset();
+const byAmt=(a,b)=>a.amount-b.amount;
+document.querySelector('#bycopy .acts').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  const mut=bcMode.get()==='mut',act=b.dataset.act;
+  if(act==='reset'){reset();bcLog('처음으로');return}
+  if(act==='sort')setState(mut?state.sort(byAmt):cp.toSorted(state,byAmt),mut?'state.sort(byAmount)':'state.toSorted(byAmount)');
+  if(act==='reverse')setState(mut?state.reverse():cp.toReversed(state),mut?'state.reverse()':'state.toReversed()');
+  if(act==='with'){const i=state.findIndex(r=>r.id==='B');if(i<0){bcLog('B가 없습니다');return}
+    if(mut){state[i].status='취소';setState(state,`state[${i}].status = '취소'`)}else setState(cp.with(state,i,{...state[i],status:'취소'}),`state.with(${i}, {...state[${i}], status:'취소'})`)}
+  if(act==='splice'){const i=state.findIndex(r=>r.id==='C');if(i<0){bcLog('C가 없습니다');return}
+    if(mut){state.splice(i,1);setState(state,`state.splice(${i}, 1)`)}else setState(cp.toSpliced(state,i,1),`state.toSpliced(${i}, 1)`)}
+  if(act==='shallow'){
+    const copy=cp.toSorted(state,byAmt);
+    copy[0].memo='확인함';
+    bcLog(`copy = state.toSorted(); copy[0].memo = '확인함' → copy !== state 이지만 copy[0] === state.find(id=${copy[0].id}) : ${copy[0]===state.find(r=>r.id===copy[0].id)}`);
+    bcLog('→ 원본 상태 안의 객체가 바뀜. 화면은 그대로(렌더 안 됨). 해결: copy.with(0, {...copy[0], memo})');
+    paint();
+  }
+});
+})();
+</script>
+</body>
+</html>
