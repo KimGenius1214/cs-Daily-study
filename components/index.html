@@ -30,11 +30,16 @@
   <header class="top">
     <div>
       <h1>🎨 Design Inspiration Daily — 라이브 예시</h1>
-      <div class="sub">컴포넌트·패턴 동작 데모 모음 · 총 106일치 · 갱신 2026-12-17</div>
+      <div class="sub">컴포넌트·패턴 동작 데모 모음 · 총 107일치 · 갱신 2026-12-18</div>
     </div>
     <button class="theme-btn" id="themeBtn" aria-label="라이트/다크 전환">🌓 테마</button>
   </header>
   <div class="grid">
+    <a class="entry" href="./2026-12-18.html">
+      <div class="date">2026-12-18 <span class="dow">(금)</span></div>
+      <ul class="items"><li>📊 정산 입금 캘린더 — 결제한 날이 아니라 돈이 들어오는 날 칸에 금액을, 주말·공휴일 결제분은 다음 영업일에 몰린다고 표시하고, 지난 입금과 남은 예정을 나누고, 칸 안 숫자는 줄이되 정확한 값은 늘 가까이</li><li>🔔 가상계좌 입금 대기 — 계좌번호와 금액은 한 번에 복사되게, 기한은 KST 시각으로 못박고, 입금 확인은 탭에 돌아올 때 바로, 확인이 늦을 뿐인 건 실패라고 말하지 않기</li><li>🌀 Promise.withResolvers — resolve를 executor 밖으로 꺼내 확인창을 await로 쓰고, 이벤트·타임아웃 중 먼저 온 쪽이 정하게, 단 두 번째 resolve는 조용히 무시된다</li></ul>
+    </a>
+
     <a class="entry" href="./2026-12-17.html">
       <div class="date">2026-12-17 <span class="dow">(목)</span></div>
       <ul class="items"><li>🧭 가맹점 전환 메뉴 — 지금 가맹점은 늘 보이게, 상세 화면에서 바꾸면 목록으로, 쓰던 입력이 있으면 먼저 묻고, 다른 탭이 엉뚱한 가맹점으로 요청하지 않게</li><li>🃏 변경 이력 목록 — 누가·무엇을 한 줄로, 바뀐 값은 이전→이후로 나란히, 시각은 절대와 상대를 함께, 같은 사람의 연속 변경은 묶고, 계좌번호는 이력에서도 가리기</li><li>🌀 toSorted·toReversed·toSpliced·with — 원본을 바꾸지 않는 배열 메서드로 props와 상태를 몰래 정렬하는 버그 막기, 단 얕은 복사라 안의 객체는 그대로 같이 쓴다</li></ul>
