@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Design Inspiration Daily — 2026-12-21 (월)</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--surface-2:#f0f2f5;--text:#14181f;--muted:#5b6472;--border:#d9dee6;--brand:#4f46e5;--brand-ink:#fff;--brand-soft:#eef0fe;--ok:#15803d;--ok-soft:#e3f5e9;--warn:#92400e;--warn-soft:#fdf3e3;--bad:#b91c1c;--bad-soft:#fdecec;--info:#1d4ed8;--info-soft:#e6efff;--ring:#2563eb;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06)}
+[data-theme="dark"]{--bg:#0b0e13;--surface:#141922;--surface-2:#1b212c;--text:#e7ebf2;--muted:#9aa4b2;--border:#2f3846;--brand:#8b8cf9;--brand-ink:#0b0e13;--brand-soft:#20233a;--ok:#34d399;--ok-soft:#123024;--warn:#fbbf24;--warn-soft:#2b2210;--bad:#f87171;--bad-soft:#2d1515;--info:#93c5fd;--info-soft:#15223a;--ring:#60a5fa;--shadow:none}
+html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+header.top h1{font-size:1.4rem;margin:0 0 4px}.date{color:var(--muted);font-size:.92rem}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.toggle{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+nav.toc a{text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.86rem}
+nav.toc a:hover{border-color:var(--brand);color:var(--brand)}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin:0 0 26px}
+h2{font-size:1.16rem;margin:0 0 6px;line-height:1.45;text-wrap:balance}
+h3{font-size:.95rem;margin:0 0 8px}
+p.lead{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+.demo{margin-top:14px;padding:18px;border:1px dashed var(--border);border-radius:12px;background:var(--surface-2)}
+.cap{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+.note{margin-top:16px;font-size:.85rem;color:var(--muted);background:var(--surface-2);border-left:3px solid var(--brand);border-radius:6px;padding:10px 12px}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow:auto;font-size:.82rem;line-height:1.5;margin:12px 0 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.btn{cursor:pointer;font-weight:600;border-radius:10px;padding:9px 16px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:40px}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.ghost:hover{border-color:var(--brand)}
+.btn.sm{padding:5px 10px;font-size:.82rem;min-height:32px}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{cursor:pointer;border:0;background:transparent;padding:6px 12px;font-size:.82rem;min-height:34px}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:34px}
+.ctl{display:flex;gap:8px;align-items:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap;margin-bottom:10px}
+.log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:10px;min-height:44px;max-height:150px;overflow:auto;color:var(--muted);white-space:pre-wrap}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+@media (max-width:780px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;font-weight:700;border-radius:999px;padding:1px 8px;border:1px solid currentColor}
+.pill.ok{color:var(--ok);background:var(--ok-soft)}.pill.bad{color:var(--bad);background:var(--bad-soft)}.pill.warn{color:var(--warn);background:var(--warn-soft)}.pill.info{color:var(--info);background:var(--info-soft)}
+
+/* ---------- 1. print receipt ---------- */
+.txlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.txlist li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.txlist li[aria-current=true]{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.txlist .t1{font-weight:600}.txlist .t2{font-size:.8rem;color:var(--muted)}
+.txlist .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.txlist .why{grid-column:1/-1;font-size:.78rem;color:var(--warn);margin:-2px 0 0}
+.paperbox{display:flex;justify-content:center;background:repeating-linear-gradient(45deg,var(--surface-2),var(--surface-2) 8px,var(--border) 8px,var(--border) 9px);border-radius:12px;padding:16px;overflow:auto}
+.paper{background:#fff;color:#111;border:1px solid #cfd4dc;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:width .2s}
+.paper.a4{width:360px;padding:22px 24px;font-size:12px}
+.paper.roll{width:230px;padding:12px 10px;font-size:11px}
+.paper.mono{filter:grayscale(1) contrast(1.15)}
+/* receipt (same markup on screen preview and print) */
+.rc{position:relative;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.45;color:#111}
+.rc h4{margin:0 0 2px;font-size:1.35em;text-align:center;letter-spacing:.1em}
+.rc .sub{text-align:center;font-size:.85em;color:#444;margin:0 0 8px}
+.rc dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0;padding:8px 0;border-top:1px dashed #555;border-bottom:1px dashed #555}
+.rc dt{color:#444}.rc dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;word-break:break-all}
+.rc .tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.25em;margin:6px 0}
+.rc .meta{font-size:.8em;color:#444;margin-top:8px;border-top:1px solid #999;padding-top:6px}
+.rc .stamp{border:3px double #111;font-weight:900;text-align:center;padding:4px;margin:6px 0;letter-spacing:.15em;font-size:1.15em}
+.rc .stamp small{display:block;font-weight:600;letter-spacing:0;font-size:.7em}
+.rc.canceled .tot span:last-child{text-decoration:line-through}
+.rc .neg{font-weight:800}
+#printArea{display:none}
+.chk{display:flex;gap:6px;align-items:center;font-size:.82rem;color:var(--text)}
+
+/* ---------- 2. business hours ---------- */
+.hrs{display:grid;gap:6px}
+.hrow{display:grid;grid-template-columns:62px 116px 1fr;gap:8px;align-items:start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 10px}
+.hrow[data-invalid=true]{border-color:var(--bad)}
+.hrow .dn{font-weight:700;padding-top:7px}
+.hrow select{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:6px 8px;min-height:36px;width:100%}
+.times{display:flex;gap:6px;align-items:flex-start;flex-wrap:wrap}
+.tf{display:flex;flex-direction:column;gap:2px}
+.tf input{width:86px;border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:6px 8px;min-height:36px;font-variant-numeric:tabular-nums}
+.tf input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.tf .rd{font-size:.72rem;color:var(--muted);min-height:1.1em}
+.dash{padding-top:7px;color:var(--muted)}
+.nx{display:inline-block;font-size:.72rem;font-weight:800;color:var(--info);background:var(--info-soft);border:1px solid var(--info);border-radius:6px;padding:0 5px;margin-right:4px}
+.dur{font-size:.76rem;color:var(--muted);padding-top:9px}
+.rowmsg{grid-column:2/-1;font-size:.8rem;margin:0;color:var(--bad)}
+.rowmsg .btn{margin-left:4px}
+.rowmsg.okmsg{color:var(--muted)}
+.summary{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:.9rem}
+.summary b{font-variant-numeric:tabular-nums}
+.checker{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;font-size:.85rem}
+.checker select,.checker input{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:5px 8px;min-height:34px}
+.checker input{width:84px}
+.json{font:11.5px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:10px;max-height:170px;overflow:auto;white-space:pre;color:var(--muted)}
+
+/* ---------- 3. sumPrecise ---------- */
+.cmp{width:100%;border-collapse:collapse;font-size:.84rem;background:var(--surface);border-radius:10px;overflow:hidden}
+.cmp th,.cmp td{border-bottom:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top}
+.cmp th{font-size:.76rem;color:var(--muted);font-weight:600;background:var(--surface-2)}
+.cmp td.num{font-family:ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;word-break:break-all}
+.cmp tr.win td{background:var(--ok-soft)}
+.cmp tr.lose td{background:var(--bad-soft)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px}
+.panel h3{margin-bottom:6px}
+textarea.amts{width:100%;min-height:64px;border:1px solid var(--border);background:var(--surface-2);border-radius:8px;padding:8px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem}
+.edge{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+
+/* embed */
+html.embed-mode body{background:transparent}
+html.embed-mode .wrap{max-width:none;padding:8px}
+html.embed-mode header.top,html.embed-mode nav.toc,html.embed-mode .footer{display:none}
+html.embed-mode section.card{display:none}
+html.embed-mode section.card.embed-show{display:block;box-shadow:none;border:0;padding:4px}
+html.embed-mode .embed-show p.lead,html.embed-mode .embed-show pre,html.embed-mode .embed-show .note,html.embed-mode .embed-show .long{display:none}
+html.embed-mode .embed-show h2{font-size:1rem}
+
+/* print */
+@media print{
+  html,body{background:#fff!important;color:#000!important}
+  .toggle,nav.toc,.footer,.btn,.seg,.ctl,.log,pre,.note{display:none!important}
+  section.card{box-shadow:none;border:1px solid #999;break-inside:avoid}
+  /* 전표 인쇄 중일 땐 전표만 */
+  body[data-printing=receipt] > *:not(#printArea){display:none!important}
+  body[data-printing=receipt] #printArea{display:block!important}
+  body[data-printing=receipt] #printArea .rc{font-size:11pt}
+  body[data-printing=receipt][data-paper=roll] #printArea .rc{font-size:9pt}
+}
+</style>
+<style id="pageStyle">@media print{@page{size:A4;margin:15mm}}</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>🎨 Design Inspiration Daily</h1>
+    <div class="date">2026-12-21 (월) · 버튼·액션 / 입력·폼 / 트렌드</div>
+  </div>
+  <button class="toggle" id="themeBtn" type="button" aria-pressed="false">다크 모드</button>
+</header>
+<nav class="toc" aria-label="오늘 항목">
+  <a href="#print">🔘 매출전표 인쇄 버튼</a>
+  <a href="#hours">⌨️ 영업시간 입력</a>
+  <a href="#sumprecise">🌀 Math.sumPrecise</a>
+</nav>
+
+<!-- ============ 1. Print receipt button ============ -->
+<section class="card" id="print" aria-labelledby="h-print">
+  <h2 id="h-print">🔘 매출전표 인쇄 버튼 — 화면 전체가 아니라 전표 한 장만, 인쇄용 모양은 따로, 카드번호는 종이에서도 가리고, 취소 거래는 색이 아니라 글자로, 인쇄 창을 닫으면 누른 버튼으로 돌아오기</h2>
+  <p class="lead">관리자 화면에서 <code>window.print()</code>만 부르면 사이드바·필터·버튼까지 종이에 찍힌다. 인쇄 버튼은 <b>무엇을 찍을지 먼저 정하고</b>(전표 한 장), 그 모양을 <code>@media print</code>로 따로 만든다. 아래 거래에서 <b>미리보기</b>를 눌러 종이에 나올 모양을 보고, <b>인쇄</b>를 누르면 실제 인쇄 창이 열린다(PDF로 저장해 봐도 됨).</p>
+  <div class="demo">
+    <div class="grid2">
+      <div>
+        <ul class="txlist" id="txList" aria-label="거래 목록"></ul>
+        <div class="ctl" style="margin-top:12px">
+          <span>용지</span>
+          <div class="seg" id="paperSeg" role="group" aria-label="용지"><button type="button" data-v="a4" aria-pressed="true">A4</button><button type="button" data-v="roll" aria-pressed="false">80mm 영수증</button></div>
+          <label class="chk"><input type="checkbox" id="monoChk"> 흑백 프린터로 보기</label>
+        </div>
+        <div class="log" id="printLog" aria-live="polite"></div>
+      </div>
+      <div>
+        <div class="paperbox" aria-label="인쇄 미리보기"><div class="paper a4" id="paper"></div></div>
+        <p class="cap">미리보기와 실제 인쇄는 <b>같은 함수가 만든 같은 마크업</b>이다. 화면용 복제본을 따로 두면 둘이 어긋난다.</p>
+      </div>
+    </div>
+  </div>
+  <pre><code>// 인쇄 버튼: 찍을 것을 정하고 → 인쇄용 영역에 그리고 → 인쇄 → 원래대로
+function printReceipt(tx, button) {
+  renderReceipt(printArea, tx);                 // 미리보기와 같은 함수
+  document.body.dataset.printing = 'receipt';   // CSS가 전표만 남기는 스위치
+  const prevTitle = document.title;
+  document.title = `매출전표_${tx.approvalNo}`;  // 크롬은 PDF 저장 파일명 기본값으로 제목을 씀
+  addEventListener('afterprint', () => {
+    document.title = prevTitle;
+    delete document.body.dataset.printing;
+    button.focus();                             // 인쇄 창 닫히면 누른 버튼으로
+    // ⚠️ 인쇄했는지 취소했는지는 알 수 없다 → "인쇄 완료"라고 말하지 않기
+  }, { once: true });
+  window.print();
+}
+
+/* CSS */
+@media print {
+  body[data-printing=receipt] &gt; *:not(#printArea) { display: none !important; }
+  body[data-printing=receipt] #printArea { display: block !important; }
+}
+@media print { @page { size: A4; margin: 15mm; } }  /* 용지는 @page로 */</code></pre>
+  <div class="note"><b>@media print</b> — 인쇄(와 인쇄 미리보기·PDF 저장)할 때만 적용되는 CSS. <b>afterprint</b> — 인쇄 창이 닫힌 뒤 오는 이벤트. 인쇄를 눌렀든 취소했든 똑같이 오므로 "인쇄 완료"를 판단할 수 없다. <b>@page size</b> — 용지 크기 힌트. 감열식 영수증 프린터는 드라이버 설정이 우선할 수 있다(추정). 전표 금액·부가세 계산 규칙은 데모용 가상 값.</div>
+</section>
+
+<!-- ============ 2. Business hours ============ -->
+<section class="card" id="hours" aria-labelledby="h-hours">
+  <h2 id="h-hours">⌨️ 영업시간 입력 — 시각은 0930·9시 반·오후 3시도 받아 24시간 표기로 정리하고, 닫는 시각이 여는 시각보다 이르면 '익일'이라고 눈에 보이게, 다음 날 영업과 겹치면 막고, 10분 단위는 몰래 반올림하지 말고 제안하기</h2>
+  <p class="lead">가맹점 영업시간은 결제 가능 시간·자동 마감·고객 노출에 쓰인다. 가장 흔한 사고는 <b>새벽 2시까지 영업</b>을 "02:00에 닫음 = 그날 오전에 닫음"으로 저장하는 것. 아래에서 시각 칸에 <code>930</code>, <code>오후 3시 반</code>, <code>2205</code>, <code>25:00</code> 같은 값을 쳐 보고, 금요일 닫는 시각을 <code>03:00</code>, 토요일 여는 시각을 <code>02:00</code>으로 바꿔 보세요.</p>
+  <div class="demo">
+    <div class="ctl">
+      <button class="btn ghost sm" type="button" id="copyMon">월요일 시간을 화~금에 복사</button>
+      <button class="btn ghost sm" type="button" id="undoCopy" hidden>복사 되돌리기</button>
+      <button class="btn ghost sm" type="button" id="overlapPreset">겹침 예시 넣기</button>
+    </div>
+    <div class="hrs" id="hrs"></div>
+    <div class="grid2" style="margin-top:12px">
+      <div>
+        <div class="summary" id="hSummary" aria-live="polite"></div>
+        <div class="checker">
+          <label for="ckDay">이 시각에 영업 중?</label>
+          <select id="ckDay"></select>
+          <input id="ckTime" value="01:30" inputmode="numeric" aria-label="확인할 시각">
+          <button class="btn sm" type="button" id="ckBtn">확인</button>
+        </div>
+        <p class="cap" id="ckOut" aria-live="polite"></p>
+      </div>
+      <div>
+        <div class="json" id="hJson" aria-label="저장될 값"></div>
+        <p class="cap">저장은 "몇 시에 닫나"가 아니라 <b>여는 시각 + 닫는 시각 + 익일 여부</b>. 분으로 바꾸면 닫는 시각이 1440(24:00)을 넘는다.</p>
+      </div>
+    </div>
+    <div class="sr-only" aria-live="polite" id="hLive"></div>
+  </div>
+  <pre><code>// 사람이 치는 여러 꼴을 분(0~1440)으로. 실패하면 이유를 돌려준다
+function parseTime(raw, { allow24 = false } = {}) {
+  const s = raw.trim().replace(/\s+/g, '');
+  let h, m = 0, m1;
+  if ((m1 = s.match(/^(오전|오후|새벽|아침|낮|저녁|밤)?(\d{1,2})시(?:(\d{1,2})분|(반))?$/))) {
+    h = +m1[2]; m = m1[4] ? 30 : +(m1[3] ?? 0);
+    const pm = ['오후','저녁','밤'].includes(m1[1]);
+    if (pm &amp;&amp; h &lt; 12) h += 12;
+    if (m1[1] === '오전' &amp;&amp; h === 12) h = 0;      // 오전 12시 = 00:00
+  } else if ((m1 = s.match(/^(\d{1,2}):(\d{2})$/))) { h = +m1[1]; m = +m1[2]; }
+  else if (/^\d{1,4}$/.test(s)) {                  // 9 → 09:00, 930 → 09:30, 2205 → 22:05
+    if (s.length &lt;= 2) h = +s; else { h = +s.slice(0, -2); m = +s.slice(-2); }
+  } else return { ok: false, msg: '시각으로 읽을 수 없어요. 예: 09:30, 930, 오후 3시' };
+  if (m &gt; 59) return { ok: false, msg: '분은 59까지예요' };
+  if (h === 24 &amp;&amp; m === 0 &amp;&amp; allow24) return { ok: true, min: 1440 };
+  if (h &gt; 23) return { ok: false, msg: '0~23시로 적어 주세요. 다음 날 새벽이면 01:00처럼 적으면 익일로 계산해요' };
+  const min = h * 60 + m;
+  if (min % 10) return { ok: false, msg: '10분 단위로 받아요', suggest: [min - min % 10, min - min % 10 + 10] };
+  return { ok: true, min };
+}
+
+// 닫는 시각 ≤ 여는 시각이면 다음 날로
+const endOf = ({ open, close }) =&gt; close &lt;= open ? close + 1440 : close;</code></pre>
+  <div class="note"><b>익일</b> — 다음 날. 22:00–02:00은 "그날 22시에 열어 <b>다음 날</b> 2시에 닫음"이다. 이걸 화면에 글자로 박아 두지 않으면 고객 노출 화면·자동 마감 배치가 서로 다르게 해석한다. 네이티브 <code>&lt;input type="time"&gt;</code>은 OS 로케일에 따라 오전/오후 표시·입력 방식이 달라 여러 줄을 빠르게 치기엔 불편할 수 있어 텍스트 칸 + 파서로 만들었다(판단). 휴일·임시휴무는 별도 예외 목록으로 두는 게 보통이다.</div>
+</section>
+
+<!-- ============ 3. Math.sumPrecise ============ -->
+<section class="card" id="sumprecise" aria-labelledby="h-sum">
+  <h2 id="h-sum">🌀 Math.sumPrecise — reduce로 더하면 순서에 따라 답이 달라지고 큰 수가 작은 수를 삼키는 문제를 한 번의 정확한 반올림으로, 단 0.1+0.2는 여전히 0.30000000000000004라서 돈은 정수(원·센트)로 더한다</h2>
+  <p class="lead"><code>Math.sumPrecise(iterable)</code>는 숫자들을 <b>중간 반올림 없이</b> 더한 뒤 마지막에 한 번만 double로 반올림한다. 그래서 순서를 바꿔도 결과가 같다. 하지만 <code>0.1</code> 자체가 이미 2진수로 정확히 0.1이 아니라서 "10진수처럼" 맞춰 주지는 않는다. 이 브라우저 지원: <span id="supChip"></span></p>
+  <div class="demo">
+    <div class="panel">
+      <h3>① 순서가 바뀌면 reduce는 답이 바뀐다</h3>
+      <div class="ctl"><span id="orderView" style="font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--text)"></span><button class="btn ghost sm" type="button" id="shuffleBtn">순서 바꾸기</button></div>
+      <table class="cmp" id="orderTbl"><thead><tr><th scope="col">방법</th><th scope="col">결과</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="panel">
+      <h3>② 달러 금액 합계 — 세 가지 방법 비교</h3>
+      <label for="amts" class="cap" style="display:block;margin:0 0 4px">금액(USD, 쉼표·줄바꿈 구분) — <code>0.1, 0.2</code>만 남겨 보세요</label>
+      <textarea class="amts" id="amts">19.99, 4.35, 1.15, 0.1, 0.2, 0.7</textarea>
+      <table class="cmp" id="usdTbl" style="margin-top:8px"><thead><tr><th scope="col">방법</th><th scope="col">원시값(String)</th><th scope="col">센트 기준</th></tr></thead><tbody></tbody></table>
+      <p class="cap">초록 줄만 "10진수 기준으로 정확"하다. sumPrecise는 reduce보다 <b>항상 같거나 더 가깝지만</b>, 문자열 "0.1"을 숫자로 바꾸는 순간 생긴 오차는 되돌리지 않는다.</p>
+    </div>
+    <div class="panel">
+      <h3>③ 경계 동작</h3>
+      <div class="edge" id="edgeBtns"></div>
+      <div class="log" id="edgeLog" aria-live="polite"></div>
+    </div>
+  </div>
+  <pre><code>// 정산 합계: 돈은 정수 최소단위(원·센트)로 바꿔서 더한다
+const toCents = (s) =&gt; {                       // "19.99" → 1999 (문자열에서 바로)
+  const [i, f = ''] = s.trim().split('.');
+  return Number(i) * 100 + Math.sign(Number(i + '1')) * Number((f + '00').slice(0, 2));
+};
+const totalCents = items.reduce((a, s) =&gt; a + toCents(s), 0); // 정수 합은 2^53까지 정확
+
+// 비율·통계 같은 '원래 실수인 값'의 합은 sumPrecise로
+const sum = typeof Math.sumPrecise === 'function'
+  ? Math.sumPrecise(values)                     // 순서 무관·중간 반올림 없음
+  : values.reduce((a, b) =&gt; a + b, 0);          // 폴백(정확도는 낮음)
+
+Math.sumPrecise([]);          // -0  (빈 배열이면 0이 아니라 -0)
+Math.sumPrecise(['1', 2]);    // TypeError — 문자열을 숫자로 바꿔 주지 않는다
+Math.sumPrecise(1, 2);        // TypeError — 인자 나열이 아니라 iterable 하나</code></pre>
+  <div class="note"><b>double</b> — JS <code>number</code>의 64비트 부동소수점 형식. 10진 소수 대부분(0.1 등)을 정확히 담지 못한다. <b>iterable</b> — 배열·Set·제너레이터처럼 <code>for...of</code>로 돌 수 있는 것. 지원: Firefox 137(2025-04), Safari 26.2(2025-12), Chrome·Edge 147(caniuse 기준) — Baseline 2026. Node.js는 아직 기본 지원이 없다는 자료가 있어 Next.js 서버 코드(SSR·Route Handler)에서 쓰려면 기능 검사가 필요하다(Node 버전별 지원은 추정·확인 필요).</div>
+</section>
+
+<div class="footer">Design Inspiration Daily · 2026-12-21 (월) · self-contained · ?embed=print|hours|sumprecise · ?theme=dark</div>
+</div>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const root=document.documentElement, qs=new URLSearchParams(location.search);
+const setTheme=t=>{root.setAttribute('data-theme',t);const b=$('#themeBtn');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'라이트 모드':'다크 모드'};
+setTheme(qs.get('theme')==='dark'||(!qs.get('theme')&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+$('#themeBtn').addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+const emb=qs.get('embed');
+if(emb&&document.getElementById(emb)){root.classList.add('embed-mode');document.getElementById(emb).classList.add('embed-show')}
+function seg(id,cb){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb(b.dataset.v)});return{get:()=>g.querySelector('[aria-pressed=true]').dataset.v}}
+const kstNow=()=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date());
+const nowStamp=()=>new Date().toLocaleTimeString('en-GB',{hourCycle:'h23',timeZone:'Asia/Seoul'});
+const logger=el=>t=>{el.textContent=`[${nowStamp()}] ${t}\n`+el.textContent};
+const won=n=>new Intl.NumberFormat('ko-KR').format(n)+'원';
+const h=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null&&k!==false));return e};
+const kstFmt=iso=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date(iso));
+
+/* ===== 1. print receipt ===== */
+(()=>{
+  const TX=[
+    {id:'t1',approvalNo:'30412877',merchant:'에이블커피 성수점',bizNo:'123-45-67890',ceo:'김에이',addr:'서울 성동구 성수이로 00',card:'신한카드',cardNo:'5409-12**-****-3021',inst:'일시불',amount:18500,status:'approved',at:'2026-12-21T09:42:10+09:00'},
+    {id:'t2',approvalNo:'30412790',merchant:'에이블커피 성수점',bizNo:'123-45-67890',ceo:'김에이',addr:'서울 성동구 성수이로 00',card:'KB국민카드',cardNo:'9445-41**-****-8810',inst:'3개월',amount:132000,status:'canceled',at:'2026-12-20T19:05:44+09:00',canceledAt:'2026-12-21T08:12:03+09:00'},
+    {id:'t3',approvalNo:null,merchant:'에이블커피 성수점',bizNo:'123-45-67890',ceo:'김에이',addr:'서울 성동구 성수이로 00',card:'현대카드',cardNo:'4061-22**-****-1094',inst:'일시불',amount:6400,status:'pending',at:'2026-12-21T09:58:31+09:00'},
+  ];
+  const STATUS={approved:['승인','ok'],canceled:['취소','bad'],pending:['승인 대기','warn']};
+  const list=$('#txList'), paper=$('#paper'), printArea=$('#printArea'), log=logger($('#printLog'));
+  let current=TX[0];
+  const paperSeg=seg('paperSeg',v=>{paper.className='paper '+v+($('#monoChk').checked?' mono':'');document.getElementById('pageStyle').textContent=v==='roll'?'@media print{@page{size:80mm 297mm;margin:4mm}}':'@media print{@page{size:A4;margin:15mm}}';log(v==='roll'?'용지: 80mm 영수증 — @page size 80mm':'용지: A4 — @page size A4')});
+  $('#monoChk').addEventListener('change',e=>paper.classList.toggle('mono',e.target.checked));
+
+  function renderReceipt(el,tx){
+    const supply=Math.round(tx.amount/1.1), vat=tx.amount-supply, cx=tx.status==='canceled';
+    const row=(k,v,cls)=>[h('dt',{textContent:k}),h('dd',{textContent:v,className:cls||''})];
+    const rc=h('div',{className:'rc'+(cx?' canceled':'')},
+      h('h4',{textContent:cx?'취소 전표':'매출 전표'}),
+      h('p',{className:'sub',textContent:'신용카드 매출전표 (고객용)'}),
+      cx?h('div',{className:'stamp'},'취소된 거래',h('small',{textContent:'취소 일시 '+kstFmt(tx.canceledAt)+' (KST)'})):null,
+      h('dl',{},...row('카드사',tx.card),...row('카드번호',tx.cardNo),...row('할부',tx.inst),...row('승인번호',tx.approvalNo),...row('거래 일시',kstFmt(tx.at)+' (KST)')),
+      h('dl',{},...row('공급가액',won(cx?-supply:supply),cx?'neg':''),...row('부가세',won(cx?-vat:vat),cx?'neg':'')),
+      h('div',{className:'tot'},h('span',{textContent:cx?'취소 금액':'합계'}),h('span',{textContent:won(tx.amount)})),
+      cx?h('div',{className:'tot'},h('span',{textContent:'실제 청구'}),h('span',{textContent:'0원'})):null,
+      h('dl',{},...row('가맹점',tx.merchant),...row('사업자번호',tx.bizNo),...row('대표자',tx.ceo),...row('주소',tx.addr)),
+      h('div',{className:'meta',textContent:`출력 ${kstNow()} (KST) · 출력자 admin@paysable · 재출력본`})
+    );
+    el.replaceChildren(rc);
+  }
+
+  function select(tx,quiet){current=tx;list.querySelectorAll('li').forEach(li=>li.setAttribute('aria-current',li.dataset.id===tx.id));renderReceipt(paper,tx);if(!quiet)log(`미리보기: ${tx.approvalNo} (${STATUS[tx.status][0]})`)}
+
+  function printReceipt(tx,btn){
+    renderReceipt(printArea,tx);
+    document.body.dataset.printing='receipt';
+    document.body.dataset.paper=paperSeg.get();
+    const prev=document.title;
+    document.title=`매출전표_${tx.approvalNo}`;
+    log(`인쇄 창 열기 — 문서 제목을 "매출전표_${tx.approvalNo}"로 (PDF 파일명 기본값)`);
+    addEventListener('afterprint',()=>{
+      document.title=prev;delete document.body.dataset.printing;delete document.body.dataset.paper;
+      btn.focus();
+      log('인쇄 창 닫힘 → 포커스를 누른 버튼으로. 인쇄했는지 취소했는지는 알 수 없어 "완료"라고 하지 않음');
+    },{once:true});
+    window.print();
+  }
+
+  TX.forEach(tx=>{
+    const [label,tone]=STATUS[tx.status];
+    const pending=tx.status==='pending';
+    const whyId='why-'+tx.id;
+    const pv=h('button',{type:'button',className:'btn ghost sm',textContent:'미리보기'});
+    pv.append(h('span',{className:'sr-only',textContent:` ${tx.card} ${won(tx.amount)}`}));
+    const pr=h('button',{type:'button',className:'btn sm',textContent:'인쇄'});
+    pr.append(h('span',{className:'sr-only',textContent:` ${tx.card} ${won(tx.amount)} 전표`}));
+    if(pending){pr.setAttribute('aria-disabled','true');pr.setAttribute('aria-describedby',whyId)}
+    pv.addEventListener('click',()=>select(tx));
+    pr.addEventListener('click',()=>{
+      if(pending){log('승인 대기 거래는 승인번호가 없어 전표를 만들 수 없음 — 버튼은 숨기지 않고 이유를 보여줌');return}
+      select(tx,true);printReceipt(tx,pr);
+    });
+    const li=h('li',{},
+      h('div',{},h('div',{className:'t1'},`${won(tx.amount)} `,h('span',{className:'pill '+tone,textContent:label})),h('div',{className:'t2',textContent:`${tx.card} ${tx.cardNo.slice(-4)} · ${kstFmt(tx.at).slice(6)}`})),
+      h('div',{className:'acts'},pv,pr),
+      pending?h('p',{className:'why',id:whyId,textContent:'승인 완료 후 인쇄할 수 있어요 (승인번호 없음)'}):null);
+    li.dataset.id=tx.id;list.append(li);
+  });
+  select(TX[0],true);
+  log('Ctrl+P로 페이지째 인쇄하면 버튼·목차는 @media print로 숨겨진다');
+})();
+
+/* ===== 2. business hours ===== */
+(()=>{
+  const DAYS=[['MON','월'],['TUE','화'],['WED','수'],['THU','목'],['FRI','금'],['SAT','토'],['SUN','일']];
+  const init=()=>DAYS.map(([k,n],i)=>({k,n,mode:i<5?'open':i===5?'open':'closed',open:i===5?600:540,close:i===5?120:1080,raw:{}}));
+  let st=init(), undoSnap=null;
+  const wrap=$('#hrs'), live=$('#hLive');
+  const pad=n=>String(n).padStart(2,'0');
+  const hm=min=>{const m=((min%1440)+1440)%1440;return min===1440?'24:00':`${pad(Math.floor(m/60))}:${pad(m%60)}`};
+  const reading=min=>{if(min===1440)return '자정(밤 12시)';const H=Math.floor(min/60),M=min%60;const ap=H<12?(H<6?'새벽':'오전'):'오후';const hh=H%12===0?12:H%12;return `${ap} ${hh}시${M?` ${M}분`:''}`};
+  const endOf=d=>d.close<=d.open?d.close+1440:d.close;
+
+  function parseTime(raw,{allow24=false,anyMinute=false}={}){
+    const s=raw.trim().replace(/\s+/g,'');
+    if(!s)return{ok:false,msg:'시각을 입력해 주세요'};
+    let H,M=0,m1;
+    if((m1=s.match(/^(오전|오후|새벽|아침|낮|저녁|밤)?(\d{1,2})시(?:(\d{1,2})분|(반))?$/))){
+      H=+m1[2];M=m1[4]?30:+(m1[3]??0);
+      if(['오후','저녁','밤'].includes(m1[1])&&H<12)H+=12;
+      if(m1[1]==='오전'&&H===12)H=0;
+    }else if((m1=s.match(/^(\d{1,2}):(\d{2})$/))){H=+m1[1];M=+m1[2]}
+    else if(/^\d{1,4}$/.test(s)){if(s.length<=2)H=+s;else{H=+s.slice(0,-2);M=+s.slice(-2)}}
+    else return{ok:false,msg:'시각으로 읽을 수 없어요. 예: 09:30, 930, 오후 3시'};
+    if(M>59)return{ok:false,msg:'분은 59까지예요'};
+    if(H===24&&M===0&&allow24)return{ok:true,min:1440};
+    if(H>23)return{ok:false,msg:'0~23시로 적어 주세요. 다음 날 새벽이면 01:00처럼 적으면 익일로 계산해요'};
+    const min=H*60+M;
+    if(min%10&&!anyMinute)return{ok:false,msg:'10분 단위로 받아요',suggest:[min-min%10,min-min%10+10]};
+    return{ok:true,min};
+  }
+
+  function validate(){
+    const issues=st.map(()=>[]);
+    st.forEach((d,i)=>{
+      if(d.mode!=='open')return;
+      if(d.raw.open||d.raw.close)return; // 개별 파싱 오류는 따로
+      if(d.open===d.close%1440&&d.close!==1440)issues[i].push({msg:"여는 시각과 닫는 시각이 같아요. 하루 종일이면 '24시간'을 고르세요"});
+    });
+    st.forEach((d,i)=>{
+      if(d.mode==='closed'||d.raw.open||d.raw.close)return;
+      const end=d.mode==='24h'?2880-1440:endOf(d); // 24h는 1440에서 끝남
+      const effEnd=d.mode==='24h'?1440:end;
+      if(effEnd<=1440)return;
+      const j=(i+1)%7,nx=st[j];
+      if(nx.mode==='closed')return;
+      const nStart=nx.mode==='24h'?0:nx.open;
+      if(effEnd-1440>nStart&&!nx.raw.open)issues[j].push({msg:`${d.n}요일 영업이 ${nx.n}요일 ${hm(effEnd-1440)}까지 이어져 ${nx.n}요일 ${hm(nStart)} 시작과 겹쳐요`,link:i});
+    });
+    return issues;
+  }
+
+  function render(focusKey){
+    const issues=validate();
+    wrap.replaceChildren();
+    st.forEach((d,i)=>{
+      const rid='h-'+d.k;
+      const row=h('div',{className:'hrow',role:'group'});row.setAttribute('aria-labelledby',rid+'-n');
+      const sel=h('select',{id:rid+'-m'});sel.setAttribute('aria-label',d.n+'요일 영업 방식');
+      [['open','영업'],['24h','24시간'],['closed','휴무']].forEach(([v,t])=>sel.append(h('option',{value:v,textContent:t,selected:d.mode===v})));
+      sel.addEventListener('change',()=>{d.mode=sel.value;d.raw={};render(rid+'-m');live.textContent=`${d.n}요일 ${sel.options[sel.selectedIndex].text}`});
+      const times=h('div',{className:'times'});
+      const msgs=[];
+      if(d.mode==='open'){
+        const mk=(field,label)=>{
+          const err=d.raw[field];
+          const inp=h('input',{id:`${rid}-${field}`,value:err?err.value:hm(field==='close'?d.close:d[field]),inputMode:'numeric',autocomplete:'off'});
+          inp.setAttribute('aria-label',`${d.n}요일 ${label}`);
+          const rdId=`${rid}-${field}-rd`;
+          const rd=h('span',{className:'rd',id:rdId});
+          if(err){inp.setAttribute('aria-invalid','true');inp.setAttribute('aria-describedby',rid+'-msg');}
+          else{
+            if(field==='close'&&d.close<=d.open)rd.append(h('span',{className:'nx',textContent:'익일'}));
+            rd.append(reading(field==='close'?d.close:d.open));
+            inp.setAttribute('aria-describedby',rdId);
+          }
+          inp.addEventListener('change',()=>commit(d,field,inp.value));
+          inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();commit(d,field,inp.value)}});
+          return h('div',{className:'tf'},inp,rd);
+        };
+        times.append(mk('open','여는 시각'),h('span',{className:'dash',textContent:'–'}),mk('close','닫는 시각'));
+        if(!d.raw.open&&!d.raw.close){const dur=endOf(d)-d.open;times.append(h('span',{className:'dur',textContent:`${Math.floor(dur/60)}시간${dur%60?` ${dur%60}분`:''}`}))}
+        ['open','close'].forEach(f=>{const e=d.raw[f];if(e)msgs.push({msg:`${f==='open'?'여는':'닫는'} 시각: ${e.msg}`,suggest:e.suggest,field:f})});
+      }else{
+        times.append(h('span',{className:'dur',textContent:d.mode==='24h'?'00:00–24:00 (하루 종일)':'영업하지 않음'}));
+      }
+      msgs.push(...issues[i]);
+      row.append(h('div',{className:'dn',id:rid+'-n',textContent:d.n+'요일'}),sel,times);
+      if(msgs.length){
+        row.dataset.invalid='true';
+        const p=h('p',{className:'rowmsg',id:rid+'-msg'});
+        msgs.forEach((m,mi)=>{
+          if(mi)p.append(h('br'));
+          p.append('⚠ '+m.msg);
+          if(m.suggest)m.suggest.forEach(sv=>{const b=h('button',{type:'button',className:'btn ghost sm',textContent:hm(sv)});b.addEventListener('click',()=>commit(d,m.field,hm(sv)));p.append(b)});
+        });
+        row.append(p);
+      }
+      wrap.append(row);
+    });
+    summarize(issues);
+    if(focusKey){const f=document.getElementById(focusKey);f&&f.focus()}
+  }
+
+  function commit(d,field,value){
+    const r=parseTime(value,{allow24:field==='close'});
+    const id=`h-${d.k}-${field}`;
+    if(!r.ok){d.raw[field]={...r,value};render(id);live.textContent=`${d.n}요일 ${field==='open'?'여는':'닫는'} 시각 오류: ${r.msg}`;return}
+    delete d.raw[field];
+    d[field]=r.min===1440&&field==='close'?1440:r.min;
+    if(field==='open'&&d.open===1440)d.open=0;
+    render(id);
+    const ov=d.close<=d.open&&d.close!==1440;
+    live.textContent=`${d.n}요일 ${field==='open'?'여는':'닫는'} 시각 ${hm(r.min)}${field==='close'&&ov?', 익일':''}`;
+  }
+
+  function label(d){if(d.mode==='closed')return'휴무';if(d.mode==='24h')return'24시간';const ov=d.close<=d.open&&d.close!==1440;return `${hm(d.open)}–${ov?'익일 ':''}${hm(d.close)}`}
+  function summarize(issues){
+    const bad=issues.some(x=>x.length)||st.some(d=>d.raw.open||d.raw.close);
+    const groups=[];
+    st.forEach((d,i)=>{const l=label(d);const g=groups[groups.length-1];if(g&&g.l===l&&g.to===i-1)g.to=i;else groups.push({l,from:i,to:i})});
+    const sumEl=$('#hSummary');sumEl.replaceChildren(h('div',{className:'cap',style:'margin:0 0 4px',textContent:'고객에게 보이는 문장'}));
+    const line=h('div',{});
+    groups.forEach((g,gi)=>{if(gi)line.append(' · ');line.append(h('span',{textContent:st[g.from].n+(g.to>g.from?(g.to-g.from>1?'–':'·')+st[g.to].n:'')+' '}),h('b',{textContent:g.l}))});
+    sumEl.append(line);
+    if(bad)sumEl.append(h('div',{style:'margin-top:6px'},h('span',{className:'pill bad',textContent:'저장 불가'}),' 빨간 줄을 먼저 고쳐 주세요'));
+    else sumEl.append(h('div',{style:'margin-top:6px'},h('span',{className:'pill ok',textContent:'저장 가능'})));
+    $('#hJson').textContent=JSON.stringify(st.map(d=>d.mode==='open'?{day:d.k,open:hm(d.open),close:hm(d.close),closesNextDay:d.close<=d.open&&d.close!==1440}:{day:d.k,closed:d.mode==='closed',allDay:d.mode==='24h'}),null,1).replace(/\n\s+/g,' ').replace(/\{ /g,'{').replace(/ \}/g,'}').replace(/\[ /,'[\n ').replace(/\}, /g,'},\n ');
+  }
+
+  $('#copyMon').addEventListener('click',()=>{
+    undoSnap=JSON.stringify(st);const m=st[0];
+    for(let i=1;i<5;i++){st[i]={...st[i],mode:m.mode,open:m.open,close:m.close,raw:{}}}
+    $('#undoCopy').hidden=false;render();live.textContent=`월요일 ${label(m)}을 화·수·목·금 4일에 적용했어요. 되돌리기 가능`;
+  });
+  $('#undoCopy').addEventListener('click',()=>{if(!undoSnap)return;st=JSON.parse(undoSnap);undoSnap=null;$('#undoCopy').hidden=true;render('copyMon');live.textContent='복사 전으로 되돌렸어요'});
+  $('#overlapPreset').addEventListener('click',()=>{st[4]={...st[4],mode:'open',open:1320,close:180,raw:{}};st[5]={...st[5],mode:'open',open:120,close:600,raw:{}};render();live.textContent='금요일 22:00–익일 03:00, 토요일 02:00 시작으로 바꿨어요. 겹침 경고를 확인하세요'});
+
+  const ckDay=$('#ckDay');DAYS.forEach(([k,n],i)=>ckDay.append(h('option',{value:i,textContent:n+'요일',selected:i===5})));
+  $('#ckBtn').addEventListener('click',()=>{
+    const r=parseTime($('#ckTime').value,{anyMinute:true});const out=$('#ckOut');
+    if(!r.ok){out.textContent='⚠ '+r.msg;return}
+    const tm=r.min;
+    const i=+ckDay.value,d=st[i],p=st[(i+6)%7];
+    const inDay=d.mode==='24h'||(d.mode==='open'&&tm>=d.open&&tm<endOf(d));
+    const pEnd=p.mode==='open'?endOf(p):0;
+    const spill=p.mode==='open'&&pEnd>1440&&tm<pEnd-1440;
+    out.textContent=inDay?`✅ 영업 중 — ${d.n}요일 영업(${label(d)})`:spill?`✅ 영업 중 — ${p.n}요일 영업이 이어지는 시간(${label(p)}). '${d.n}요일 영업시간'만 보면 휴무로 잘못 판단한다`:`⛔ 영업 종료 — ${d.n}요일 ${label(d)}`;
+  });
+
+  render();
+})();
+
+/* ===== 3. Math.sumPrecise ===== */
+(()=>{
+  const native=typeof Math.sumPrecise==='function';
+  // 폴백: Neumaier 보정 합 (근사. 스펙과 완전히 같지 않음)
+  const neumaier=xs=>{let s=0,c=0;for(const x of xs){const t=s+x;c+=Math.abs(s)>=Math.abs(x)?(s-t)+x:(x-t)+s;s=t}return s+c};
+  const sp=xs=>native?Math.sumPrecise(xs):neumaier(xs);
+  const spName=native?'Math.sumPrecise':'근사 폴백(Neumaier)';
+  $('#supChip').append(h('span',{className:'pill '+(native?'ok':'warn'),textContent:native?'지원함':'미지원 → 데모는 근사 폴백 사용'}));
+  const red=xs=>xs.reduce((a,b)=>a+b,0);
+
+  // ① order
+  const base=[1e20,0.1,-1e20,0.25,1];
+  const perms=[[0,1,2,3,4],[1,3,4,0,2],[0,2,1,3,4],[3,0,4,2,1]];
+  let pi=0;
+  const showOrder=()=>{
+    const xs=perms[pi].map(i=>base[i]);
+    $('#orderView').textContent='['+xs.map(String).join(', ')+']';
+    const tb=$('#orderTbl tbody');tb.replaceChildren(
+      h('tr',{className:'lose'},h('td',{textContent:'reduce((a,b)=>a+b)'}),h('td',{className:'num',textContent:String(red(xs))})),
+      h('tr',{className:'win'},h('td',{textContent:spName}),h('td',{className:'num',textContent:String(sp(xs))})));
+  };
+  $('#shuffleBtn').addEventListener('click',()=>{pi=(pi+1)%perms.length;showOrder()});
+  showOrder();
+
+  // ② USD
+  const toCents=s=>{const t=s.trim();if(!/^-?\d+(\.\d{1,2})?$/.test(t))return NaN;const neg=t.startsWith('-');const [i,f='']=t.replace('-','').split('.');return (neg?-1:1)*(Number(i)*100+Number((f+'00').slice(0,2)))};
+  const usd=()=>{
+    const parts=$('#amts').value.split(/[,\n]/).map(s=>s.trim()).filter(Boolean);
+    const tb=$('#usdTbl tbody');
+    const bad=parts.filter(p=>Number.isNaN(toCents(p)));
+    if(bad.length){tb.replaceChildren(h('tr',{},h('td',{colSpan:3,textContent:`⚠ 소수 둘째 자리까지의 숫자만: ${bad.join(', ')}`})));return}
+    const nums=parts.map(Number), cents=parts.map(toCents);
+    const r1=red(nums), r2=sp(nums), c=red(cents);
+    const exact=(c/100).toFixed(2);
+    const cell=v=>{const asC=Math.round(v*100);return `${(v).toFixed(2)} ${asC===c?'(반올림하면 일치)':'(어긋남)'}`};
+    tb.replaceChildren(
+      h('tr',{className:String(r1)===exact||Number(String(r1))===c/100?'':'lose'},h('td',{textContent:'reduce(Number)'}),h('td',{className:'num',textContent:String(r1)}),h('td',{className:'num',textContent:cell(r1)})),
+      h('tr',{className:String(r2)===String(c/100)?'':'lose'},h('td',{textContent:spName+'(Number)'}),h('td',{className:'num',textContent:String(r2)}),h('td',{className:'num',textContent:cell(r2)})),
+      h('tr',{className:'win'},h('td',{textContent:'정수 센트 합 ÷ 100 (표시만)'}),h('td',{className:'num',textContent:c+' ¢'}),h('td',{className:'num',textContent:exact+' (기준)'})));
+  };
+  $('#amts').addEventListener('input',usd);usd();
+
+  // ③ edges
+  const elog=logger($('#edgeLog'));
+  const run=(label,fn)=>{try{const v=fn();elog(`${label} → ${Object.is(v,-0)?'-0':String(v)}`)}catch(e){elog(`${label} → ${e.name}: ${e.message}`)}};
+  const cases=[
+    ['빈 배열',()=>native?Math.sumPrecise([]):'(미지원)', 'Math.sumPrecise([])'],
+    ['문자열 섞임',()=>native?Math.sumPrecise(['1',2]):'(미지원)', "Math.sumPrecise(['1', 2])"],
+    ['인자 나열',()=>native?Math.sumPrecise(1,2):'(미지원)', 'Math.sumPrecise(1, 2)'],
+    ['중간 오버플로',()=>`reduce=${red([1e308,1e308,-1e308])} / sumPrecise=${native?Math.sumPrecise([1e308,1e308,-1e308]):'(미지원)'}`, '[1e308, 1e308, -1e308]'],
+    ['Set도 됨',()=>native?Math.sumPrecise(new Set([0.1,0.2,0.3])):'(미지원)', 'Math.sumPrecise(new Set([0.1,0.2,0.3]))'],
+  ];
+  cases.forEach(([t,fn,code])=>{const b=h('button',{type:'button',className:'btn ghost sm',textContent:t});b.addEventListener('click',()=>run(code,fn));$('#edgeBtns').append(b)});
+  elog(native?'버튼을 눌러 경계 동작을 확인하세요':'이 브라우저엔 Math.sumPrecise가 없어 경계 동작은 확인할 수 없어요');
+})();
+})();
+</script>
+</body>
+</html>
