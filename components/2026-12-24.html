@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Design Inspiration Daily — 2026-12-24 (목)</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--surface-2:#f0f2f5;--text:#14181f;--muted:#5b6472;--border:#d9dee6;--brand:#4f46e5;--brand-ink:#fff;--brand-soft:#eef0fe;--ok:#15803d;--ok-soft:#e3f5e9;--warn:#92400e;--warn-soft:#fdf3e3;--bad:#b91c1c;--bad-soft:#fdecec;--info:#1d4ed8;--info-soft:#e6efff;--ring:#2563eb;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06)}
+[data-theme="dark"]{--bg:#0b0e13;--surface:#141922;--surface-2:#1b212c;--text:#e7ebf2;--muted:#9aa4b2;--border:#2f3846;--brand:#8b8cf9;--brand-ink:#0b0e13;--brand-soft:#20233a;--ok:#34d399;--ok-soft:#123024;--warn:#fbbf24;--warn-soft:#2b2210;--bad:#f87171;--bad-soft:#2d1515;--info:#93c5fd;--info-soft:#15223a;--ring:#60a5fa;--shadow:none}
+html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+header.top h1{font-size:1.4rem;margin:0 0 4px}.date{color:var(--muted);font-size:.92rem}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.toggle{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+nav.toc a{text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.86rem}
+nav.toc a:hover{border-color:var(--brand);color:var(--brand)}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin:0 0 26px}
+h2{font-size:1.16rem;margin:0 0 6px;line-height:1.45;text-wrap:balance}
+h3{font-size:.95rem;margin:0 0 8px}
+p.lead{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+.demo{margin-top:14px;padding:18px;border:1px dashed var(--border);border-radius:12px;background:var(--surface-2)}
+.cap{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+.note{margin-top:16px;font-size:.85rem;color:var(--muted);background:var(--surface-2);border-left:3px solid var(--brand);border-radius:6px;padding:10px 12px}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow:auto;font-size:.82rem;line-height:1.5;margin:12px 0 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.btn{cursor:pointer;font-weight:600;border-radius:10px;padding:9px 16px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:40px}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.ghost:hover{border-color:var(--brand)}
+.btn.sm{padding:5px 10px;font-size:.82rem;min-height:32px}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{cursor:pointer;border:0;background:transparent;padding:6px 12px;font-size:.82rem;min-height:34px}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:34px}
+.ctl{display:flex;gap:8px;align-items:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap;margin-bottom:10px}
+.log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:10px;min-height:44px;max-height:150px;overflow:auto;color:var(--muted);white-space:pre-wrap}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+@media (max-width:780px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;font-weight:700;border-radius:999px;padding:1px 8px;border:1px solid currentColor}
+.pill.ok{color:var(--ok);background:var(--ok-soft)}.pill.bad{color:var(--bad);background:var(--bad-soft)}.pill.warn{color:var(--warn);background:var(--warn-soft)}.pill.info{color:var(--info);background:var(--info-soft)}
+
+.json{font:11.5px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin:8px 0 0;max-height:260px;overflow:auto;white-space:pre}
+.msg{font-size:.86rem;margin:8px 0 0;min-height:1.4em}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}.msg.warn{color:var(--warn)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;min-width:0}
+.cmp{width:100%;border-collapse:collapse;font-size:.84rem}
+.cmp th,.cmp td{border-bottom:1px solid var(--border);padding:7px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.cmp th{font-size:.76rem;color:var(--muted)}
+.cmp .diff{color:var(--bad);font-weight:700}.cmp .same{color:var(--ok);font-weight:700}
+.edge{display:flex;gap:6px;flex-wrap:wrap}
+.grid2>*{min-width:0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.danger{background:var(--surface);color:var(--bad);border-color:var(--bad)}
+
+/* ---------- 1. record nav ---------- */
+.rn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px}
+@media (max-width:780px){.rn{grid-template-columns:minmax(0,1fr)}.rn-side{order:2}}
+.rn-list{list-style:none;margin:0;padding:0;font-size:.84rem}
+.rn-list li{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-left:3px solid transparent;border-bottom:1px solid var(--border)}
+.rn-list li[data-cur=true]{border-left-color:var(--brand);background:var(--brand-soft);font-weight:700}
+.rn-list small{color:var(--muted);font-weight:400;white-space:nowrap}.rn-list small.skip{color:var(--bad);font-weight:700}.rn-list small.done{color:var(--ok);font-weight:700}
+.rn-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px}
+.rn-bar .pos{margin-right:auto;font-size:.86rem;color:var(--muted);font-variant-numeric:tabular-nums}.rn-bar .pos b{color:var(--text)}
+.rn-body{min-height:132px;transition:opacity .15s}.rn-body[aria-busy=true]{opacity:.45}
+.rn-body h3{font-size:1.05rem;margin:0 0 6px}
+.rn-body dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:0;font-size:.88rem}.rn-body dt{color:var(--muted)}.rn-body dd{margin:0;font-variant-numeric:tabular-nums}
+.rn-memo{width:100%;min-height:60px;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:8px 10px;margin-top:4px;resize:vertical}
+.rn-next{font-size:.8rem;color:var(--muted);margin:10px 0 0}
+
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;margin-top:10px;cursor:pointer}
+.chk input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--brand)}
+
+/* ---------- 2. new items ---------- */
+.nf{position:relative;border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+.nf-sc{height:318px;overflow:auto;overflow-anchor:none;overscroll-behavior:contain}
+.nf ul{list-style:none;margin:0;padding:0}
+.nf-row{width:100%;display:grid;grid-template-columns:3.6em 1fr auto;gap:10px;align-items:center;text-align:left;border:0;border-bottom:1px solid var(--border);background:transparent;padding:0 14px;height:52px;cursor:pointer;font-size:.9rem}
+.nf-row:hover{background:var(--surface-2)}.nf-row:focus-visible{outline-offset:-3px}
+.nf-row time{color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums}.nf-row b{font-variant-numeric:tabular-nums}
+.nf-row.fresh{box-shadow:inset 3px 0 0 var(--brand)}
+.nf-div{display:flex;align-items:center;gap:10px;font-size:.76rem;font-weight:700;color:var(--brand);padding:4px 14px}.nf-div::before,.nf-div::after{content:"";flex:1;height:1px;background:var(--brand)}
+.nf-pill{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:2;border:0;cursor:pointer;border-radius:999px;background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:.88rem;padding:8px 16px;min-height:38px;box-shadow:0 4px 14px rgba(16,24,40,.28);white-space:nowrap}
+
+/* ---------- 3. urlpattern ---------- */
+.up label{display:block;font-size:.8rem;color:var(--muted);margin-top:8px}
+.up input{width:100%;border:1px solid var(--border);border-radius:10px;background:var(--surface);min-height:42px;padding:6px 10px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+@media (max-width:560px){.demo{padding:12px}.cmp th,.cmp td{padding:7px 4px;font-size:.78rem}.nf-row{padding:0 10px}}
+
+/* embed */
+html.embed-mode body{background:transparent}
+html.embed-mode .wrap{max-width:none;padding:8px}
+html.embed-mode header.top,html.embed-mode nav.toc,html.embed-mode .footer{display:none}
+html.embed-mode section.card{display:none}
+html.embed-mode section.card.embed-show{display:block;box-shadow:none;border:0;padding:4px}
+html.embed-mode .embed-show p.lead,html.embed-mode .embed-show pre:not(.json),html.embed-mode .embed-show .note,html.embed-mode .embed-show .long{display:none}
+html.embed-mode .embed-show h2{font-size:1rem}
+
+@media print{.toggle,nav.toc,.btn,.ctl,.log{display:none!important}section.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>🎨 Design Inspiration Daily</h1>
+    <div class="date">2026-12-24 (목) · 내비게이션 / 카드·리스트 / 트렌드</div>
+  </div>
+  <button class="toggle" id="themeBtn" type="button" aria-pressed="false">다크 모드</button>
+</header>
+<nav class="toc" aria-label="오늘 항목">
+  <a href="#recordnav">🧭 이전 건·다음 건</a>
+  <a href="#newitems">🃏 새 거래 도착 알림</a>
+  <a href="#urlpattern">🌀 URLPattern</a>
+</nav>
+
+<section class="card" id="recordnav" aria-labelledby="h-rn">
+  <h2 id="h-rn">🧭 상세 화면의 이전 건·다음 건 — 순서는 들어올 때 찍어 두고, 처리한 건이 목록에서 빠져도 건너뛰지 않게, 단축키는 켜야 동작하고, 쓰던 메모는 거래별로 지켜두기</h2>
+  <p class="lead">심사할 거래 8건을 하나씩 볼 때 목록과 상세를 오가면 클릭이 두 배다. 그런데 "다음"을 <b>지금 목록의 다음 칸</b>으로 계산하면, 처리한 건이 목록에서 빠지는 순간 한 건을 못 보고 지나친다. 순서 기준을 바꿔 가며 [확인 처리] → [다음]을 눌러 보세요.</p>
+  <div class="demo">
+    <div class="ctl"><span>순서 기준</span>
+      <div class="seg" id="rnSeg" role="group" aria-label="순서 기준"><button type="button" data-v="snap" aria-pressed="true">들어올 때 찍어 둔 순서</button><button type="button" data-v="live" aria-pressed="false">지금 목록 (함정)</button></div>
+      <button class="btn ghost sm" type="button" id="rnReset">처음부터</button>
+    </div>
+    <div class="rn">
+      <div class="panel rn-side" style="margin:0"><h3 id="rnLT">확인할 거래</h3><ol class="rn-list" id="rnList" aria-labelledby="rnLT"></ol></div>
+      <div class="panel" style="margin:0" id="rnDetail">
+        <nav class="rn-bar" aria-label="거래 넘겨 보기"><span class="pos" id="rnPos"></span>
+          <button class="btn ghost sm" type="button" id="rnPrev">← 이전</button><button class="btn ghost sm" type="button" id="rnNext">다음 →</button></nav>
+        <div class="rn-body" id="rnBody"><h3 id="rnH" tabindex="-1"></h3><dl id="rnDl"></dl></div>
+        <label for="rnMemo" style="font-size:.84rem;font-weight:700;display:block;margin-top:10px">메모 <span id="rnDraft" style="color:var(--muted);font-weight:400"></span></label>
+        <textarea class="rn-memo" id="rnMemo" placeholder="여기에 j, k를 쳐도 화면이 넘어가지 않아요"></textarea>
+        <button class="btn" type="button" id="rnDo" style="margin-top:10px">확인 처리</button>
+        <label class="chk"><input type="checkbox" id="rnAuto"> 처리하면 다음 건으로 바로 넘어가기</label>
+        <label class="chk"><input type="checkbox" id="rnKey"> 단축키 쓰기 (J 다음 · K 이전)</label>
+        <p class="rn-next" id="rnHint"></p>
+        <p class="msg" id="rnMsg" role="status"></p>
+      </div>
+    </div>
+    <div class="log" id="rnLog" role="log" tabindex="0" aria-label="요청 기록"></div>
+    <p class="cap">[다음]을 빠르게 여러 번 눌러 보면, 늦게 온 옛 응답은 버리고 마지막에 고른 건만 그린다.</p>
+  </div>
+  <pre><code>// 목록에서 상세로 들어올 때 'ID 순서'만 찍어 둔다 (내용은 저장하지 않음)
+type Trail = { ids: string[]; listUrl: string };
+
+export function neighbors(trail: Trail | null, id: string) {
+  const i = trail ? trail.ids.indexOf(id) : -1;
+  if (!trail || i &lt; 0) return null;            // 링크로 바로 열림 → 이전·다음을 그리지 않기
+  return { pos: i + 1, total: trail.ids.length,
+           prev: trail.ids[i - 1] ?? null, next: trail.ids[i + 1] ?? null };
+}
+
+// 단축키: 켰을 때만, 입력 중·한글 조합 중·조합키와 함께면 무시
+export function navKey(e: KeyboardEvent, enabled: boolean): 'next' | 'prev' | null {
+  if (!enabled || e.isComposing || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return null;
+  if ((e.target as Element).closest?.('input, textarea, select, [contenteditable]')) return null;
+  return e.code === 'KeyJ' ? 'next' : e.code === 'KeyK' ? 'prev' : null; // 한글 자판이어도 동작
+}</code></pre>
+  <div class="note"><b>스냅샷</b> — 어느 순간의 상태를 그대로 찍어 둔 사본. 여기선 거래 내용이 아니라 <b>ID의 순서만</b> 찍는다. 내용은 넘길 때마다 새로 받아야 그사이 바뀐 상태가 보인다. 글자 하나짜리 단축키는 끄거나 바꿀 수 있어야 한다는 것이 WCAG 2.1.4(레벨 A)다. 거래·금액은 데모용 가짜 데이터.</div>
+</section>
+
+<section class="card" id="newitems" aria-labelledby="h-nf">
+  <h2 id="h-nf">🃏 새 거래 도착 알림 — 읽던 줄을 밀어내지 말고 모아 뒀다가, "새 거래 3건 보기"를 누르면 한 번에, 어디까지가 새것인지 선을 긋고, 소리 안내는 묶어서 한 번만</h2>
+  <p class="lead">새 거래를 맨 위에 바로 끼우면 읽던 줄이 아래로 밀리고, 누르려던 순간이면 <b>다른 거래가 눌린다</b>. 목록을 조금 내린 뒤 방식을 바꿔 가며 [1건 도착]을 눌러 보세요.</p>
+  <div class="demo">
+    <div class="ctl"><span>방식</span>
+      <div class="seg" id="nfSeg" role="group" aria-label="새 거래를 넣는 방식"><button type="button" data-v="buf" aria-pressed="true">모아 두고 알리기</button><button type="button" data-v="keep" aria-pressed="false">자리 지키며 넣기</button><button type="button" data-v="push" aria-pressed="false">바로 끼우기 (함정)</button></div>
+    </div>
+    <div class="ctl">
+      <button class="btn ghost sm" type="button" id="nf1">1건 도착</button><button class="btn ghost sm" type="button" id="nf3">3건 몰려옴</button>
+      <button class="btn ghost sm" type="button" id="nfDup">같은 거래가 또 옴</button><button class="btn ghost sm" type="button" id="nfUpd">보이는 거래가 취소됨</button>
+      <button class="btn ghost sm" type="button" id="nfAuto" aria-pressed="false">2초마다 도착: 꺼짐</button>
+    </div>
+    <div class="nf" id="nfBox">
+      <button class="nf-pill" type="button" id="nfPill" hidden></button>
+      <div class="nf-sc" id="nfSc" tabindex="0" role="region" aria-label="실시간 거래 목록"><ul id="nfUl"></ul></div>
+    </div>
+    <p class="sr-only" id="nfLive" role="status"></p>
+    <div class="log" id="nfLog" role="log" aria-live="off" tabindex="0" aria-label="동작 기록"></div>
+    <p class="cap">맨 위를 보고 있고, 마우스도 포커스도 목록에 없을 때만 바로 넣는다. 그때는 밀려날 '읽던 줄'이 없다.</p>
+  </div>
+  <pre><code>// 지금 바로 넣어도 되는가? 맨 위에 있고, 아무도 목록을 만지고 있지 않을 때만
+const canInsertNow = (sc: HTMLElement) =&gt;
+  sc.scrollTop &lt;= 4 &amp;&amp; !sc.matches(':hover') &amp;&amp; !sc.contains(document.activeElement);
+
+function receive(s: State, incoming: Tx[], insertNow: boolean): State {
+  const known = new Set([...s.rows, ...s.buffer].map(t =&gt; t.id));
+  const fresh = incoming.filter(t =&gt; !known.has(t.id));      // 재연결 때 같은 거래가 또 온다
+  return insertNow
+    ? { ...s, rows: [...fresh, ...s.buffer, ...s.rows], buffer: [] }
+    : { ...s, buffer: [...fresh, ...s.buffer] };
+}
+
+// 자리 지키며 넣기: Safari는 스크롤 앵커링이 없어 직접 보정한다
+function prependKeepingPlace(sc: HTMLElement, insert: () =&gt; void) {
+  const top = sc.getBoundingClientRect().top;
+  const anchor = [...sc.querySelectorAll('[data-id]')]
+    .find(el =&gt; el.getBoundingClientRect().bottom &gt; top);
+  const before = anchor?.getBoundingClientRect().top ?? 0;
+  insert();                                                  // React라면 flushSync 안에서
+  if (anchor) sc.scrollTop += anchor.getBoundingClientRect().top - before;
+}</code></pre>
+  <div class="note"><b>스크롤 앵커링</b> — 화면 위쪽에 내용이 끼어들어도 보던 곳이 그대로 보이게 브라우저가 스크롤을 맞춰 주는 기능. Chrome 56·Edge 79·Firefox 66부터 되지만 Safari 정식판은 26.5까지 지원하지 않는다. 직접 보정할 땐 <code>overflow-anchor: none</code>으로 브라우저 보정을 꺼야 두 번 움직이지 않는다. 이 데모도 꺼 두었다.</div>
+</section>
+
+<section class="card" id="urlpattern" aria-labelledby="h-up">
+  <h2 id="h-up">🌀 URLPattern — /payments/:id 같은 주소 규칙을 정규식 없이, 단 도메인을 안 적으면 아무 사이트나 통과하고, 끝 슬래시는 다른 주소로 치고, 꺼낸 값은 디코딩되지 않는다</h2>
+  <p class="lead">라우터 라이브러리에서만 쓰던 <code>:id</code> 문법이 브라우저 기본 기능이 됐다. 이 브라우저 지원: <span id="upChip"></span></p>
+  <div class="demo">
+    <div class="panel up">
+      <h3>① 규칙과 주소를 고쳐 보세요</h3>
+      <div class="edge" id="upPre"></div>
+      <label for="upP">pathname 규칙</label><input id="upP" spellcheck="false" autocomplete="off">
+      <label for="upU">검사할 주소</label><input id="upU" spellcheck="false" autocomplete="off">
+      <p class="msg" id="upR" role="status"></p>
+      <pre class="json" id="upG" tabindex="0" aria-label="꺼낸 값"></pre>
+    </div>
+    <div class="panel">
+      <h3>② 주소를 화면 이름으로 — 순서가 답을 바꾼다</h3>
+      <div class="seg" id="upSeg" role="group" aria-label="규칙 순서"><button type="button" data-v="good" aria-pressed="true">구체적인 규칙 먼저</button><button type="button" data-v="bad" aria-pressed="false">:id 먼저 (함정)</button></div>
+      <table class="cmp" id="upTbl" style="margin-top:8px"><thead><tr><th scope="col">실제 주소</th><th scope="col">통계에 보낼 이름</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="panel" style="margin:0">
+      <h3>③ 헷갈리는 동작</h3>
+      <div class="edge" id="upEdge"></div>
+      <div class="log" id="upLog" role="log" tabindex="0" aria-label="실행 결과"></div>
+    </div>
+  </div>
+  <pre><code>// 구체적인 규칙을 위에. 처음 맞는 것이 이긴다
+const ROUTES = [
+  ['payment_new',    '/payments/new{/}?'],
+  ['payment_detail', '/payments/:id{/}?'],
+  ['settlement',     '/settlements/:year(\\d{4})/:month(\\d{2}){/}?'],
+] as const;
+
+const compiled = ROUTES.map(([name, pathname]) =&gt;
+  [name, new URLPattern({ pathname })] as const);       // 매번 만들지 말고 모듈에서 한 번만
+
+export const screenName = (pathname: string) =&gt;
+  compiled.find(([, p]) =&gt; p.test({ pathname }))?.[0] ?? 'unknown';
+
+// 돌아갈 주소 검사: 도메인까지 꼭 함께 적기
+const RETURN_TO = new URLPattern({ protocol: 'https', hostname: 'pay.example.com', port: '',
+                                   pathname: '/orders/:id' });
+export const isSafeReturn = (url: string) =&gt; RETURN_TO.test(url);</code></pre>
+  <div class="note"><b>그룹(group)</b> — 규칙에서 <code>:id</code>처럼 이름 붙인 자리에 들어온 값. <code>exec()</code> 결과의 <code>pathname.groups.id</code>로 꺼낸다. 지원: Chrome·Edge 95, Firefox 142, Safari 26 → 2025년 9월 Baseline(새로 지원됨). Node.js는 23.8에서 <code>node:url</code>로 들어왔고 24부터 전역이다. ③의 결과는 Chromium 159에서 실행해 확인했다.</div>
+</section>
+
+<div class="footer">Design Inspiration Daily · 2026-12-24 (목) · self-contained · ?embed=recordnav|newitems|urlpattern · ?theme=dark</div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const root=document.documentElement, qs=new URLSearchParams(location.search);
+const setTheme=t=>{root.setAttribute('data-theme',t);const b=$('#themeBtn');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'라이트 모드':'다크 모드'};
+setTheme(qs.get('theme')==='dark'||(!qs.get('theme')&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+$('#themeBtn').addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+const emb=qs.get('embed');
+if(emb&&document.getElementById(emb)){root.classList.add('embed-mode');document.getElementById(emb).classList.add('embed-show')}
+function seg(id,cb){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb(b.dataset.v)});return{get:()=>g.querySelector('[aria-pressed=true]').dataset.v}}
+const kstNow=()=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date());
+const nowStamp=()=>new Date().toLocaleTimeString('en-GB',{hourCycle:'h23',timeZone:'Asia/Seoul'});
+const logger=el=>t=>{el.textContent=`[${nowStamp()}] ${t}\n`+el.textContent};
+const won=n=>new Intl.NumberFormat('ko-KR').format(n)+'원';
+const h=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null&&k!==false));return e};
+const kstFmt=iso=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date(iso));
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ===== 1. record nav ===== */
+(()=>{
+  const DATA=[['T-3101','한빛상점',42000,'같은 카드로 3회 연속'],['T-3102','바다식당',18500,'심야 결제'],['T-3103','푸른서점',231000,'평소보다 큰 금액'],['T-3104','솔잎약국',9800,'같은 금액 반복'],['T-3105','노을카페',67000,'해외 발급 카드'],['T-3106','별빛문구',154000,'평소보다 큰 금액'],['T-3107','산들마트',38200,'심야 결제'],['T-3108','하늘공방',512000,'첫 거래']].map(([id,shop,amt,why])=>({id,shop,amt,why}));
+  const by=Object.fromEntries(DATA.map(d=>[d.id,d]));const log=logger($('#rnLog'));
+  let mode='snap',done,seen,drafts,cur,liveIdx,seq=0,shown;
+  const live=()=>DATA.filter(d=>!done.has(d.id)).map(d=>d.id);
+  const near=()=>{
+    if(mode==='snap'){const ids=DATA.map(d=>d.id),i=ids.indexOf(cur);return{pos:i+1,total:ids.length,prev:ids[i-1],next:ids[i+1]}}
+    const ids=live();return{pos:Math.min(liveIdx+1,ids.length),total:ids.length,prev:ids[liveIdx-1],next:ids[liveIdx+1]}
+  };
+  function paint(){
+    const n=near();
+    $('#rnPos').replaceChildren(h('b',{textContent:n.pos}),` / ${n.total}건`);
+    for(const[b,id,w]of[[$('#rnPrev'),n.prev,'이전'],[$('#rnNext'),n.next,'다음']]){b.setAttribute('aria-disabled',!id);b.setAttribute('aria-label',id?`${w} 거래, ${by[id].shop}`:`${w} 거래 없음`)}
+    $('#rnHint').textContent=n.next?`다음: ${by[n.next].shop} · ${won(by[n.next].amt)}`:'마지막 거래예요.';
+    const last=DATA.findIndex(d=>d.id===cur);
+    $('#rnList').replaceChildren(...DATA.map((d,i)=>{
+      const skip=!seen.has(d.id)&&i<last&&!done.has(d.id);
+      const li=h('li',{},h('span',{textContent:d.shop}),h('small',{className:done.has(d.id)?'done':skip?'skip':'',textContent:done.has(d.id)?'✓ 처리함':skip?'! 못 보고 지나침':d.id===cur?'보는 중':won(d.amt)}));
+      li.dataset.cur=d.id===cur;if(d.id===cur)li.setAttribute('aria-current','true');return li}));
+    const isDone=done.has(cur);$('#rnDo').setAttribute('aria-disabled',isDone);$('#rnDo').textContent=isDone?'✓ 처리했어요':'확인 처리';
+  }
+  function fill(){const d=by[cur];shown=cur;$('#rnH').textContent=`${d.shop} ${won(d.amt)}`;
+    $('#rnDl').replaceChildren(...[['거래번호',d.id],['확인 이유',d.why],['상태',done.has(d.id)?'확인 완료':'확인 필요']].flatMap(([a,b])=>[h('dt',{textContent:a}),h('dd',{textContent:b})]))}
+  function memo(){$('#rnMemo').value=drafts.get(cur)||'';$('#rnDraft').textContent=drafts.get(cur)?'· 쓰던 메모를 불러왔어요':''}
+  async function go(id,idx,focus){
+    cur=id;liveIdx=idx;seen.add(id);memo();paint();
+    const my=++seq,ms=200+Math.round(Math.random()*700);$('#rnBody').setAttribute('aria-busy','true');$('#rnDo').disabled=true;
+    log(`#${my} ${id} 요청 (${ms}ms 걸릴 예정)`);
+    await wait(ms);
+    if(my!==seq){log(`#${my} ${id} 응답 도착 → 이미 다른 건을 보는 중이라 버림`);return}
+    $('#rnBody').removeAttribute('aria-busy');$('#rnDo').disabled=false;fill();log(`#${my} ${id} 그림`);
+    if(focus)$('#rnH').focus({preventScroll:true});
+    else $('#rnMsg').textContent=`${near().pos}번째, ${by[cur].shop} ${won(by[cur].amt)}`;
+  }
+  function step(k,focus){const n=near(),id=n[k];if(!id){$('#rnMsg').textContent=k==='next'?'마지막 거래예요. 처음으로 돌아가지 않아요.':'첫 거래예요.';return}
+    $('#rnMsg').textContent='';go(id,k==='next'?liveIdx+1:liveIdx-1,focus)}
+  $('#rnPrev').onclick=()=>step('prev');$('#rnNext').onclick=()=>step('next');
+  $('#rnMemo').oninput=e=>{const v=e.target.value;v?drafts.set(cur,v):drafts.delete(cur);$('#rnDraft').textContent=v?'· 이 거래에만 임시 보관':''};
+  $('#rnDo').onclick=()=>{if(done.has(cur)||shown!==cur)return;done.add(cur);fill();
+    const hadNext=mode==='snap'?near().next:live()[liveIdx+1];
+    log(mode==='live'?`${cur} 처리 → 목록에서 빠짐. 그 자리에 다음 건이 당겨졌는데 순번은 그대로`:`${cur} 처리 → 찍어 둔 순서는 그대로`);
+    paint();$('#rnMsg').textContent=`${by[cur].shop} 확인 처리했어요.`;
+    if($('#rnAuto').checked&&hadNext)step('next',true)};
+  document.addEventListener('keydown',e=>{
+    if(!$('#rnKey').checked||e.isComposing||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+    if(e.target.closest?.('input:not([type=checkbox]),textarea,select,[contenteditable]'))return;
+    const k=e.code==='KeyJ'?'next':e.code==='KeyK'?'prev':null;if(k){e.preventDefault();step(k)}});
+  function reset(){done=new Set();seen=new Set();drafts=new Map();$('#rnLog').textContent='';$('#rnMsg').textContent='';cur=DATA[1].id;seen.add(DATA[0].id);fill();go(cur,1)}
+  seg('rnSeg',v=>{mode=v;reset()});$('#rnReset').onclick=reset;reset();
+})();
+
+/* ===== 2. new items ===== */
+(()=>{
+  const SH=['한빛상점','바다식당','푸른서점','솔잎약국','노을카페','별빛문구','산들마트','하늘공방'];
+  const sc=$('#nfSc'),ul=$('#nfUl'),pill=$('#nfPill'),log=logger($('#nfLog'));
+  let n=500,mode='buf',buffer=[],rows=[],tm,liveT;
+  const clock=k=>{const m=9*60+k-500;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(((m%60)+60)%60).padStart(2,'0')};
+  const mk=()=>{const k=n++;return{id:'P-'+k,shop:SH[(k*5)%8],amt:((k*37)%190+10)*500,t:clock(k),st:''}};
+  const row=(t,fresh)=>{const b=h('button',{type:'button',className:'nf-row'+(fresh?' fresh':'')},h('time',{textContent:t.t}),h('span',{},t.shop,t.st?h('span',{className:'pill bad',style:'margin-left:6px',textContent:t.st}):null),h('b',{textContent:won(t.amt)}));
+    b.dataset.id=t.id;b.onclick=()=>log(`${t.id} ${t.shop} 열기`);const li=h('li',{},b);return li};
+  const put=(list,fresh)=>{rows=[...list,...rows];ul.prepend(...list.map(t=>row(t,fresh)))};
+  function keep(fn){const top=sc.getBoundingClientRect().top;const a=[...sc.querySelectorAll('[data-id]')].find(e=>e.getBoundingClientRect().bottom>top);const b=a?a.getBoundingClientRect().top:0;fn();if(a)sc.scrollTop+=a.getBoundingClientRect().top-b}
+  const paintPill=()=>{const c=buffer.length;pill.hidden=!c;pill.textContent=`↑ 새 거래 ${c>99?'99+':c}건 보기`};
+  const say=()=>{clearTimeout(liveT);liveT=setTimeout(()=>{if(buffer.length)$('#nfLive').textContent=`새 거래 ${buffer.length}건이 있어요.`},1500)};
+  function receive(list){
+    const known=new Set([...rows,...buffer].map(t=>t.id));const f=list.filter(t=>!known.has(t.id));
+    if(!f.length){log(`${list[0].id} 이미 있는 거래 → 무시`);return}
+    f.reverse();
+    if(mode==='push'){put(f,true);log(`${f.length}건 바로 끼움 → 보던 줄이 ${f.length*52}px 밀림`);return}
+    if(mode==='keep'){keep(()=>put(f,true));log(`${f.length}건 위에 넣고 스크롤을 맞춤 → 보던 줄은 그대로`);return}
+    if(sc.scrollTop<=4&&!sc.matches(':hover')&&!sc.contains(document.activeElement)&&!buffer.length){put(f,true);log(`맨 위 + 아무도 안 만지는 중 → ${f.length}건 바로 넣음`);return}
+    buffer=[...f,...buffer];paintPill();say();log(`${f.length}건 모아 둠 (모두 ${buffer.length}건)`);
+  }
+  function flush(){if(!buffer.length)return;const c=buffer.length;ul.querySelectorAll('.nf-div').forEach(e=>e.remove());ul.querySelectorAll('.fresh').forEach(e=>e.classList.remove('fresh'));
+    ul.prepend(h('li',{className:'nf-div',textContent:'여기까지 새 거래'}));put(buffer,true);buffer=[];sc.scrollTop=0;ul.querySelector('[data-id]').focus({preventScroll:true});paintPill();clearTimeout(liveT);$('#nfLive').textContent=`새 거래 ${c}건을 목록에 넣었어요.`;log(`${c}건 표시, 첫 새 거래로 포커스`)}
+  pill.onclick=flush;
+  $('#nf1').onclick=()=>receive([mk()]);$('#nf3').onclick=()=>receive([mk(),mk(),mk()]);
+  $('#nfDup').onclick=()=>receive([{...(buffer[0]||rows[0])}]);
+  $('#nfUpd').onclick=()=>{const top=sc.getBoundingClientRect().top;const e=[...sc.querySelectorAll('[data-id]')].find(x=>x.getBoundingClientRect().top>=top&&!x.querySelector('.pill'));if(!e)return;const t=rows.find(r=>r.id===e.dataset.id);t.st='취소';const had=document.activeElement===e,fresh=e.classList.contains('fresh'),nu=row(t,fresh);e.parentNode.replaceWith(nu);if(had)nu.firstChild.focus();log(`${t.id} 상태는 제자리에서 바로 바꿈 (모아 두지 않음)`)};
+  $('#nfAuto').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=`2초마다 도착: ${on?'켜짐':'꺼짐'}`;clearInterval(tm);if(on)tm=setInterval(()=>receive([mk()]),2000)};
+  function reset(){buffer=[];rows=[];ul.replaceChildren();put(Array.from({length:20},mk).reverse(),false);paintPill();sc.scrollTop=52*4+10}
+  seg('nfSeg',v=>{mode=v;reset();$('#nfLog').textContent='';log('방식을 바꾸고 목록을 처음으로 돌렸어요')});reset();log('목록을 조금 내려 둔 상태로 시작');
+})();
+
+/* ===== 3. urlpattern ===== */
+(()=>{
+  const ok='URLPattern' in window;
+  $('#upChip').append(h('span',{className:'pill '+(ok?'ok':'warn'),textContent:ok?'✓ 지원':'미지원 — 결과가 비어 있어요'}));
+  const need=f=>()=>{if(!ok)return'이 브라우저는 아직 지원하지 않아요';try{return f()}catch(e){return `${e.name}: ${e.message}`}};
+  const P=$('#upP'),U=$('#upU');
+  const run=()=>{const r=$('#upR'),g=$('#upG');if(!ok){r.textContent='이 브라우저는 아직 URLPattern을 지원하지 않아요.';g.textContent='';return}
+    try{const pat=new URLPattern({pathname:P.value});if(!URL.canParse(U.value)){r.className='msg warn';r.textContent='주소는 https://부터 다 적어야 해요. 경로만 넣으면 맞는지 볼 수 없어요.';g.textContent='exec() → null';return}
+      const m=pat.exec(U.value);r.className='msg '+(m?'ok':'bad');r.textContent=m?'✓ 맞아요':'✕ 안 맞아요';g.textContent=m?'pathname.groups = '+JSON.stringify(m.pathname.groups,(k,v)=>v===undefined?'(undefined)':v,2):'exec() → null'}
+    catch(e){r.className='msg bad';r.textContent='규칙을 읽을 수 없어요.';g.textContent=e.message}};
+  P.oninput=U.oninput=run;
+  const D='https://pay.example.com';
+  [['상세','/payments/:id',D+'/payments/T-3101'],['끝 슬래시','/payments/:id',D+'/payments/T-3101/'],['끝 슬래시 허용','/payments/:id{/}?',D+'/payments/T-3101/'],['숫자만','/settlements/:year(\\d{4})/:month(\\d{2})',D+'/settlements/2026/12'],['있어도 없어도','/settlements/:year/:month?',D+'/settlements/2026'],['나머지 전부','/files/*',D+'/files/2026/12/a.pdf']].forEach(([t,p,u])=>$('#upPre').append(h('button',{type:'button',className:'btn ghost sm',textContent:t,onclick(){P.value=p;U.value=u;run()}})));
+  P.value='/payments/:id';U.value=D+'/payments/T-3101';run();
+  const R={payment_new:'/payments/new{/}?',payment_detail:'/payments/:id{/}?',settlement:'/settlements/:year(\\d{4})/:month(\\d{2}){/}?'};
+  const T=[['/payments/T-3101','payment_detail'],['/payments/new','payment_new'],['/settlements/2026/12/','settlement'],['/settlements/latest','unknown']];
+  const table=v=>{const names=v==='good'?['payment_new','payment_detail','settlement']:['payment_detail','payment_new','settlement'];
+    $('#upTbl tbody').replaceChildren(...T.map(([p,want])=>{const got=ok?(names.find(k=>new URLPattern({pathname:R[k]}).test({pathname:p}))??'unknown'):'(미지원)';const good=got===want;
+      return h('tr',{},h('td',{},h('code',{textContent:p})),h('td',{className:good?'same':'diff',textContent:`${good?'✓':'✕'} ${got}${good||!ok?'':' — 등록 화면이 상세로 집계됨'}`}))}))};
+  seg('upSeg',table);table('good');
+  const l=logger($('#upLog'));const J=JSON.stringify;
+  [['도메인을 안 적으면',()=>`{pathname:'/orders/:id'} + https://evil.example/orders/1 → ${new URLPattern({pathname:'/orders/:id'}).test('https://evil.example/orders/1')}  // 적지 않은 칸은 '아무거나'`],
+   ['도메인까지 적으면',()=>`→ ${new URLPattern({protocol:'https',hostname:'pay.example.com',port:'',pathname:'/orders/:id'}).test('https://evil.example/orders/1')}`],
+   ['한글 값 꺼내기',()=>{const v=new URLPattern({pathname:'/m/:name'}).exec('https://a.com/m/한빛상점').pathname.groups.name;return `${v}\n  decodeURIComponent → ${decodeURIComponent(v)}`}],
+   ['경로만 넣으면',()=>`test('/payments/1') → ${new URLPattern({pathname:'/payments/:id'}).test('/payments/1')}\n  test({pathname:'/payments/1'}) → ${new URLPattern({pathname:'/payments/:id'}).test({pathname:'/payments/1'})}`],
+   ['대소문자',()=>`'/Payments' 규칙에 '/payments' → ${new URLPattern({pathname:'/Payments'}).test({pathname:'/payments'})}, ignoreCase: true면 → ${new URLPattern({pathname:'/Payments'},{ignoreCase:true}).test({pathname:'/payments'})}`],
+   ['쿼리 순서',()=>`{search:'tab=:t'} 규칙에 ?a=1&tab=x → ${new URLPattern({search:'tab=:t'}).test('https://a.com/?a=1&tab=x')}  // 쿼리는 URLSearchParams로 읽기`],
+   ['같은 이름 두 번',()=>J(new URLPattern({pathname:'/a/:id/b/:id'}))]
+  ].forEach(([t,f])=>$('#upEdge').append(h('button',{type:'button',className:'btn ghost sm',textContent:t,onclick(){l(need(f)())}})));
+  l('버튼을 눌러 결과를 확인하세요');
+})();
+})();
+</script>
+</body>
+</html>

@@ -30,11 +30,16 @@
   <header class="top">
     <div>
       <h1>🎨 Design Inspiration Daily — 라이브 예시</h1>
-      <div class="sub">컴포넌트·패턴 동작 데모 모음 · 총 110일치 · 갱신 2026-12-23</div>
+      <div class="sub">컴포넌트·패턴 동작 데모 모음 · 총 111일치 · 갱신 2026-12-24</div>
     </div>
     <button class="theme-btn" id="themeBtn" aria-label="라이트/다크 전환">🌓 테마</button>
   </header>
   <div class="grid">
+    <a class="entry" href="./2026-12-24.html">
+      <div class="date">2026-12-24 <span class="dow">(목)</span></div>
+      <ul class="items"><li>🧭 상세 화면의 이전 건·다음 건 — 순서는 들어올 때 찍어 두고, 처리한 건이 목록에서 빠져도 건너뛰지 않게, 단축키는 켜야 동작하고, 쓰던 메모는 거래별로 지켜두기</li><li>🃏 새 거래 도착 알림 — 읽던 줄을 밀어내지 말고 모아 뒀다가, "새 거래 3건 보기"를 누르면 한 번에, 어디까지가 새것인지 선을 긋고, 소리 안내는 묶어서 한 번만</li><li>🌀 URLPattern — /payments/:id 같은 주소 규칙을 정규식 없이, 단 도메인을 안 적으면 아무 사이트나 통과하고, 끝 슬래시는 다른 주소로 치고, 꺼낸 값은 디코딩되지 않는다</li></ul>
+    </a>
+
     <a class="entry" href="./2026-12-23.html">
       <div class="date">2026-12-23 <span class="dow">(수)</span></div>
       <ul class="items"><li>💳 카드 두 장으로 나눠 결제 — 금액은 한 칸만 적게 하고 나머지는 계산해 주고, 한 장만 승인된 순간을 '실패'라고 부르지 말고, 남은 금액을 다른 카드로 내거나 모두 취소하게</li><li>⌨️ 수수료율(%) 입력 — 0.025인지 2.5인지 몰래 추측하지 말고 묻고, 바뀐 폭은 %p로, 10만원이면 얼마인지 바로 보여주고, 저장은 소수가 아니라 정수(bp)로</li><li>🌀 JSON.parse의 context.source와 JSON.rawJSON — 16자리 이상 거래 ID의 끝자리가 조용히 바뀌는 문제를 원문으로 되살리고, 보낼 때도 숫자 그대로, 단 가장 좋은 답은 여전히 ID를 문자열로 받는 것</li></ul>
