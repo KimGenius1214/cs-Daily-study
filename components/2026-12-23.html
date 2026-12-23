@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Design Inspiration Daily — 2026-12-23 (수)</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--surface-2:#f0f2f5;--text:#14181f;--muted:#5b6472;--border:#d9dee6;--brand:#4f46e5;--brand-ink:#fff;--brand-soft:#eef0fe;--ok:#15803d;--ok-soft:#e3f5e9;--warn:#92400e;--warn-soft:#fdf3e3;--bad:#b91c1c;--bad-soft:#fdecec;--info:#1d4ed8;--info-soft:#e6efff;--ring:#2563eb;--radius:16px;--shadow:0 1px 2px rgba(16,24,40,.06)}
+[data-theme="dark"]{--bg:#0b0e13;--surface:#141922;--surface-2:#1b212c;--text:#e7ebf2;--muted:#9aa4b2;--border:#2f3846;--brand:#8b8cf9;--brand-ink:#0b0e13;--brand-soft:#20233a;--ok:#34d399;--ok-soft:#123024;--warn:#fbbf24;--warn-soft:#2b2210;--bad:#f87171;--bad-soft:#2d1515;--info:#93c5fd;--info-soft:#15223a;--ring:#60a5fa;--shadow:none}
+html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 20px 60px}
+header.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+header.top h1{font-size:1.4rem;margin:0 0 4px}.date{color:var(--muted);font-size:.92rem}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+.toggle{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 14px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 26px}
+nav.toc a{text-decoration:none;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.86rem}
+nav.toc a:hover{border-color:var(--brand);color:var(--brand)}
+section.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 22px;margin:0 0 26px}
+h2{font-size:1.16rem;margin:0 0 6px;line-height:1.45;text-wrap:balance}
+h3{font-size:.95rem;margin:0 0 8px}
+p.lead{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+.demo{margin-top:14px;padding:18px;border:1px dashed var(--border);border-radius:12px;background:var(--surface-2)}
+.cap{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+.note{margin-top:16px;font-size:.85rem;color:var(--muted);background:var(--surface-2);border-left:3px solid var(--brand);border-radius:6px;padding:10px 12px}
+pre{background:#0d1117;color:#e6edf3;border-radius:10px;padding:14px 16px;overflow:auto;font-size:.82rem;line-height:1.5;margin:12px 0 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.btn{cursor:pointer;font-weight:600;border-radius:10px;padding:9px 16px;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:40px}
+.btn.ghost{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn.ghost:hover{border-color:var(--brand)}
+.btn.sm{padding:5px 10px;font-size:.82rem;min-height:32px}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{cursor:pointer;border:0;background:transparent;padding:6px 12px;font-size:.82rem;min-height:34px}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--brand);color:var(--brand-ink);font-weight:700}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:34px}
+.ctl{display:flex;gap:8px;align-items:center;font-size:.82rem;color:var(--muted);flex-wrap:wrap;margin-bottom:10px}
+.log{font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin-top:10px;min-height:44px;max-height:150px;overflow:auto;color:var(--muted);white-space:pre-wrap}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+@media (max-width:780px){.grid2{grid-template-columns:1fr}}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;font-weight:700;border-radius:999px;padding:1px 8px;border:1px solid currentColor}
+.pill.ok{color:var(--ok);background:var(--ok-soft)}.pill.bad{color:var(--bad);background:var(--bad-soft)}.pill.warn{color:var(--warn);background:var(--warn-soft)}.pill.info{color:var(--info);background:var(--info-soft)}
+
+.json{font:11.5px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--surface);color:var(--muted);border:1px solid var(--border);border-radius:10px;padding:8px 10px;margin:8px 0 0;max-height:260px;overflow:auto;white-space:pre}
+.msg{font-size:.86rem;margin:8px 0 0;min-height:1.4em}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}.msg.warn{color:var(--warn)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px;min-width:0}
+.cmp{width:100%;border-collapse:collapse;font-size:.84rem}
+.cmp th,.cmp td{border-bottom:1px solid var(--border);padding:7px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.cmp th{font-size:.76rem;color:var(--muted)}
+.cmp .diff{color:var(--bad);font-weight:700}.cmp .same{color:var(--ok);font-weight:700}
+.edge{display:flex;gap:6px;flex-wrap:wrap}
+.grid2>*{min-width:0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.danger{background:var(--surface);color:var(--bad);border-color:var(--bad)}
+
+/* ---------- 1. split pay ---------- */
+.sp-total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px}
+.sp-total b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.sp-row{border:1px solid var(--border);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;margin-bottom:8px}
+.sp-row[data-s=ok]{border-color:var(--ok)}.sp-row[data-s=bad]{border-color:var(--bad)}
+.sp-row .who{font-size:.8rem;color:var(--muted);display:block}
+.sp-row select{border:1px solid var(--border);border-radius:8px;background:var(--surface);min-height:40px;padding:4px 8px;font-weight:600;max-width:100%}
+.sp-amt{display:flex;align-items:center;gap:6px;font-weight:700;font-variant-numeric:tabular-nums}
+.sp-amt input{width:8.2em;text-align:right;border:1px solid var(--border);border-radius:8px;background:var(--surface);min-height:40px;padding:4px 10px;font-weight:700}
+.sp-amt input[aria-invalid=true]{border-color:var(--bad)}
+.sp-row .sub{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.sp-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--surface-2);border:1px solid var(--border);margin:4px 0 12px}
+.sp-bar i{display:block;transition:width .2s}
+.sp-bar i:first-child{background:var(--brand)}.sp-bar i:last-child{background:repeating-linear-gradient(45deg,var(--info) 0 5px,transparent 5px 9px)}
+.half{border:2px solid var(--warn);border-radius:12px;padding:14px;background:var(--surface);margin-top:12px}
+.half h3{margin:0 0 4px}.half p{margin:0 0 10px;font-size:.88rem}
+.half dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0 0 12px;font-size:.9rem}.half dt{color:var(--muted)}.half dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.half .acts{display:flex;gap:8px;flex-wrap:wrap}
+.half select{border:1px solid var(--border);border-radius:8px;background:var(--surface);min-height:40px;padding:4px 8px}
+
+/* ---------- 2. rate ---------- */
+.rt label.t{display:block;font-weight:700;font-size:.92rem}
+.rt .hint{font-size:.8rem;color:var(--muted);margin:0 0 6px}
+.rt-in{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:hidden}
+.rt-in:focus-within{outline:3px solid var(--ring);outline-offset:2px}
+.rt-in[data-bad=true]{border-color:var(--bad)}
+.rt-in input{border:0;background:transparent;width:7em;min-height:46px;padding:4px 4px 4px 12px;text-align:right;font-size:1.15rem;font-weight:700;outline:none;font-variant-numeric:tabular-nums}
+.rt-in span{padding:0 14px 0 4px;color:var(--muted);font-weight:700}
+.rt-sug{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.rt-out{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:0;font-size:.9rem}
+.rt-out dt{color:var(--muted)}.rt-out dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;margin-top:10px;cursor:pointer}
+.chk input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--brand)}
+
+/* ---------- 3. json ---------- */
+#jsIn{width:100%;min-height:158px;border:1px solid var(--border);border-radius:10px;background:var(--surface);padding:10px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical}
+@media (max-width:560px){.demo{padding:12px}.sp-row{grid-template-columns:1fr}.sp-amt{justify-content:flex-start}.cmp th,.cmp td{padding:7px 4px;font-size:.78rem}}
+
+/* embed */
+html.embed-mode body{background:transparent}
+html.embed-mode .wrap{max-width:none;padding:8px}
+html.embed-mode header.top,html.embed-mode nav.toc,html.embed-mode .footer{display:none}
+html.embed-mode section.card{display:none}
+html.embed-mode section.card.embed-show{display:block;box-shadow:none;border:0;padding:4px}
+html.embed-mode .embed-show p.lead,html.embed-mode .embed-show pre:not(.json),html.embed-mode .embed-show .note,html.embed-mode .embed-show .long{display:none}
+html.embed-mode .embed-show h2{font-size:1rem}
+
+@media print{.toggle,nav.toc,.btn,.ctl,.log{display:none!important}section.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>🎨 Design Inspiration Daily</h1>
+    <div class="date">2026-12-23 (수) · 결제·체크아웃 / 입력·폼 / 트렌드</div>
+  </div>
+  <button class="toggle" id="themeBtn" type="button" aria-pressed="false">다크 모드</button>
+</header>
+<nav class="toc" aria-label="오늘 항목">
+  <a href="#splitpay">💳 카드 두 장으로 나눠 결제</a>
+  <a href="#rate">⌨️ 수수료율(%) 입력</a>
+  <a href="#jsonsource">🌀 JSON 원문 읽기·rawJSON</a>
+</nav>
+
+<section class="card" id="splitpay" aria-labelledby="h-sp">
+  <h2 id="h-sp">💳 카드 두 장으로 나눠 결제 — 금액은 한 칸만 적게 하고 나머지는 계산해 주고, 한 장만 승인된 순간을 '실패'라고 부르지 말고, 남은 금액을 다른 카드로 내거나 모두 취소하게</h2>
+  <p class="lead">나눠 결제의 어려움은 입력이 아니라 <b>첫 카드는 승인됐는데 둘째 카드가 거절된 순간</b>이다. 이때 "결제 실패"만 띄우면 이미 빠져나간 돈을 설명하지 못한다. 아래에서 둘째 카드 결과를 바꿔 가며 결제해 보세요.</p>
+  <div class="demo">
+    <div class="ctl"><span>둘째 카드 결과</span>
+      <div class="seg" id="spSeg" role="group" aria-label="둘째 카드 결과"><button type="button" data-v="ok" aria-pressed="false">승인</button><button type="button" data-v="bad" aria-pressed="true">한도 초과로 거절</button></div>
+      <label class="chk" style="margin:0"><input type="checkbox" id="spCf"> 첫 카드 취소 응답이 늦어짐</label>
+    </div>
+    <div class="grid2">
+      <div class="panel" style="margin:0">
+        <p class="sp-total"><span>결제할 금액</span><b id="spTotal"></b></p>
+        <div class="sp-row" id="spR0">
+          <div><label class="who" for="spS0">첫 번째 카드</label><select id="spS0"></select></div>
+          <div class="sp-amt"><input id="spAmt" inputmode="numeric" autocomplete="off" aria-label="첫 번째 카드로 낼 금액, 원" aria-describedby="spErr"> 원</div>
+          <div class="sub"><span id="spI0"></span><span id="spT0"></span></div>
+        </div>
+        <div class="sp-row" id="spR1">
+          <div><label class="who" for="spS1">두 번째 카드</label><select id="spS1"></select></div>
+          <div class="sp-amt"><output id="spRest" for="spAmt"></output></div>
+          <div class="sub"><span id="spI1"></span><span id="spT1">나머지 전부 · 자동 계산</span></div>
+        </div>
+        <div class="sp-bar" aria-hidden="true"><i id="spB0"></i><i id="spB1"></i></div>
+        <div class="ctl" id="spQuick" style="margin:0"><button class="btn ghost sm" type="button" data-q="half">반반</button><button class="btn ghost sm" type="button" data-q="inst">둘 다 할부 되게</button></div>
+        <p class="msg bad" id="spErr"></p>
+        <button class="btn" type="button" id="spPay" style="width:100%"></button>
+        <div class="half" id="spHalf" hidden>
+          <h3 id="spHT" tabindex="-1"></h3><p id="spHP"></p><dl id="spHD"></dl><div class="acts" id="spHA"></div>
+        </div>
+        <p class="msg" id="spMsg" role="status"></p>
+      </div>
+      <div>
+        <p class="cap" style="margin:0">서버가 들고 있는 주문 상태</p>
+        <pre class="json" id="spJson" tabindex="0" aria-label="서버 주문 상태"></pre>
+        <p class="cap">화면의 문장은 모두 <b>remaining</b>과 <b>status</b>에서 나온다. 새로고침해도 이 상태를 조회해 같은 화면으로 돌아와야 한다.</p>
+        <button class="btn ghost sm" type="button" id="spReset" style="margin-top:8px">처음부터</button>
+      </div>
+    </div>
+  </div>
+  <pre><code>type Part = { id: string; card: string; amount: number;
+              status: 'pending' | 'approved' | 'declined' | 'canceling' | 'canceled' };
+type Order = { total: number; parts: Part[]; expiresAt: string };
+
+const sum = (o: Order, ...s: Part['status'][]) =&gt;
+  o.parts.filter(p =&gt; s.includes(p.status)).reduce((a, p) =&gt; a + p.amount, 0);
+
+// 화면은 '마지막 응답'이 아니라 '주문 전체'로 고른다
+export function viewOf(o: Order) {
+  const paid = sum(o, 'approved');
+  if (sum(o, 'canceling') &gt; 0) return { view: 'canceling' };          // 아직 취소됐다고 말하지 않기
+  if (sum(o, 'pending') &gt; 0) return { view: 'processing' };
+  if (paid === o.total) return { view: 'done' };
+  if (paid &gt; 0) return { view: 'partial', paid, remaining: o.total - paid };
+  return { view: 'editing' };
+}</code></pre>
+  <div class="note"><b>부분 승인 상태</b> — 주문 금액의 일부만 승인되어 주문은 아직 끝나지 않은 상태. 이 상태엔 반드시 끝나는 시각이 있어야 하고, 그 시각이 지나면 <b>서버가</b> 승인된 건을 취소한다(브라우저 타이머는 창을 닫으면 사라진다). 카드 이름·금액·30분 기한은 데모용이다. 할부 5만원 기준은 국내에서 흔한 기준을 적용한 것이니 실제 조건은 카드사·PG 계약에서 확인.</div>
+</section>
+
+<section class="card" id="rate" aria-labelledby="h-rate">
+  <h2 id="h-rate">⌨️ 수수료율(%) 입력 — 0.025인지 2.5인지 몰래 추측하지 말고 묻고, 바뀐 폭은 %p로, 10만원이면 얼마인지 바로 보여주고, 저장은 소수가 아니라 정수(bp)로</h2>
+  <p class="lead">비율 칸은 숫자 하나를 잘못 적어도 형식은 멀쩡하다. 2.5를 적으려다 25를 적어도 '올바른 숫자'다. 그래서 형식 검사보다 <b>결과를 보여주는 일</b>이 오타를 더 잘 잡는다. 예시 값을 눌러 보세요.</p>
+  <div class="demo">
+    <div class="ctl"><span>이렇게 적으면</span><div class="edge" id="rtEx"></div></div>
+    <div class="grid2">
+      <div class="panel rt" style="margin:0">
+        <label class="t" for="rtIn">가맹점 수수료율</label>
+        <p class="hint" id="rtHint">지금 2.20% · 0~10% 사이, 소수 둘째 자리까지</p>
+        <div class="rt-in" id="rtBox"><input id="rtIn" inputmode="decimal" autocomplete="off" aria-describedby="rtHint rtMsg"><span aria-hidden="true">%</span></div>
+        <p class="msg" id="rtMsg"></p>
+        <div class="rt-sug" id="rtSug"></div>
+        <label class="chk" id="rtCkW" hidden><input type="checkbox" id="rtCk"> <span id="rtCkT"></span></label>
+        <button class="btn" type="button" id="rtSave" style="margin-top:12px">저장</button>
+        <p class="msg" id="rtSaved" role="status"></p>
+      </div>
+      <div>
+        <div class="panel">
+          <h3>10만원이 결제되면</h3>
+          <dl class="rt-out" id="rtOut"></dl>
+        </div>
+        <p class="cap" style="margin:0">문자열로 옮길 때와 곱할 때</p>
+        <table class="cmp" id="rtTbl"><thead><tr><th scope="col">방법</th><th scope="col">bp 값</th></tr></thead><tbody></tbody></table>
+        <p class="cap">1.15를 눌러 보면 <b>1.15 × 100</b>이 115가 아니라서, 버림하면 114bp가 된다.</p>
+      </div>
+    </div>
+  </div>
+  <pre><code>// bp(베이시스 포인트): 1bp = 0.01%. 2.5% = 250bp → 정수로 저장·비교·계산
+type Parsed = { ok: true; bp: number } | { ok: false; why: 'empty' | 'format' | 'comma' | 'precision' };
+
+export function parseRate(raw: string): Parsed {
+  const s = raw.normalize('NFKC').replace(/[\s%]/g, '');    // 전각 숫자·%·공백은 조용히 정리
+  if (!s) return { ok: false, why: 'empty' };
+  if (/^\d+,\d+$/.test(s)) return { ok: false, why: 'comma' }; // 2,5 → 2.5인지 묻기
+  const m = /^(\d+)(?:\.(\d*))?$/.exec(s);
+  if (!m) return { ok: false, why: 'format' };
+  const frac = (m[2] ?? '').replace(/0+$/, '');
+  if (frac.length &gt; 2) return { ok: false, why: 'precision' }; // 몰래 반올림하지 않기
+  return { ok: true, bp: Number(m[1]) * 100 + Number(frac.padEnd(2, '0')) };
+}
+
+export const formatRate = (bp: number) =&gt; (bp / 100).toFixed(2) + '%';
+export const feeOf = (amount: number, bp: number) =&gt; Math.floor((amount * bp) / 10000); // 버림 여부는 정책</code></pre>
+  <div class="note"><b>%p(퍼센트포인트)</b> — 두 비율의 단순한 차이. 2.2%에서 2.5%는 <b>0.3%p</b> 오른 것이고, 비율로는 약 13.6% 오른 것이다. "0.3% 올랐다"고 쓰면 두 뜻으로 읽힌다. 상한 10%·현재 2.20%·원 미만 버림은 데모용 가정이다.</div>
+</section>
+
+<section class="card" id="jsonsource" aria-labelledby="h-js">
+  <h2 id="h-js">🌀 JSON.parse의 context.source와 JSON.rawJSON — 16자리 이상 거래 ID의 끝자리가 조용히 바뀌는 문제를 원문으로 되살리고, 보낼 때도 숫자 그대로, 단 가장 좋은 답은 여전히 ID를 문자열로 받는 것</h2>
+  <p class="lead"><code>JSON.parse</code>는 숫자를 모두 <code>number</code>로 바꾼다. <code>9007199254740991</code>보다 큰 정수는 에러 없이 근처 값이 된다. 이제 reviver의 세 번째 인자로 <b>바뀌기 전 글자</b>를 볼 수 있다. 이 브라우저 지원: <span id="jsChip"></span></p>
+  <div class="demo">
+    <div class="panel">
+      <h3>① 응답 원문을 고쳐 보세요</h3>
+      <textarea id="jsIn" spellcheck="false" aria-label="서버 응답 JSON 원문"></textarea>
+      <p class="msg bad" id="jsErr" role="status"></p>
+      <table class="cmp" id="jsTbl"><thead><tr><th scope="col">필드</th><th scope="col">서버가 보낸 글자</th><th scope="col">그냥 JSON.parse</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="panel">
+      <h3>② 다시 서버로 보낼 때</h3>
+      <div class="edge" id="jsSend"></div>
+      <div class="log" id="jsLog" role="log" tabindex="0" aria-label="보내기 결과"></div>
+    </div>
+    <div class="panel" style="margin:0">
+      <h3>③ 헷갈리는 동작</h3>
+      <div class="edge" id="jsEdge"></div>
+      <div class="log" id="jsLog2" role="log" tabindex="0" aria-label="실행 결과"></div>
+    </div>
+  </div>
+  <pre><code>// 어떤 필드가 ID인지 '이름'으로 정한다.
+// '큰 숫자일 때만 문자열'로 하면 값에 따라 타입이 number였다 string이었다 한다
+const ID_KEYS = new Set(['transferId', 'settlementId']);
+
+export function parseWithIds(text: string) {
+  return JSON.parse(text, function (key, value, context) {
+    if (!ID_KEYS.has(key) || typeof value !== 'number') return value;
+    if (context?.source === undefined) {
+      // 미지원 환경: 안전 범위를 넘었다면 이미 틀린 값. 조용히 넘기지 않기
+      if (!Number.isSafeInteger(value)) throw new Error(`${key}: 정밀도를 잃은 숫자`);
+      return String(value);
+    }
+    return context.source;                    // "1234567890123456789"
+  });
+}
+
+// res.json()에는 reviver를 넣을 수 없다 → text()로 받아서 직접
+const data = parseWithIds(await res.text());
+
+// 서버가 꼭 숫자로 받아야 할 때만
+JSON.stringify({ transferId: JSON.rawJSON(data.transferId) });
+// {"transferId":1234567890123456789}</code></pre>
+  <div class="note"><b>reviver</b> — <code>JSON.parse</code>의 두 번째 인자. 값 하나를 읽을 때마다 불려 원하는 값으로 바꿀 수 있는 함수. 지원: Chrome·Edge 114, Firefox 135, Safari 18.4 → Baseline 2025-03(새로 지원됨), Node.js 21부터. TypeScript의 lib 타입에 세 번째 인자가 없다면 직접 선언해야 한다(버전별 지원 여부는 확인하지 않음).</div>
+</section>
+
+<div class="footer">Design Inspiration Daily · 2026-12-23 (수) · self-contained · ?embed=splitpay|rate|jsonsource · ?theme=dark</div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const root=document.documentElement, qs=new URLSearchParams(location.search);
+const setTheme=t=>{root.setAttribute('data-theme',t);const b=$('#themeBtn');b.setAttribute('aria-pressed',t==='dark');b.textContent=t==='dark'?'라이트 모드':'다크 모드'};
+setTheme(qs.get('theme')==='dark'||(!qs.get('theme')&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+$('#themeBtn').addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+const emb=qs.get('embed');
+if(emb&&document.getElementById(emb)){root.classList.add('embed-mode');document.getElementById(emb).classList.add('embed-show')}
+function seg(id,cb){const g=document.getElementById(id);g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb(b.dataset.v)});return{get:()=>g.querySelector('[aria-pressed=true]').dataset.v}}
+const kstNow=()=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date());
+const nowStamp=()=>new Date().toLocaleTimeString('en-GB',{hourCycle:'h23',timeZone:'Asia/Seoul'});
+const logger=el=>t=>{el.textContent=`[${nowStamp()}] ${t}\n`+el.textContent};
+const won=n=>new Intl.NumberFormat('ko-KR').format(n)+'원';
+const h=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids.filter(k=>k!=null&&k!==false));return e};
+const kstFmt=iso=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date(iso));
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ===== 1. split pay ===== */
+(()=>{
+  const TOTAL=128000, MIN=1000, INST=50000;
+  const CARDS=[['blue','파랑카드 •••• 1204'],['green','초록카드 •••• 8831'],['yellow','노랑카드 •••• 5570']];
+  const nm=id=>CARDS.find(c=>c[0]===id)[1];
+  const seg1=seg('spSeg'), amt=$('#spAmt'), pay=$('#spPay'), half=$('#spHalf'), msg=$('#spMsg');
+  let first=60000, parts=[], phase='edit', exp='', run=0;
+  const opts=(sel,ex,cur)=>{sel.replaceChildren(...CARDS.filter(c=>!ex.includes(c[0])).map(c=>h('option',{value:c[0],textContent:c[1],selected:c[0]===cur})))};
+  const s0=$('#spS0'), s1=$('#spS1');
+  const sync=()=>{const a=s0.value||'blue';let b=s1.value||'green';if(b===a)b=CARDS.find(c=>c[0]!==a)[0];opts(s0,[],a);opts(s1,[a],b)};
+  const sumOf=(...st)=>parts.filter(p=>st.includes(p.status)).reduce((a,p)=>a+p.amount,0);
+  const err=()=>first<MIN?`첫 번째 카드는 ${won(MIN)} 이상이어야 해요`:TOTAL-first<MIN?`두 번째 카드에 ${won(MIN)} 이상 남겨 주세요. 첫 번째 카드는 ${won(TOTAL-MIN)}까지 돼요`:'';
+  const inst=n=>n>=INST?'할부 가능':'일시불만 (할부는 5만원부터)';
+  const TXT={pending:'승인 요청 중…',approved:'✓ 승인됨',declined:'✕ 거절됨 · 한도 초과',canceling:'취소 확인 중…',canceled:'취소됨'};
+  function status(){
+    if(!parts.length)return'editing';
+    if(sumOf('canceling'))return'canceling';
+    if(sumOf('pending'))return'processing';
+    const p=sumOf('approved');return p===TOTAL?'paid':p>0?'partially_paid':parts.some(x=>x.status==='canceled')?'canceled':'editing';
+  }
+  function render(){
+    $('#spTotal').textContent=won(TOTAL);
+    const e=err(), rest=TOTAL-first, lock=phase!=='edit';
+    $('#spRest').textContent=won(Math.max(rest,0));
+    $('#spI0').textContent=inst(first);$('#spI1').textContent=inst(rest);
+    const p0=Math.min(100,Math.max(0,first/TOTAL*100));$('#spB0').style.width=p0+'%';$('#spB1').style.width=100-p0+'%';
+    $('#spErr').textContent=e;amt.setAttribute('aria-invalid',!!e);
+    [amt,s0,s1].forEach(x=>x.disabled=lock);$('#spQuick').hidden=lock;
+    pay.hidden=lock&&phase!=='busy';pay.disabled=phase==='busy';
+    pay.textContent=phase==='busy'?'카드사 응답을 기다리는 중…':`카드 2장으로 ${won(TOTAL)} 결제`;
+    [0,1].forEach(i=>{const p=parts[i],r=$('#spR'+i),t=$('#spT'+i);r.dataset.s=p?(p.status==='approved'?'ok':p.status==='declined'?'bad':''):'';t.textContent=p?TXT[p.status]:i?'나머지 전부 · 자동 계산':''});
+    const st=status(), paid=sumOf('approved');
+    $('#spJson').textContent=JSON.stringify({total:TOTAL,paid,remaining:TOTAL-paid,status:st,...(st==='partially_paid'?{expiresAt:exp}:{}),parts:parts.map(({card,amount,status})=>({card,amount,status}))},null,2);
+  }
+  const say=(t,c='')=>{msg.textContent=t;msg.className='msg '+c};
+  const hm=d=>new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d);
+  function box(title,p,dl,acts){
+    half.hidden=false;$('#spHT').textContent=title;$('#spHP').textContent=p;
+    $('#spHD').replaceChildren(...dl.flatMap(([a,b])=>[h('dt',{textContent:a}),h('dd',{textContent:b})]));
+    $('#spHA').replaceChildren(...acts);$('#spHT').focus({preventScroll:true});
+  }
+  function partial(){
+    phase='partial';const paid=sumOf('approved'),rest=TOTAL-paid,d=new Date(Date.now()+30*60e3);exp=d.toISOString();
+    const bad=parts.filter(p=>p.status==='declined').at(-1);
+    const used=parts.map(p=>p.card);const sel=h('select',{ariaLabel:'남은 금액을 낼 카드'});
+    opts(sel,used,'');
+    const go=h('button',{type:'button',className:'btn',textContent:`남은 ${won(rest)} 결제`});
+    go.addEventListener('click',()=>retry(sel.value,rest));
+    const no=h('button',{type:'button',className:'btn danger',textContent:'결제 모두 취소'});
+    no.addEventListener('click',cancelAll);
+    box('아직 결제가 끝나지 않았어요',`${nm(bad.card).split(' ')[0]}가 한도 초과로 거절됐어요. ${hm(d)}까지 남은 금액을 내지 않으면 승인된 금액도 자동으로 취소돼요.`,[['승인됨 · '+nm(parts[0].card),won(paid)],['남은 금액',won(rest)]],[sel,go,no]);
+    render();
+  }
+  async function retry(card,rest){
+    const my=run;phase='busy2';half.querySelectorAll('button,select').forEach(b=>b.disabled=true);
+    parts.push({card,amount:rest,status:'pending'});render();say(`${nm(card)}에 ${won(rest)} 승인을 요청하고 있어요`);
+    await wait(1000);if(my!==run)return;
+    parts.at(-1).status='approved';done();
+  }
+  function done(){phase='done';half.hidden=true;render();
+    const ok=parts.filter(p=>p.status==='approved');
+    box('결제가 끝났어요','영수증은 카드마다 한 장씩, 모두 두 장이 나와요.',ok.map(p=>[nm(p.card),won(p.amount)]).concat([['합계',won(TOTAL)]]),[]);say('');}
+  async function cancelAll(){
+    const my=run;phase='cancel';const a=parts.find(p=>p.status==='approved');a.status='canceling';render();
+    box('취소를 확인하고 있어요',`${nm(a.card)} ${won(a.amount)} 취소를 요청했어요. 확인되면 이 화면에 알려 드려요.`,[],[]);
+    await wait(1200);if(my!==run)return;
+    if($('#spCf').checked){
+      const b=h('button',{type:'button',className:'btn',textContent:'취소됐는지 다시 확인'});
+      b.addEventListener('click',()=>{if(my===run)fin(a)});
+      box('취소 확인이 늦어지고 있어요',`아직 취소됐다고 확인되지 않았어요. 다시 결제하지 말고 잠시 뒤 확인해 주세요. 창을 닫아도 취소는 계속 진행돼요.`,[['취소 요청한 금액',won(a.amount)]],[b]);
+    }else fin(a);
+  }
+  function fin(a){a.status='canceled';phase='canceled';
+    const b=h('button',{type:'button',className:'btn ghost',textContent:'다시 결제하기'});b.addEventListener('click',()=>{reset();amt.focus()});
+    box('모두 취소했어요','청구되는 금액은 없어요. 카드 앱에서 사라지기까지는 카드사에 따라 며칠 걸릴 수 있어요.',[['취소된 금액',won(a.amount)]],[b]);render()}
+  pay.addEventListener('click',async()=>{
+    if(err()){amt.focus();return}
+    const my=++run, res=seg1.get();phase='busy';half.hidden=true;
+    parts=[{card:s0.value,amount:first,status:'pending'}];render();say(`${nm(s0.value)}에 ${won(first)} 승인을 요청하고 있어요`);
+    await wait(900);if(my!==run)return;
+    parts[0].status='approved';parts.push({card:s1.value,amount:TOTAL-first,status:'pending'});render();say(`첫 번째 승인됨. ${nm(s1.value)}에 ${won(TOTAL-first)} 승인을 요청하고 있어요`);
+    await wait(900);if(my!==run)return;
+    if(res==='ok'){parts[1].status='approved';done()}else{parts[1].status='declined';say('');partial()}
+  });
+  function reset(){run++;parts=[];phase='edit';half.hidden=true;say('');render()}
+  $('#spReset').addEventListener('click',reset);
+  const show=()=>{amt.value=new Intl.NumberFormat('ko-KR').format(first)};
+  amt.addEventListener('input',()=>{const d=amt.value.normalize('NFKC').replace(/\D/g,'').slice(0,9);if(amt.value!==d)amt.value=d;first=Number(d||0);render()});
+  amt.addEventListener('focus',()=>{amt.value=first||''});
+  amt.addEventListener('blur',show);
+  $('#spQuick').addEventListener('click',e=>{const q=e.target.dataset?.q;if(!q)return;first=q==='half'?TOTAL/2:Math.min(TOTAL-INST,Math.max(INST,first));show();render()});
+  [s0,s1].forEach(s=>s.addEventListener('change',()=>{sync();render()}));
+  sync();show();render();
+})();
+
+/* ===== 2. rate ===== */
+(()=>{
+  let CUR=220;const MAX=1000;
+  const inp=$('#rtIn'),msg=$('#rtMsg'),sug=$('#rtSug'),ckW=$('#rtCkW'),ck=$('#rtCk'),save=$('#rtSave');
+  const parse=raw=>{const s=raw.normalize('NFKC').replace(/[\s%]/g,'');
+    if(!s)return{ok:false,why:'empty'};
+    if(/^\d+,\d+$/.test(s))return{ok:false,why:'comma',s};
+    const m=/^(\d+)(?:\.(\d*))?$/.exec(s);if(!m)return{ok:false,why:'format'};
+    const f=(m[2]??'').replace(/0+$/,'');if(f.length>2)return{ok:false,why:'precision',i:m[1],f};
+    return{ok:true,bp:Number(m[1])*100+Number(f.padEnd(2,'0'))}};
+  const fmt=bp=>(bp/100).toFixed(2)+'%', fee=(a,bp)=>Math.floor(a*bp/10000);
+  const st={bp:null,reason:'',big:false};
+  function render(){
+    const raw=inp.value,r=parse(raw);let t='',c='',s=[];st.bp=null;st.reason='';st.big=false;
+    const sg=bp=>{if(bp>=0&&bp<=MAX&&!s.includes(bp))s.push(bp)};
+    if(!r.ok){
+      if(r.why==='empty')t='수수료율을 적어 주세요';
+      else if(r.why==='format')t='숫자와 소수점만 적어 주세요. 예: 2.5';
+      else if(r.why==='comma'){t='쉼표를 소수점으로 적으신 건가요?';const q=parse(r.s.replace(',','.'));if(q.ok)sg(q.bp)}
+      else{const lo=Number(r.i)*100+Number(r.f.slice(0,2));t='소수 둘째 자리까지만 쓸 수 있어요. 어느 쪽인가요?';
+        const asRatio=/^0$/.test(r.i)&&r.f.length<=4?Number(r.f.padEnd(4,'0')):null;
+        if(asRatio!=null&&asRatio>=50){t=`0${'.'+r.f}는 비율로 적은 값 같아요. ${fmt(asRatio)}를 뜻하나요?`;sg(asRatio)}
+        else{sg(lo);sg(lo+1)}}
+      c='bad';st.reason=t;
+    }else if(r.bp>MAX){t=`최대 ${fmt(MAX)}까지 정할 수 있어요`;c='bad';st.reason=t;if(r.bp%10===0)sg(r.bp/10)}
+    else{st.bp=r.bp;const d=r.bp-CUR;
+      if(d===0)t='지금과 같은 값이에요';
+      else t=`${fmt(CUR)} → ${fmt(r.bp)} · ${d>0?'▲':'▼'} ${(Math.abs(d)/100).toFixed(2)}%p ${d>0?'인상':'인하'}`;
+      st.big=d!==0&&(r.bp>=CUR*2||r.bp<=CUR/2);if(st.big)c='warn';
+      if(r.bp===0)t+=' (수수료를 받지 않아요)';
+    }
+    msg.textContent=t;msg.className='msg '+c;
+    $('#rtBox').dataset.bad=c==='bad';inp.setAttribute('aria-invalid',c==='bad');
+    sug.replaceChildren(...s.map(bp=>{const b=h('button',{type:'button',className:'btn ghost sm',textContent:`${fmt(bp)}로 바꾸기`});b.addEventListener('click',()=>{set((bp/100).toFixed(2));inp.focus()});return b}));
+    ckW.hidden=!st.big;if(st.big)$('#rtCkT').textContent=`지금보다 크게 달라져요. ${fmt(st.bp)}가 맞아요`;
+    const A=100000,dl=(bp,l)=>[[l+' 수수료',won(fee(A,bp))],[l+' 입금액',won(A-fee(A,bp))]];
+    const rows=[...dl(CUR,'지금'),...(st.bp!=null?dl(st.bp,'바꾸면'):[['바꾸면','—']])];
+    $('#rtOut').replaceChildren(...rows.flatMap(([a,b])=>[h('dt',{textContent:a}),h('dd',{textContent:b})]));
+    const n=parseFloat(raw.normalize('NFKC'));
+    $('#rtTbl tbody').replaceChildren(...[['parseFloat(값) * 100',Number.isNaN(n)?'—':String(n*100)],['위 값을 버림',Number.isNaN(n)?'—':String(Math.trunc(n*100))],['문자열로 자릿수 옮기기',st.bp!=null?String(st.bp):r.ok?String(r.bp):'저장하지 않음']].map(([a,b],i)=>{const td=h('td',{textContent:b});const good=r.ok?String(r.bp):null;if(good&&b!=='—')td.className=b===good?'same':'diff';return h('tr',{},h('td',{},h('code',{textContent:a})),td)}));
+  }
+  const set=v=>{inp.value=v;ck.checked=false;$('#rtSaved').textContent='';render()};
+  inp.addEventListener('input',()=>{ck.checked=false;$('#rtSaved').textContent='';render()});
+  inp.addEventListener('blur',()=>{if(st.bp!=null)inp.value=(st.bp/100).toFixed(2)});
+  save.addEventListener('click',()=>{const o=$('#rtSaved');
+    if(st.bp==null){o.textContent='';inp.focus();return}
+    if(st.big&&!ck.checked){o.textContent='크게 달라지는 값이라 확인 표시가 필요해요';o.className='msg warn';ck.focus();return}
+    CUR=st.bp;ck.checked=false;$('#rtHint').textContent=`지금 ${fmt(CUR)} · 0~10% 사이, 소수 둘째 자리까지`;o.textContent=`${fmt(CUR)}로 저장했어요. 보낸 값: { "feeRateBp": ${CUR} }`;o.className='msg ok';render()});
+  ['2.5','２．５％','2,5','0.025','25','2.355','1.15','4.4'].forEach(v=>{const b=h('button',{type:'button',className:'btn ghost sm',textContent:v});b.addEventListener('click',()=>set(v));$('#rtEx').append(b)});
+  set('2.5');
+})();
+
+/* ===== 3. json source ===== */
+(()=>{
+  let sup=false;JSON.parse('1',(k,v,c)=>{sup=c?.source==='1';return v});
+  const raw=typeof JSON.rawJSON==='function';
+  const chip=$('#jsChip');chip.className='pill '+(sup&&raw?'ok':'bad');chip.textContent=sup&&raw?'✓ 지원함':'✕ 지원 안 함';
+  const ta=$('#jsIn');
+  ta.value='{\n  "transferId": 1234567890123456789,\n  "settlementId": 9007199254740993,\n  "feeRate": 2.50,\n  "amount": 128000,\n  "memo": "12월 정산"\n}';
+  function render(){
+    const tb=$('#jsTbl tbody'),e=$('#jsErr');let rows=[];
+    try{
+      JSON.parse(ta.value,(k,v,c)=>{if(v===null||typeof v!=='object')rows.push([k||'(전체)',c?.source,v]);return v});e.textContent='';
+    }catch(x){e.textContent='JSON 형식이 아니에요: '+x.message;tb.replaceChildren();return}
+    tb.replaceChildren(...rows.map(([k,s,v])=>{const out=JSON.stringify(v),same=s===out;
+      const lossy=typeof v==='number'&&s!==undefined&&!same;
+      return h('tr',{},h('td',{},h('code',{textContent:k})),h('td',{},h('code',{textContent:s??'알 수 없음 (미지원)'})),h('td',{},h('code',{textContent:out,className:lossy?'diff':''}),lossy?h('span',{className:'diff',textContent:Number.isInteger(v)&&!Number.isSafeInteger(v)?' ← 값이 바뀜':' ← 표기만 바뀜'}):null))}));
+  }
+  ta.addEventListener('input',render);render();
+  const mk=(host,log,list)=>list.forEach(([t,f])=>{const b=h('button',{type:'button',className:'btn ghost sm',textContent:t});b.addEventListener('click',()=>{let r;try{r=f()}catch(x){r=`${x.name}: ${x.message}`}log(`${t}\n  ${r}`)});host.append(b)});
+  const need=f=>()=>raw&&sup?f():'이 브라우저는 아직 지원하지 않아요';
+  const ID='1234567890123456789';
+  const l1=logger($('#jsLog')),l2=logger($('#jsLog2'));
+  mk($('#jsSend'),l1,[
+    ['number로 보내기',()=>JSON.stringify({transferId:Number(ID)})+'  // 다른 거래를 가리킴'],
+    ['BigInt로 보내기',()=>JSON.stringify({transferId:BigInt(ID)})],
+    ['문자열로 보내기',()=>JSON.stringify({transferId:ID})+'  // 서버가 문자열을 받으면 이걸로 충분'],
+    ['rawJSON으로 보내기',need(()=>JSON.stringify({transferId:JSON.rawJSON(ID)})+'  // 숫자 그대로')]]);
+  mk($('#jsEdge'),l2,[
+    ['객체·배열의 source',need(()=>{const o=[];JSON.parse('{"a":[1]}',(k,v,c)=>{o.push(`${k||'(전체)'}: ${c.source}`);return v});return o.join(' / ')+'  // 원시값에만 있음'})],
+    ['rawJSON에 객체 넣기',need(()=>JSON.stringify(JSON.rawJSON('{"a":1}')))],
+    ['rawJSON을 복제하면',need(()=>{try{return JSON.stringify({id:structuredClone(JSON.rawJSON(ID))})}catch(x){return `${x.name}  // 복제가 안 된다. 상태 저장소·postMessage엔 문자열로 두기`}})],
+    ['rawJSON으로 계산하면',need(()=>String(typeof JSON.rawJSON('1'))+' 타입이라 더하기·비교용이 아님. 보내기 직전에만 감싸기')],
+    ['안전한 최대 정수',()=>`Number.MAX_SAFE_INTEGER → ${Number.MAX_SAFE_INTEGER} (16자리)`]]);
+  l1('버튼을 눌러 결과를 확인하세요');l2('버튼을 눌러 결과를 확인하세요');
+})();
+})();
+</script>
+</body>
+</html>

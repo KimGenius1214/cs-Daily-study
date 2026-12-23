@@ -30,11 +30,16 @@
   <header class="top">
     <div>
       <h1>🎨 Design Inspiration Daily — 라이브 예시</h1>
-      <div class="sub">컴포넌트·패턴 동작 데모 모음 · 총 109일치 · 갱신 2026-12-22</div>
+      <div class="sub">컴포넌트·패턴 동작 데모 모음 · 총 110일치 · 갱신 2026-12-23</div>
     </div>
     <button class="theme-btn" id="themeBtn" aria-label="라이트/다크 전환">🌓 테마</button>
   </header>
   <div class="grid">
+    <a class="entry" href="./2026-12-23.html">
+      <div class="date">2026-12-23 <span class="dow">(수)</span></div>
+      <ul class="items"><li>💳 카드 두 장으로 나눠 결제 — 금액은 한 칸만 적게 하고 나머지는 계산해 주고, 한 장만 승인된 순간을 '실패'라고 부르지 말고, 남은 금액을 다른 카드로 내거나 모두 취소하게</li><li>⌨️ 수수료율(%) 입력 — 0.025인지 2.5인지 몰래 추측하지 말고 묻고, 바뀐 폭은 %p로, 10만원이면 얼마인지 바로 보여주고, 저장은 소수가 아니라 정수(bp)로</li><li>🌀 JSON.parse의 context.source와 JSON.rawJSON — 16자리 이상 거래 ID의 끝자리가 조용히 바뀌는 문제를 원문으로 되살리고, 보낼 때도 숫자 그대로, 단 가장 좋은 답은 여전히 ID를 문자열로 받는 것</li></ul>
+    </a>
+
     <a class="entry" href="./2026-12-22.html">
       <div class="date">2026-12-22 <span class="dow">(화)</span></div>
       <ul class="items"><li>🪟 약관 전문 보기 모달 — 닫기는 동의가 아니고, 끝까지 스크롤을 강요하지 않고, 바뀐 조항만 골라 볼 수 있게, 못 불러온 약관엔 동의를 받지 않고, 어느 버전에 동의했는지 함께 보내기</li><li>🔔 저장 충돌 화면 — 내가 고치는 사이 다른 사람이 먼저 저장했다면, 덮어쓰지도 버리지도 말고, 안 겹친 칸은 알아서 합치고, 겹친 칸만 나란히 놓고 고르게, 은행과 계좌번호는 한 묶음으로</li><li>🌀 Map.getOrInsert·getOrInsertComputed — "없으면 넣고 꺼내기"를 한 줄로, 만들기 비싼 값은 Computed로, 같은 요청 합치기에 딱 맞지만 실패한 Promise까지 기억하니 지우는 건 내 몫</li></ul>
